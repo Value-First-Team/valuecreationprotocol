@@ -762,3 +762,13 @@ Revert target: `dpl_A1NYu9NbEvBvmdNZRi2ZWyXTYwA4` (`76ee3e3`), the production de
 **`/value-graph` prints the confirmed reference.** `@vf/value-path-core` 0.34.15 (`1118104`) to 0.34.18 (`316dd14`); one lockfile entry. **What a visitor sees change on `/value-graph`:** the body is the Value Graph reference Chris confirmed, read from the copy of its record, with its team-only paragraphs left out; its terms link to their pages on valuefirstteam.com. After it, the May 2026 lines he kept, word for word: the encoding stack's three layers and the paragraph under them, three lines under "What has not changed since May 2026", and the companion-documents line. Everything else of the May text leaves the page: the definition, "What the Value Graph Is Not", "Why a Relational Structure Is Necessary", the entity and relationship types, "How the Graph Composes", "How the Value Graph Gets Used", the locked and active-development lists, "Forward Path" and the footer. The header reads Status v1.0 · CONFIRMED and Confirmed 4 December 2026 (was v0.1 · DRAFT IN REVIEW, Verified 12 May 2026); the "Reference impl" row leaves; the lead and the page description are the Value Graph's card line. Every other page on this site's own reading path renders the same HTML as before (checked document by document); the four canon line citations still read true.
 
 Revert target: `dpl_AMUuMKBzpchGF6DHQy6UKcT4Uav2` (`121c8ac`), the production deploy serving this site before this push.
+
+## 2026-12-04 — deploy 11d30f0
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `11d30f0`
+**Owner:** showcase (fix forward from the live look at db90a02, same round)
+
+On `/value-graph`, the end of the reference draws one rule before "When in doubt, check this document." instead of two in a row; the second came from the team-only block that sat between them. No word changes, and no other page moves.
+
+Revert target: `dpl_tHcvEJme1V3ebYHqmEv6oakxyubY` (`b1679a8`), the production deploy serving this site before this push; `dpl_AMUuMKBzpchGF6DHQy6UKcT4Uav2` (`121c8ac`) is the one before db90a02.
