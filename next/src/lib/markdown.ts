@@ -76,7 +76,10 @@ function withoutTeamOnly(raw: string, source: string): string {
     if (open === -1) kept.push(line);
   });
   if (open !== -1) throw new Error(`[markdown] ${source}: ABOUT-US-START at line ${open + 1} is never closed.`);
-  return kept.join('\n');
+  const out = kept.join('\n');
+  // A block that sat between two rules leaves them touching, which draws as a double line: one rule stays. Only
+  // when a block came out, so a document with none renders exactly as it did.
+  return out === raw.split(/\r?\n/).join('\n') ? out : out.replace(/^---[ \t]*\n(?:[ \t]*\n)*(?=---[ \t]*$)/gm, '');
 }
 
 /**
