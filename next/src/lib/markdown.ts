@@ -16,6 +16,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
 import { CANONICAL_FILES } from '@vf/value-path-core/canon-data';
+import { VOCAB_FILES } from '@vf/value-path-core/vocab-data';
+import { loadTermsFromFiles, inPublicDeck } from '@vf/value-path-core/vocab';
 
 // GitHub-Flavored Markdown, soft line breaks preserved as paragraphs (not <br>).
 marked.setOptions({ gfm: true, breaks: false });
@@ -44,6 +46,66 @@ function withoutComments(html: string): string {
   return html.replace(/<!--[\s\S]*?-->/g, '');
 }
 
+/**
+ * Every team-only block out of canon, before it is rendered. A reference marks words whose subject is us rather
+ * than its own subject between an ABOUT-US-START and an ABOUT-US-END marker, each a comment on its own line at the
+ * left margin (the Value Graph reference first, 2026-12-04, written as CARE and Value Accounting write it). The
+ * comment rule above removes the two markers and leaves the words between them on the page, so this runs on the
+ * markdown, first. Every document on this site's own path goes through it, so a marker in any later one is honoured
+ * here without a second reader. An unclosed or stray marker stops the build: guessing where a team-only block ends
+ * would either publish it or cut public text. The shared reader (@vf/site-kit FrameworkReferenceBody over @vf/brand)
+ * applies the same rule to the references it carries; this site's path needs it because @vf/brand does not carry
+ * the Value Graph's.
+ */
+const TEAM_ONLY_START = /^<!--\s*ABOUT-US-START\b.*-->\s*$/;
+const TEAM_ONLY_END = /^<!--\s*ABOUT-US-END\s*-->\s*$/;
+function withoutTeamOnly(raw: string, source: string): string {
+  const kept: string[] = [];
+  let open = -1;
+  raw.split(/\r?\n/).forEach((line, i) => {
+    if (TEAM_ONLY_START.test(line)) {
+      if (open !== -1) throw new Error(`[markdown] ${source}: ABOUT-US-START at line ${i + 1} inside the block opened at line ${open + 1}.`);
+      open = i;
+      return;
+    }
+    if (TEAM_ONLY_END.test(line)) {
+      if (open === -1) throw new Error(`[markdown] ${source}: ABOUT-US-END at line ${i + 1} with no block open.`);
+      open = -1;
+      return;
+    }
+    if (open === -1) kept.push(line);
+  });
+  if (open !== -1) throw new Error(`[markdown] ${source}: ABOUT-US-START at line ${open + 1} is never closed.`);
+  return kept.join('\n');
+}
+
+/**
+ * Canon's wikilinks, `[[slug|label]]` or `[[slug]]`, as a reader sees them: a link to the term's page at its
+ * canonical home when the term is in the public deck of the pinned snapshot, and its label as plain text when it is
+ * not. The address is the one @vf/brand gives the references it renders on /care and /value-accounting.
+ */
+const TERM_HOME = 'https://valuefirstteam.com/language-of-value/';
+let publicTerms: Map<string, string> | null = null;
+function publicTerm(slug: string): string | undefined {
+  if (!publicTerms) {
+    publicTerms = new Map(loadTermsFromFiles(VOCAB_FILES).filter(inPublicDeck).map((t) => [t.slug, t.term]));
+  }
+  return publicTerms.get(slug);
+}
+function withTermLinks(raw: string): string {
+  return raw.replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_m, slug: string, label?: string) => {
+    const name = publicTerm(slug);
+    const text = label ?? name ?? slug;
+    return name ? `[${text}](${TERM_HOME}${slug})` : text;
+  });
+}
+
+/** The one rendering path for every document on this site's own route: team-only blocks out, wikilinks resolved,
+ *  marked, then every comment out. */
+function renderMarkdown(raw: string, source: string): string {
+  return withoutComments(marked.parse(withTermLinks(withoutTeamOnly(raw, source)), { async: false }) as string);
+}
+
 /** The pinned snapshot's copy of a canon master, by its name under canon/canonical/. */
 function readSnapshot(filename: string): string | undefined {
   return CANONICAL_FILES.find((f) => f.name === filename)?.text;
@@ -67,8 +129,26 @@ export function renderStagedMarkdown(filename: string): { html: string; raw: str
     console.error('[markdown] staged canon file not bundled:', filename);
     return { html: '<p><em>Source document unavailable.</em></p>', raw: '' };
   }
-  const html = withoutComments(marked.parse(raw, { async: false }) as string);
+  const html = renderMarkdown(raw, filename);
   return { html, raw };
+}
+
+/**
+ * A canon reference that is a copy of its HubSpot record, read from the pinned snapshot: its version and the day it
+ * was last confirmed on a walk as fields, and its body with the title and the Owner, Version and Effective Date lines
+ * left to the page's own header. Fails the build when the snapshot does not carry it or a field cannot be read; a
+ * reference page never renders a stand-in.
+ */
+export function renderCanonReference(master: string): { html: string; version: string; confirmed: string } {
+  const raw = readSnapshot(master);
+  if (!raw) throw new Error(`[markdown] ${master} is not in the pinned canon snapshot.`);
+  const version = raw.match(/^\*\*Version:\*\*\s*(.+?)\s*$/m)?.[1];
+  const confirmed = raw.match(/^Last confirmed on a walk:\s*(\d{4}-\d{2}-\d{2})\b/m)?.[1];
+  if (!version || !confirmed) throw new Error(`[markdown] ${master}: no Version line or no "Last confirmed on a walk" date.`);
+  const body = raw
+    .replace(/^# .*\r?\n/, '')
+    .replace(/^\*\*(Owner|Version|Effective Date):\*\*.*\r?\n/gm, '');
+  return { html: renderMarkdown(body, master), version, confirmed };
 }
 
 /**
@@ -84,7 +164,8 @@ export const STAGED_FILES = {
   vcpCanonicalReference: 'vcp-canonical-reference.md',
   lexicon: 'vft-lexicon-canon-v0_1.md',
   vcpLang: 'vcp-lang-canon-v0_1.md',
-  valueGraph: 'value-graph-canon-v0_1.md',
+  valueGraph: 'value-graph-canonical-reference.md',
+  valueGraphMayKept: 'value-graph-may-2026-kept.md',
   teach: 'teach-values-canonical-reference.md',
   hubspotCvp: 'hubspot-cvp-canonical-reference-v1_1.md',
   beyondLeads: 'beyond_leads_manifesto_v2.md',

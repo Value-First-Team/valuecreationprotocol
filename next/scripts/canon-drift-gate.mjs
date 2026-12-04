@@ -62,7 +62,8 @@ const EXEMPT = {
     'SERVED at /hubspot-cvp. Diverges STRUCTURALLY from the master, not by staleness: it carries two VCP-site sections the master has no equivalent for ("Disambiguation: CVP vs. VCP", "CVP and VCP-Aligned Operations") and lacks the master\'s "Native Objects as Value Architecture" and "The 2026 Evolution". Both documents call themselves v1.1 and they are different documents. Reconciling them is methodology authorship — Oracle\'s, then Canon\'s — not a copy. Do not exempt this any longer than it takes them to rule.',
   'canon/vft-lexicon-canon-v0_1.md': 'VCP-own canon (v0.1). No master under canon/canonical/.',
   'canon/vcp-lang-canon-v0_1.md': 'VCP-own canon (v0.1). No master under canon/canonical/.',
-  'canon/value-graph-canon-v0_1.md': 'VCP-own canon (v0.1). No master under canon/canonical/.',
+  'canon/value-graph-may-2026-kept.md':
+    'Not canon of its own: the lines of the May 2026 Value Graph specification that Chris kept on 2026-12-04 ("As drafted (Recommended)"), word for word, under the two headings of the brief he approved. The reference itself has a master (value-graph-canonical-reference.md) and /value-graph reads it from the pinned snapshot, never from this folder. This file leaves when the encoding stack is walked as a whole.',
   'canon/beyond_leads_manifesto_v2.md': 'Manifesto, authored for this site. No master under canon/canonical/.',
   'canon/value-led-growth-manifesto.md': 'Manifesto, authored for this site. No master under canon/canonical/.',
   'canon/VCP-Newsletter-Part3.md': 'Newsletter issue, authored for this site. No master under canon/canonical/.',
