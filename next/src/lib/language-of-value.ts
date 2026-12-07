@@ -16,6 +16,7 @@
  */
 
 import { LOV_PACK_COUNTS } from '@vf/brand/methodology';
+import { cardLine } from '@/lib/card-lines';
 
 /** One step of the firing reflex — a bold lead-in plus its clause. */
 export interface ReflexStep {
@@ -87,9 +88,10 @@ export const EXAMPLE = {
 
 /** Related surfaces already published here — promote-don't-fork cross-links. */
 export const RELATED: RelatedLink[] = [
-  { href: '/lexicon', label: 'Value-First Lexicon', blurb: 'Layer A of the encoding stack — each term encoded with its industrial counterpart, so machines can read it too.' },
+  // The two layers' lines are their approved card lines, read from the pinned vocabulary (2026-12-07).
+  { href: '/lexicon', label: 'Value-First Lexicon', blurb: `Layer A of the encoding stack. ${cardLine('value-first-lexicon')}` },
   { href: '/glossary', label: 'Glossary', blurb: 'The full canonical vocabulary in one place — protocol, encoding, and the whole methodology canon.' },
-  { href: '/vcp-lang', label: 'VCP-Lang', blurb: 'Layer B — the grammar that states value, context, and trust in a form agents can parse and act inside.' },
+  { href: '/vcp-lang', label: 'VCP-Lang', blurb: `Layer B of the encoding stack. ${cardLine('vcp-lang')}` },
   { href: '/teach', label: 'TEACH', blurb: 'The five values for how Value-First work is taught, led, and held — the discipline upstream of the swaps.' },
 ];
 

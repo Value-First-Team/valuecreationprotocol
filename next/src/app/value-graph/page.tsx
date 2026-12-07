@@ -10,7 +10,9 @@
  * THEN THE MAY LINES HE KEPT. src/content/canon/value-graph-may-2026-kept.md holds what the May 2026 specification
  * said about the encoding stack as a whole, three lines that still hold, and the companion-documents line, word for
  * word, under the two headings of the brief he approved. The rest of the May text (its entity and relationship
- * lists and every section built on them) left the page with this change; it is in git history.
+ * lists and every section built on them) left the page with this change; it is in git history. Two of the kept lines
+ * described VCP-Lang as grammar declaring postures; they changed on 2026-12-07 with VCP-Lang's confirm, which carried
+ * that reversal by name, and now use the confirmed VCP-Lang reference's own words.
  *
  * The lead is the Value Graph's card line, read from the same snapshot's vocabulary. No Sanity read.
  */
@@ -20,7 +22,7 @@ import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { SpecArchetype } from '@/components/SpecArchetype';
 import { renderCanonReference, renderStagedMarkdown, STAGED_FILES } from '@/lib/markdown';
-import { VALUE_GRAPH } from '@/lib/value-graph';
+import { VALUE_GRAPH, dayMonthYear } from '@/lib/stack-layers';
 
 const LEAD = VALUE_GRAPH.cardLine;
 
@@ -30,13 +32,6 @@ export const metadata: Metadata = {
   openGraph: { url: SITE.url + '/value-graph', images: ['/og/og-value-graph.jpg'] },
   alternates: { canonical: SITE.url + '/value-graph' },
 };
-
-/** "2026-12-04" as the header's other dates are written: "4 December 2026". */
-function dayMonthYear(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  const month = new Date(Date.UTC(y, m - 1, d)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' });
-  return `${d} ${month} ${y}`;
-}
 
 export default function ValueGraphPage() {
   const reference = renderCanonReference(STAGED_FILES.valueGraph);
@@ -51,7 +46,6 @@ export default function ValueGraphPage() {
         { label: 'Status', value: `v${reference.version} · CONFIRMED`, emphasis: 'status' },
         { label: 'Confirmed', value: dayMonthYear(reference.confirmed) },
         { label: 'Layer', value: 'C of 3 · relational structure' },
-        { label: 'Depends on', value: 'Lexicon (A), VCP-Lang (B)' },
         { label: 'Cite', value: 'valuecreationprotocol.com/value-graph' },
       ]}
     >

@@ -5,7 +5,7 @@
   aria-labelledby="encoding-stack-title encoding-stack-desc"
 >
   <title id="encoding-stack-title">VCP Encoding Stack — Lexicon, VCP-Lang, Value Graph</title>
-  <desc id="encoding-stack-desc">The three-layer VCP encoding stack. Layer A: Lexicon — structured vocabulary that names what words mean and what industrial-age defaults they replace. Layer B: VCP-Lang — declarative grammar expressing values, context, and trust in machine-readable form. Layer C: Value Graph — the platform-agnostic relational structure, built on CARE records and Value Entries. Each layer depends on the one below it.</desc>
+  <desc id="encoding-stack-desc">The protocol's encoding stack has three layers: the Lexicon, VCP-Lang and the Value Graph. Layer A: the Lexicon, the vocabulary layer. Each word says what it means, what it makes you ask, and the old word it replaces, where there is one. Layer B: VCP-Lang, the form the protocol's records take: what you intend, what someone received in their own words, and the promises between. There is no syntax to learn and no parser. Layer C: the Value Graph, the platform-agnostic relational structure. It connects intention, work, evidence, and what people actually received, and it is built on CARE records and Value Entries. The records are written in the Lexicon's words, and the Value Graph is built on them.</desc>
 
   <defs>
     <style>
@@ -32,7 +32,7 @@
 
   <!-- Heading -->
   <text x="400" y="44" text-anchor="middle" class="f-sans t-head">The VCP Encoding Stack</text>
-  <text x="400" y="64" text-anchor="middle" class="f-sans t-deck">Three layers that together make the Value-First methodology machine-readable and AI-operational.</text>
+  <text x="400" y="64" text-anchor="middle" class="f-sans t-deck">The protocol's encoding stack has three layers: the Lexicon, VCP-Lang and the Value Graph.</text>
 
   <!-- ─── Layer C — Value Graph (top, widest) ─── -->
   <g filter="url(#shadow-sm)">
@@ -43,19 +43,17 @@
     <!-- Layer badge -->
     <rect x="100" y="104" width="64" height="20" rx="10" fill="#ccfbf1"/>
     <text x="132" y="118" text-anchor="middle" class="f-sans t-badge" fill="#0d9488">LAYER C</text>
-    <!-- Status badge: the confirmed reference's own version and status, as /value-graph prints them -->
-    <rect x="592" y="104" width="112" height="20" rx="10" fill="#f3f4f6"/>
-    <text x="648" y="118" text-anchor="middle" class="f-sans t-badge" fill="#374151">v1.0 · Confirmed</text>
+    <!-- No version badge on any layer: each layer's own page prints its version, read from its record (the bottom note says so) -->
 
-    <text x="100" y="145" class="f-sans t-title" fill="#0d9488">Value Graph</text>
-    <text x="260" y="145" class="f-sans t-body"> — the platform-agnostic relational structure</text>
+    <!-- Each layer's name and its line are one text run, so the line follows the name in whatever font draws it -->
+    <text x="100" y="145" class="f-sans"><tspan class="t-title" fill="#0d9488">Value Graph</tspan><tspan class="t-body"> — the platform-agnostic relational structure</tspan></text>
     <text x="100" y="163" class="f-sans t-body">Connects intention, work, evidence, and what people actually received.</text>
     <text x="100" y="179" class="f-sans t-body">It is built on CARE records and Value Entries.</text>
   </g>
 
   <!-- Down arrow C→B -->
   <line x1="400" y1="200" x2="400" y2="224" stroke="#d1d5db" stroke-width="1.5" marker-end="url(#arrow-down)"/>
-  <text x="420" y="216" class="f-sans t-cap">references</text>
+  <text x="420" y="216" class="f-sans t-cap">built on</text>
 
   <!-- ─── Layer B — VCP-Lang ─── -->
   <g filter="url(#shadow-sm)">
@@ -64,23 +62,15 @@
     <!-- Layer badge -->
     <rect x="140" y="244" width="64" height="20" rx="10" fill="#dbeafe"/>
     <text x="172" y="258" text-anchor="middle" class="f-sans t-badge" fill="#1d4ed8">LAYER B</text>
-    <!-- Primitive badges -->
-    <rect x="488" y="244" width="66" height="20" rx="10" fill="#f3f4f6"/>
-    <text x="521" y="258" text-anchor="middle" class="f-sans t-badge" fill="#374151">value</text>
-    <rect x="560" y="244" width="66" height="20" rx="10" fill="#f3f4f6"/>
-    <text x="593" y="258" text-anchor="middle" class="f-sans t-badge" fill="#374151">context</text>
-    <rect x="632" y="244" width="34" height="20" rx="10" fill="#f3f4f6"/>
-    <text x="649" y="258" text-anchor="middle" class="f-sans t-badge" fill="#374151">trust</text>
 
-    <text x="140" y="285" class="f-sans t-title" fill="#1d4ed8">VCP-Lang</text>
-    <text x="262" y="285" class="f-sans t-body"> — declarative grammar for values, context, and trust</text>
-    <text x="140" y="303" class="f-sans t-body">Three primitive declaration types: value (what is being created, for whom), context (operating reality),</text>
-    <text x="140" y="319" class="f-sans t-body">trust (posture toward stakeholders per the TEACH framework). Declarative, not imperative. Human-authorable.</text>
+    <text x="140" y="285" class="f-sans"><tspan class="t-title" fill="#1d4ed8">VCP-Lang</tspan><tspan class="t-body"> — the form the protocol's records take</tspan></text>
+    <text x="140" y="303" class="f-sans t-body">What you intend, what someone received in their own words, and the promises between.</text>
+    <text x="140" y="319" class="f-sans t-body">There is no syntax to learn and no parser.</text>
   </g>
 
   <!-- Down arrow B→A -->
   <line x1="400" y1="340" x2="400" y2="364" stroke="#d1d5db" stroke-width="1.5" marker-end="url(#arrow-down)"/>
-  <text x="420" y="356" class="f-sans t-cap">references</text>
+  <text x="420" y="356" class="f-sans t-cap">written in</text>
 
   <!-- ─── Layer A — Lexicon (bottom, narrowest) ─── -->
   <g filter="url(#shadow-sm)">
@@ -89,14 +79,10 @@
     <!-- Layer badge -->
     <rect x="180" y="384" width="64" height="20" rx="10" fill="#ffedd5"/>
     <text x="212" y="398" text-anchor="middle" class="f-sans t-badge" fill="#c2410c">LAYER A</text>
-    <!-- Status badge -->
-    <rect x="520" y="384" width="104" height="20" rx="10" fill="#fef3c7"/>
-    <text x="572" y="398" text-anchor="middle" class="f-sans t-badge" fill="#92400e">v0.1 · 6 locked terms</text>
 
-    <text x="180" y="425" class="f-sans t-title" fill="#c2410c">Lexicon</text>
-    <text x="270" y="425" class="f-sans t-body"> — structured vocabulary with contrastive pairs</text>
-    <text x="180" y="443" class="f-sans t-body">Each entry names the term, defines it canonically, and pairs it against the industrial-age default it replaces.</text>
-    <text x="180" y="459" class="f-sans t-body">Foundation of the stack — VCP-Lang and Value Graph both depend on Lexicon vocabulary. Open, publicly usable.</text>
+    <text x="180" y="425" class="f-sans"><tspan class="t-title" fill="#c2410c">Lexicon</tspan><tspan class="t-body"> — the vocabulary layer</tspan></text>
+    <text x="180" y="443" class="f-sans t-body">Each word says what it means, what it makes you ask,</text>
+    <text x="180" y="459" class="f-sans t-body">and the old word it replaces, where there is one.</text>
   </g>
 
   <!-- Bottom note -->

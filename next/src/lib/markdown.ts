@@ -199,8 +199,8 @@ export function stripFirstH1(html: string): string {
 /** Map of well-known canon docs → staged filename. */
 export const STAGED_FILES = {
   vcpCanonicalReference: 'vcp-canonical-reference.md',
-  lexicon: 'vft-lexicon-canon-v0_1.md',
-  vcpLang: 'vcp-lang-canon-v0_1.md',
+  lexicon: 'value-first-lexicon-canonical-reference.md',
+  vcpLang: 'vcp-lang-canonical-reference.md',
   valueGraph: 'value-graph-canonical-reference.md',
   valueGraphMayKept: 'value-graph-may-2026-kept.md',
   teach: 'teach-values-canonical-reference.md',
