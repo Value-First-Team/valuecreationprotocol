@@ -8,6 +8,10 @@
  * confirmed reference through lib/value-graph.ts; the Lexicon and VCP-Lang are still the May 2026
  * drafts at v0.1, and their lines here move when their own pages do.
  */
+// hand-roll-exempt: a hub page in this site's own HubArchetype shell. The layer cards, the status box and the
+// two prose sections are the markup vcp-archetypes.css dresses (.hub-grid/.hub-card, .encoding-meta,
+// .encoding-intro/.encoding-close), as on every hub page here; the drawing is the site's Diagram. Nothing here is
+// a control. Touched on 2026-12-07 for words only (the v1.0 release), so the layout stays as it renders today.
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';

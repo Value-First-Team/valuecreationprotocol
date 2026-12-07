@@ -2,6 +2,10 @@
  * /protocol-stack — Wayfinding hub for the three-protocol comparison. React
  * port of src/pages/protocol-stack.astro.
  */
+// hand-roll-exempt: a hub page in this site's own HubArchetype shell. The three protocol cards and the figure are
+// the markup vcp-archetypes.css dresses (.hub-grid/.hub-protocol, .hub-figure), as on every hub page here; each
+// card is one link, and nothing else is a control. Touched on 2026-12-07 for one status word (the v1.0 release),
+// so the layout stays as it renders today.
 import type { Metadata } from 'next';
 import { SITE, PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
