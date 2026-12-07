@@ -1528,9 +1528,11 @@
   .spec-prose strong { color: var(--vcp-ink); font-weight: 600; }
   .spec-prose em { font-style: italic; color: var(--vcp-ink); }
 
-  /* Cross-layer links — teal, hairline underline. */
+  /* Cross-layer links — teal, hairline underline. The underline is stated, not left to inheritance: the base layer's
+     links inherit none, so without it a link inside a sentence read as plain teal text (2026-12-07). */
   .spec-prose a {
     color: var(--vcp-teal-deep);
+    text-decoration-line: underline;
     text-decoration-color: rgba(13, 148, 136, 0.32);
     text-underline-offset: 3px;
   }

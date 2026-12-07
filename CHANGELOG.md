@@ -793,14 +793,34 @@ Revert target: `dpl_3aRXCWZyoSMeYSUAhxGntFe52kwg` (`947a7ca`), the production de
 
 Revert target: `dpl_424oqUrLxfe697f9A44vYBQPNC6j` (`b506c22`), the production deploy serving this site before this push.
 
-## 2026-12-07 — deploy 5ab56a2
+## 2026-12-07 — deploy 336b45b
 **Breaking:** No
 **Consumer action:** None.
-**Commit:** `5ab56a2`
+**Commit:** `336b45b`
+**Owner:** showcase (V's call of 2026-12-07 on Chris's rule of 2026-12-04: small fixes that follow a ruling are made and listed, not asked; the ruling followed is VCP-Lang's confirm with its named reversal)
+
+**Two kept lines on `/value-graph` follow VCP-Lang's confirm.** What a visitor sees change, under "The encoding stack": the Layer C line reads "**Layer C — Value Graph** — relational structure. Connects intention, work, evidence, and what people actually received." (was "…relational structure. How those declarations connect into mutual value creation.", whose declarations the confirmed reversal had removed). The companion-documents line reads "VCP Canonical Reference v1.0 (which establishes the encoding stack), Value-First Lexicon (Layer A), VCP-Lang (Layer B).", the two names linking to `/lexicon` and `/vcp-lang` (was "…Value-First Lexicon Canon Doc v0.1 (Layer A), VCP-Lang Canon Doc v0.1 (Layer B)."). No other page moves.
+
+Revert target: `dpl_81zXPT4rJHokwdknAJWi5YaaGzmT` (`b780493`), the production deploy serving this site before this push.
+
+## 2026-12-07 — deploy 11b6f6a
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `11b6f6a`
+**Owner:** showcase (found at the live gate of `336b45b`, same round)
+
+On `/lexicon`, `/vcp-lang` and `/value-graph`, a link inside the reference's prose (the term links and the two companion links) shows its hairline teal underline at rest, as its own style rule always meant; before this it read as plain teal text with no underline. Nothing else moves: no word, no layout, no other page.
+
+Revert target: `dpl_EPAmqjT26YCqjKXQbe9a7vZayf8z` (`2ed86eb`), the production deploy serving this site before this push.
+
+## 2026-12-07 — deploy MERGEPENDING
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `MERGEPENDING`
 **Owner:** showcase (the canon lane, convened by V, session fcd7f62d; Chris's rulings of 2026-12-07, MainBrain log.md 2026-12-07T19:30Z: the banner moves now with the Lexicon and VCP-Lang to follow, and the protocol isn't a draft, each layer showing its own version on its own page; V's split of 2026-12-07, log.md 21:45Z: the layers shipped from main in `56d4529`, and what states the protocol's own version stays here; Codex's banner words; Showcase's kit `@vf/site-kit` 0.262.1)
 
 **HELD: prepared on branch `showcase/vcp-protocol-1.0` and not deployed.** The release waits for Nectar's verification (Chris, 2026-12-07). The date in this heading is the day the branch was cut; when the release merges, set it to the UTC date of its production deploy, and move /terms "Last updated" with it if that is another day.
 
-**The protocol says v1.0.** `@vf/site-kit` 0.262.0 (`bb9d742`) to 0.262.1 (`7e40323`, branch `release/0.262.x`, tag `v0.262.1`), in dependencies and overrides; one lockfile entry. 0.262.1 is 0.262.0 plus the `vcp` preset's two version words and nothing else. The site still imports the preset unchanged, and `next/src/lib/shell-config.ts` stops the build when the preset's banner names a version other than `PROTOCOL_VERSION` (`next/src/lib/site.ts`), so a later repin onto a kit without this change fails loudly instead of putting "Draft" back. **What a visitor sees change:** on every page, at 768 px and wider, the banner above the header reads "An open protocol · v1.0" (was "An open protocol · v0.1 · Draft") and still links to `/protocol-stack`. On `/protocol-stack`, VCP's Status reads "v1.0" (was "v0.1 · Draft"). On `/terms`, the paragraph under "What this site does not warrant" opens "The protocol is at v1.0, and each specification carries its own version and status on its page." (was "The protocol is at v0.1 and is explicitly in draft."), and Last updated reads 7 December 2026 (was 9 August 2026). The layer lines this branch first carried (the encoding stack, the glossary, the sitemap, the home card, the drawing) went live from main in `56d4529`; the branch now carries main's words for them. Prepared at `482a420`, `d001817` and `025ada2`, brought onto main `b780493` here.
+**The protocol says v1.0.** `@vf/site-kit` 0.262.0 (`bb9d742`) to 0.262.1 (`7e40323`, branch `release/0.262.x`, tag `v0.262.1`), in dependencies and overrides; one lockfile entry. 0.262.1 is 0.262.0 plus the `vcp` preset's two version words and nothing else. The site still imports the preset unchanged, and `next/src/lib/shell-config.ts` stops the build when the preset's banner names a version other than `PROTOCOL_VERSION` (`next/src/lib/site.ts`), so a later repin onto a kit without this change fails loudly instead of putting "Draft" back. **What a visitor sees change:** on every page, at 768 px and wider, the banner above the header reads "An open protocol · v1.0" (was "An open protocol · v0.1 · Draft") and still links to `/protocol-stack`. On `/protocol-stack`, VCP's Status reads "v1.0" (was "v0.1 · Draft"). On `/terms`, the paragraph under "What this site does not warrant" opens "The protocol is at v1.0, and each specification carries its own version and status on its page." (was "The protocol is at v0.1 and is explicitly in draft."), and Last updated reads 7 December 2026 (was 9 August 2026). The layer lines this branch first carried (the encoding stack, the glossary, the sitemap, the home card, the drawing) went live from main in `56d4529`; the branch now carries main's words for them. Prepared at `482a420`, `d001817` and `025ada2`, brought onto main at `b780493` (`5ab56a2`) and at `13891a5` here.
 
-Revert target: `dpl_81zXPT4rJHokwdknAJWi5YaaGzmT` (`b780493`), the production deploy serving this site when the branch was brought onto it (Ready, read from the Vercel API, 2026-12-07).
+Revert target: `dpl_9az4PSmG4Dqcjh5MvE9C6m9mwtk3` (`13891a5`), the production deploy serving this site when the branch was last brought onto main (Ready, read from the Vercel API, 2026-12-07).
