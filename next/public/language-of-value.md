@@ -39,7 +39,7 @@ Two disciplines so this teaches instead of nags: speak in the Value-First words 
 | dashboard | **Value View** | a view that reads value, not activity |
 | market valuation / price-as-value | **Value Assignment** | value assigned by the beholder, not the market price |
 | Gantt chart / project timeline | **Value Gantt** | sequences by value delivered, not tasks completed |
-| value ladder / ascending offers / rungs | **The Value Ascent** | a climb in value, not a ladder of ever-bigger offers |
+| value ladder / ascending offers / rungs *(our offers)* | **[AI-native coaching](https://valuefirstteam.com/language-of-value/ai-native-coaching)** or **[The Build](https://valuefirstteam.com/language-of-value/the-build)** | two offers a person chooses by what they want, not rungs on a ladder |
 | tribal knowledge / know-how trapped in heads | **Human Domain Expertise (HDE)** | expertise you own and make legible, not folklore |
 | central gatekeeper / bottleneck / command-and-control admin | **The Orchestrator** | coordinates flow, never a chokepoint |
 | sparring / pushback | **Sharpen the Value** / **Refine the Value** | you sharpen and refine the value together; you don't spar against a person |
