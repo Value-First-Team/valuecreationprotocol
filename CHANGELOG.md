@@ -793,10 +793,10 @@ Revert target: `dpl_3aRXCWZyoSMeYSUAhxGntFe52kwg` (`947a7ca`), the production de
 
 Revert target: `dpl_424oqUrLxfe697f9A44vYBQPNC6j` (`b506c22`), the production deploy serving this site before this push.
 
-## 2026-12-07 — deploy MERGEPENDING
+## 2026-12-07 — deploy 5ab56a2
 **Breaking:** No
 **Consumer action:** None.
-**Commit:** `MERGEPENDING`
+**Commit:** `5ab56a2`
 **Owner:** showcase (the canon lane, convened by V, session fcd7f62d; Chris's rulings of 2026-12-07, MainBrain log.md 2026-12-07T19:30Z: the banner moves now with the Lexicon and VCP-Lang to follow, and the protocol isn't a draft, each layer showing its own version on its own page; V's split of 2026-12-07, log.md 21:45Z: the layers shipped from main in `56d4529`, and what states the protocol's own version stays here; Codex's banner words; Showcase's kit `@vf/site-kit` 0.262.1)
 
 **HELD: prepared on branch `showcase/vcp-protocol-1.0` and not deployed.** The release waits for Nectar's verification (Chris, 2026-12-07). The date in this heading is the day the branch was cut; when the release merges, set it to the UTC date of its production deploy, and move /terms "Last updated" with it if that is another day.
