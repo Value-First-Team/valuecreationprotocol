@@ -802,3 +802,13 @@ Revert target: `dpl_424oqUrLxfe697f9A44vYBQPNC6j` (`b506c22`), the production de
 **Two kept lines on `/value-graph` follow VCP-Lang's confirm.** What a visitor sees change, under "The encoding stack": the Layer C line reads "**Layer C — Value Graph** — relational structure. Connects intention, work, evidence, and what people actually received." (was "…relational structure. How those declarations connect into mutual value creation.", whose declarations the confirmed reversal had removed). The companion-documents line reads "VCP Canonical Reference v1.0 (which establishes the encoding stack), Value-First Lexicon (Layer A), VCP-Lang (Layer B).", the two names linking to `/lexicon` and `/vcp-lang` (was "…Value-First Lexicon Canon Doc v0.1 (Layer A), VCP-Lang Canon Doc v0.1 (Layer B)."). No other page moves.
 
 Revert target: `dpl_81zXPT4rJHokwdknAJWi5YaaGzmT` (`b780493`), the production deploy serving this site before this push.
+
+## 2026-12-07 — deploy 11b6f6a
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `11b6f6a`
+**Owner:** showcase (found at the live gate of `336b45b`, same round)
+
+On `/lexicon`, `/vcp-lang` and `/value-graph`, a link inside the reference's prose (the term links and the two companion links) shows its hairline teal underline at rest, as its own style rule always meant; before this it read as plain teal text with no underline. Nothing else moves: no word, no layout, no other page.
+
+Revert target: `dpl_EPAmqjT26YCqjKXQbe9a7vZayf8z` (`2ed86eb`), the production deploy serving this site before this push.
