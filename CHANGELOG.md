@@ -772,3 +772,13 @@ Revert target: `dpl_AMUuMKBzpchGF6DHQy6UKcT4Uav2` (`121c8ac`), the production de
 On `/value-graph`, the end of the reference draws one rule before "When in doubt, check this document." instead of two in a row; the second came from the team-only block that sat between them. No word changes, and no other page moves.
 
 Revert target: `dpl_tHcvEJme1V3ebYHqmEv6oakxyubY` (`b1679a8`), the production deploy serving this site before this push; `dpl_AMUuMKBzpchGF6DHQy6UKcT4Uav2` (`121c8ac`) is the one before db90a02.
+
+## 2026-12-07 — deploy f006b30
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `f006b30`
+**Owner:** showcase (convened by V; Chris set the Value Ascent aside on 2026-12-04 and approved the value ladder's replacement words on 2026-12-07, `L1-data-identity-context/wiki/decisions/2026-12-04-the-build-and-ai-native-coaching-are-public-the-value-ascent-is-set-aside.md`; Motif's `@vf/brand` 0.246.0 and `@vf/recipes` 0.222.0, `log.md` 2026-12-07T19:54Z)
+
+**"The Value Ascent" leaves this site.** `@vf/brand` 0.242.0 (`1736449`) to 0.246.0 (`f1b81ec`, the `v0.246.0` tag's commit); `@vf/recipes` 0.219.0 (`faf23b6`) to 0.222.0 (`d7bbd0c`, `v0.222.0`); `@vf/design-engine` 0.183.0 (`5d76302`) to 0.198.0 (`7044ddc`, `v0.198.0`), because `@vf/brand` 0.244.0 and later do not build on an engine below 0.197.0. All three in dependencies and overrides, one lockfile entry each. `@vf/ui` stays at `239e968`; `@vf/site-kit` and `@vf/value-path-core` do not move. `next/public/language-of-value.md` is rebuilt from the brain's canon pack (`language-of-value-pack.md` at `5a5f239e11`): 8,465 bytes, one line different from the file it replaces. **What a visitor sees change:** on `/language-of-value`, the "value ladder / ascending offers / rungs" swap card's back says "AI-native coaching or The Build" with no picture, its line is "two offers a person chooses by what they want, not rungs on a ladder", and its "Go deeper" goes to the Value Ladder page instead of the Value Ascent's. Row 20 of the paste-in block and of the `/language-of-value.md` download reads the same: "value ladder / ascending offers / rungs *(our offers)*", **AI-native coaching** or **The Build**, each linked to its page on valuefirstteam.com. The engine's fifteen releases between the two pins add exports and change door and shelf words this site does not draw; one token (`--vf-overlay-blur`, 14px) gains in the engine the value `@vf/ui` already gave it. Whatever the live check after this deploy finds on the site's other pages is in `log.md` for this deploy.
+
+Revert target: `dpl_3aRXCWZyoSMeYSUAhxGntFe52kwg` (`947a7ca`), the production deploy serving this site before this push.
