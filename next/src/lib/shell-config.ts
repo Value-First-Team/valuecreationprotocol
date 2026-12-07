@@ -35,11 +35,19 @@
  * This module stays as the site's stable import point (SiteShell in
  * src/app/layout.tsx imports SHELL_CONFIG from here).
  *
+ * THE BANNER NAMES THE PROTOCOL'S VERSION, so it has to agree with the pages
+ * that state it (/protocol-stack and /terms, from PROTOCOL_VERSION in
+ * lib/site.ts). The preset says "An open protocol · v1.0" from @vf/site-kit
+ * 0.262.1 (release/0.262.x). A repin onto a kit whose preset names another
+ * version stops the build below, by name, instead of shipping a banner the
+ * pages contradict; the fix is the preset in the kit, then a repin.
+ *
  * Source: constellation registry (@vf/site-kit/registry) — CONSTELLATION_PRESETS['vcp']
  */
 
 import { CONSTELLATION_PRESETS } from '@vf/site-kit/registry';
 import type { SiteShellConfig } from '@vf/site-kit/types';
+import { PROTOCOL_VERSION } from '@/lib/site';
 
 const preset = CONSTELLATION_PRESETS['vcp'];
 
@@ -50,6 +58,15 @@ if (!preset?.shellConfig) {
       '@vf/site-kit to a commit whose registry carries the vcp node shellConfig ' +
       '(0.22.1 or later, which is where Language of Value, the site-local legal ' +
       'links and navBreakpoint live).'
+  );
+}
+
+const bannerLabel = preset.shellConfig.headerHat?.highlight?.label ?? '';
+if (!bannerLabel.endsWith(`· v${PROTOCOL_VERSION}`)) {
+  throw new Error(
+    `CONSTELLATION_PRESETS['vcp'] labels the banner "${bannerLabel}", but this site states the protocol at ` +
+      `v${PROTOCOL_VERSION} (PROTOCOL_VERSION in src/lib/site.ts). Change the preset in @vf/site-kit and repin, ` +
+      'or move PROTOCOL_VERSION together with the pages that state it.'
   );
 }
 

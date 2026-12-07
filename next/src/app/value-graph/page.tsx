@@ -17,18 +17,12 @@
 // hand-roll-exempt: the body mount — canon HTML in the site's spec-prose class inside the shared SpecArchetype
 // shell, as /lexicon and /vcp-lang render theirs; nothing here is a control.
 import type { Metadata } from 'next';
-import { CARD_FLAVOR } from '@vf/value-path-core/vocab-data';
 import { SITE } from '@/lib/site';
 import { SpecArchetype } from '@/components/SpecArchetype';
 import { renderCanonReference, renderStagedMarkdown, STAGED_FILES } from '@/lib/markdown';
+import { VALUE_GRAPH } from '@/lib/value-graph';
 
-function cardLine(slug: string): string {
-  const line = CARD_FLAVOR.find((c) => c.slug === slug)?.flavor;
-  if (!line) throw new Error(`[value-graph] the pinned snapshot has no card line for ${slug}.`);
-  return line;
-}
-
-const LEAD = cardLine('value-graph');
+const LEAD = VALUE_GRAPH.cardLine;
 
 export const metadata: Metadata = {
   title: 'Value Graph',

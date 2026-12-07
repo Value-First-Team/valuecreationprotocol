@@ -2,11 +2,17 @@
  * /encoding-stack — overview hub for Lexicon → VCP-Lang → Value Graph.
  * React port of src/pages/encoding-stack.astro. .encoding-* styling lives in
  * vcp-archetypes.css (ported from the page's <style> block).
+ *
+ * Each layer shows its own version (ruled 2026-12-07, MainBrain log.md 2026-12-07T19:30Z): the
+ * overview states none of its own. The Value Graph's card, version and status line read the
+ * confirmed reference through lib/value-graph.ts; the Lexicon and VCP-Lang are still the May 2026
+ * drafts at v0.1, and their lines here move when their own pages do.
  */
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { Diagram } from '@/components/Diagram';
+import { VALUE_GRAPH } from '@/lib/value-graph';
 
 export const metadata: Metadata = {
   title: 'Encoding Stack',
@@ -34,8 +40,8 @@ const LAYER_CARDS = [
   {
     eyebrow: 'Layer C',
     title: 'Value Graph (relational)',
-    body: 'The specification for encoding mutual value creation as a platform-agnostic relational structure. The Value Graph formalizes relationships the Value-First methodology already describes — particularly the Three-Org Model and the Value Path — into a graph specification AI systems can traverse.',
-    cta: 'Read the Value Graph spec v0.1',
+    body: VALUE_GRAPH.opening,
+    cta: `Read the Value Graph reference v${VALUE_GRAPH.version}`,
     href: '/value-graph',
   },
 ];
@@ -48,10 +54,6 @@ export default function EncodingStackPage() {
       lead="VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack — lexical, structural, relational."
     >
       <dl className="encoding-meta" aria-label="Document status">
-        <div className="encoding-meta-row">
-          <dt className="encoding-meta-label">Version</dt>
-          <dd className="encoding-meta-value">v0.1</dd>
-        </div>
         <div className="encoding-meta-row">
           <dt className="encoding-meta-label">Status</dt>
           <dd className="encoding-meta-value encoding-meta-status">Active</dd>
@@ -119,9 +121,10 @@ export default function EncodingStackPage() {
 
         <h2 className="t-h2">Status</h2>
         <p>
-          All three layers are at v0.1 — defined, scoped, and entering implementation. The Lexicon
-          has the longest history (descended from a multi-year language guide). VCP-Lang is the
-          newest layer. The Value Graph is being formalized from existing relational frameworks.
+          Each layer carries its own version and status on its own page. The Value Graph reference
+          is at v{VALUE_GRAPH.version}. The Lexicon and VCP-Lang are at v0.1, the drafts published in
+          May 2026. The Lexicon has the longest history (descended from a multi-year language guide).
+          VCP-Lang is the newest layer.
         </p>
         <p>
           The encoding stack is not VCP. It is the substrate that makes VCP executable. VCP can be

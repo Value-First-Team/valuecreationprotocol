@@ -12,6 +12,7 @@ import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
 import { frameworkDefinedTerms } from '@vf/site-kit/framework';
 import { getTraps, getValuePathStages, getUnifiedGoals } from '@/lib/sanity/canon';
+import { VALUE_GRAPH } from '@/lib/value-graph';
 
 export const metadata: Metadata = {
   title: 'Glossary',
@@ -58,7 +59,8 @@ const PROTOCOL_TERMS: Array<{ term: string; def: string; link?: string }> = [
   },
   {
     term: 'Value Graph',
-    def: 'Layer C of the encoding stack. The specification for encoding mutual value creation as a platform-agnostic relational structure. Three-Org Model and Value Path expressed as graph traversal.',
+    // The confirmed reference's own opening, read from the pinned snapshot (lib/value-graph.ts).
+    def: VALUE_GRAPH.opening,
     link: '/value-graph',
   },
   {

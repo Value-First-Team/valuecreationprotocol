@@ -19,10 +19,10 @@
 // the h2/p/ul that stylesheet styles and adds no layout of its own. The global shell
 // above it (SiteShell, header, footer) is @vf/site-kit, applied in app/layout.tsx.
 import type { Metadata } from 'next';
-import { SITE } from '@/lib/site';
+import { SITE, PROTOCOL_VERSION } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 
-const LAST_UPDATED = '9 August 2026';
+const LAST_UPDATED = '7 December 2026';
 
 export const metadata: Metadata = {
   title: 'Terms',
@@ -82,9 +82,10 @@ export default function TermsPage() {
           the law permits.
         </p>
         <p>
-          The protocol is at <strong>v0.1</strong> and is explicitly in draft. Specifications on this
-          site can change, and pages can be revised or withdrawn as the work develops. If you need a
-          fixed reference, cite the version and the date you read it.
+          The protocol is at <strong>v{PROTOCOL_VERSION}</strong>, and each specification carries its own
+          version and status on its page. Specifications on this site can change, and pages can be
+          revised or withdrawn as the work develops. If you need a fixed reference, cite the version
+          and the date you read it.
         </p>
 
         <h2>Availability</h2>

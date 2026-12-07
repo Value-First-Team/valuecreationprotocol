@@ -14,6 +14,7 @@ import { PACK_COUNTS } from '@/lib/language-of-value';
 import { countWord, countWordCapital } from '@vf/brand/methodology';
 import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
+import { VALUE_GRAPH } from '@/lib/value-graph';
 
 interface Route {
   href: string;
@@ -50,7 +51,7 @@ const ENCODING: Route[] = [
   { href: '/encoding-stack', title: 'Encoding Stack — Overview', summary: 'The three-layer substrate that makes VCP machine-parseable — lexical, structural, relational.', meta: 'Overview' },
   { href: '/lexicon', title: 'Value-First Lexicon', summary: 'Layer A — the lexical substrate. The canonical vocabulary every implementation reads from.', meta: 'Layer A' },
   { href: '/vcp-lang', title: 'VCP-Lang', summary: 'Layer B — the structural substrate. The grammar that encodes value relationships in machine-parseable form.', meta: 'Layer B' },
-  { href: '/value-graph', title: 'Value Graph', summary: 'Layer C — the relational substrate. The graph topology that describes how value moves between actors.', meta: 'Layer C' },
+  { href: '/value-graph', title: 'Value Graph', summary: `Layer C — the relational substrate. ${VALUE_GRAPH.cardLine}`, meta: 'Layer C' },
 ];
 
 const MANIFESTOS: Route[] = MANIFESTO_PAGES.map((m, i) => ({

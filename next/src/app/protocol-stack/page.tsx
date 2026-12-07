@@ -3,7 +3,7 @@
  * port of src/pages/protocol-stack.astro.
  */
 import type { Metadata } from 'next';
-import { SITE, PROTOCOL_PEERS } from '@/lib/site';
+import { SITE, PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
 
@@ -45,7 +45,7 @@ const PROTOCOLS: ProtocolCard[] = [
     name: 'Value Creation Protocol',
     scope: 'The value-creation layer. What creates value, for whom, and why — the operating methodology that translates capability and context into realized outcomes across customer, operations, and finance.',
     owner: 'Value-First Team',
-    status: 'v0.1 · Draft',
+    status: `v${PROTOCOL_VERSION}`,
     href: '/positioning',
     linkLabel: 'Read the positioning paper',
     external: false,

@@ -22,6 +22,14 @@ export const SITE = {
 } as const;
 
 /**
+ * The protocol's own version, as the banner, /protocol-stack and /terms state it. Ruled 2026-12-07 (MainBrain log.md
+ * 2026-12-07T19:30Z): the version says the protocol's claims and reference are stable, and each encoding layer shows
+ * its own version on its own page. The banner's words are the kit's (CONSTELLATION_PRESETS['vcp'] in @vf/site-kit);
+ * lib/shell-config.ts stops the build when they name another version.
+ */
+export const PROTOCOL_VERSION = '1.0';
+
+/**
  * Peer protocols in the AI-native stack.
  */
 export const PROTOCOL_PEERS = {
