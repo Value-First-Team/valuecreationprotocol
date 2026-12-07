@@ -12,7 +12,10 @@
  * word, under the two headings of the brief he approved. The rest of the May text (its entity and relationship
  * lists and every section built on them) left the page with this change; it is in git history. Two of the kept lines
  * described VCP-Lang as grammar declaring postures; they changed on 2026-12-07 with VCP-Lang's confirm, which carried
- * that reversal by name, and now use the confirmed VCP-Lang reference's own words.
+ * that reversal by name, and now use the confirmed VCP-Lang reference's own words. Two more followed the same day as
+ * small fixes of that ruling: Layer C's second sentence is the Value Graph's card line (its "those declarations" no
+ * longer pointed at anything), and the companion line names and links the Lexicon and VCP-Lang pages, which print
+ * their own versions.
  *
  * The lead is the Value Graph's card line, read from the same snapshot's vocabulary. No Sanity read.
  */
