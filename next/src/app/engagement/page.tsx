@@ -3,6 +3,10 @@
  * of src/pages/engagement.astro. .hub-pathway* / .hub-attribution styling lives
  * in vcp-archetypes.css (HubArchetype block).
  */
+// hand-roll-exempt: a hub page in this site's own HubArchetype shell. The four ways in and the attribution band are
+// the markup vcp-archetypes.css dresses (.hub-pathway*, .hub-attribution), as on every hub page here; each link is
+// a plain anchor. Touched on 2026-12-07 for words only (the Lexicon and VCP-Lang release), so the layout stays as it
+// renders today.
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
@@ -58,10 +62,10 @@ const PATHWAYS: Pathway[] = [
   {
     num: '§ 03 · Contribute',
     title: 'Contribute',
-    body: 'The encoding stack is in active development. Lexicon entries, VCP-Lang refinements, Value Graph extensions, and methodology canon corrections are welcome — under the editorial governance of the originating firm.',
+    // Lexicon entries and VCP-Lang refinements left this invitation on 2026-12-07: for both layers, the pages say
+    // the Value-First Team keeps them and name no way to propose changes until a working one exists.
+    body: 'The encoding stack is in active development. Value Graph extensions and methodology canon corrections are welcome — under the editorial governance of the originating firm.',
     links: [
-      { label: 'Lexicon', href: '/lexicon' },
-      { label: 'VCP-Lang', href: '/vcp-lang' },
       { label: 'Value Graph', href: '/value-graph' },
       { label: 'GitHub', href: SITE.github, external: true },
     ],

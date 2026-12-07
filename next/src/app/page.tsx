@@ -85,8 +85,8 @@ const ENTRY_CARDS = [
     num: '§ 02.1',
     eyebrow: 'Encoding stack',
     title: 'Lexicon · VCP-Lang · Value Graph',
-    body: 'The technical specification: three layers that compile a value statement into an addressable graph the protocol can operate on.',
-    meta: `${ENCODING_SPECS} SPECS · v0.1`,
+    body: "The protocol's encoding stack has three layers: the Lexicon, VCP-Lang and the Value Graph.",
+    meta: `${ENCODING_SPECS} SPECS`,
     href: '/encoding-stack',
   },
   {

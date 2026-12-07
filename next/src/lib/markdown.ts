@@ -155,6 +155,40 @@ export function renderCanonReference(master: string): { html: string; version: s
 }
 
 /**
+ * A canon reference's opening as plain text, read from the same pinned copy `renderCanonReference` reads: the
+ * paragraphs between its header lines and its first rule (`---`), with comments left out, a wikilink as its label
+ * and bold as its words. For a page that names the framework in a card, a definition list or a link, where the
+ * reference's own words belong and a link inside a link cannot. Fails the build when the opening is missing or still
+ * carries markup this reader does not flatten; a page never prints a stand-in or a half-rendered sentence.
+ */
+export function canonReferenceOpening(master: string): { version: string; paragraphs: string[] } {
+  const raw = readSnapshot(master);
+  if (!raw) throw new Error(`[markdown] ${master} is not in the pinned canon snapshot.`);
+  const version = raw.match(/^\*\*Version:\*\*\s*(.+?)\s*$/m)?.[1];
+  if (!version) throw new Error(`[markdown] ${master}: no Version line.`);
+  const body = raw
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/^# .*\r?\n/, '')
+    .replace(/^\*\*(Owner|Version|Effective Date):\*\*.*\r?\n/gm, '');
+  const opening = body.split(/^---[ \t]*$/m)[0] ?? '';
+  const paragraphs = opening
+    .split(/\r?\n[ \t]*\r?\n/)
+    .map((p) =>
+      p
+        .replace(/\[\[[a-z0-9-]+\|([^\]]+)\]\]/g, '$1')
+        .replace(/\[\[([a-z0-9-]+)\]\]/g, (_m, slug: string) => publicTerm(slug) ?? slug)
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim()
+    )
+    .filter(Boolean);
+  if (paragraphs.length === 0) throw new Error(`[markdown] ${master}: no opening before its first rule.`);
+  const left = paragraphs.find((p) => /[[\]<>*`#_]/.test(p));
+  if (left) throw new Error(`[markdown] ${master}: the opening still carries markup after flattening: "${left}".`);
+  return { version, paragraphs };
+}
+
+/**
  * Strip the first H1 from rendered HTML — many canon docs start with their own
  * H1, but the page layout already renders the title.
  */
@@ -165,8 +199,8 @@ export function stripFirstH1(html: string): string {
 /** Map of well-known canon docs → staged filename. */
 export const STAGED_FILES = {
   vcpCanonicalReference: 'vcp-canonical-reference.md',
-  lexicon: 'vft-lexicon-canon-v0_1.md',
-  vcpLang: 'vcp-lang-canon-v0_1.md',
+  lexicon: 'value-first-lexicon-canonical-reference.md',
+  vcpLang: 'vcp-lang-canonical-reference.md',
   valueGraph: 'value-graph-canonical-reference.md',
   valueGraphMayKept: 'value-graph-may-2026-kept.md',
   teach: 'teach-values-canonical-reference.md',

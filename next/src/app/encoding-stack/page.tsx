@@ -2,11 +2,23 @@
  * /encoding-stack — overview hub for Lexicon → VCP-Lang → Value Graph.
  * React port of src/pages/encoding-stack.astro. .encoding-* styling lives in
  * vcp-archetypes.css (ported from the page's <style> block).
+ *
+ * Each layer shows its own version (ruled 2026-12-07, MainBrain log.md 2026-12-07T19:30Z): the
+ * overview states none of its own. Each layer's card prints its confirmed reference's first sentence and
+ * its version, read through lib/stack-layers.ts, so the cards move with a pin bump. The paragraph on how
+ * the layers work together is VCP-Lang's reference's own two sentences on where it sits. The page's
+ * stack-wide framing (the lead, the description, "machine-parseable", "executable") is the protocol's
+ * own, and waits for the protocol's walk.
  */
+// hand-roll-exempt: a hub page in this site's own HubArchetype shell. The layer cards, the status box and the
+// two prose sections are the markup vcp-archetypes.css dresses (.hub-grid/.hub-card, .encoding-meta,
+// .encoding-intro/.encoding-close), as on every hub page here; the drawing is the site's Diagram. Nothing here is
+// a control. Touched on 2026-12-07 for words only (the layers' confirmed words), so the layout stays as it renders today.
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { Diagram } from '@/components/Diagram';
+import { LEXICON, VCP_LANG, VALUE_GRAPH } from '@/lib/stack-layers';
 
 export const metadata: Metadata = {
   title: 'Encoding Stack',
@@ -20,22 +32,22 @@ const LAYER_CARDS = [
   {
     eyebrow: 'Layer A',
     title: 'Lexicon (lexical)',
-    body: 'The structured vocabulary of VCP. Each entry encodes a load-bearing term with its industrial counterpart, operational definition, distinguishing signals, and contrastive training pairs. The Lexicon is the formal evolution of the Value-First Language Translation Guide.',
-    cta: 'Read the Lexicon v0.1',
+    body: LEXICON.firstSentence,
+    cta: `Read the Lexicon reference v${LEXICON.version}`,
     href: '/lexicon',
   },
   {
     eyebrow: 'Layer B',
     title: 'VCP-Lang (structural)',
-    body: 'The grammar for declaring Values, Context, and Trust in parseable syntax. VCP-Lang declarations are structured statements AI systems can read, validate, and execute against. VCP-Lang descends from the March 2026 HCP-Lang work.',
-    cta: 'Read the VCP-Lang spec v0.1',
+    body: VCP_LANG.firstSentence,
+    cta: `Read the VCP-Lang reference v${VCP_LANG.version}`,
     href: '/vcp-lang',
   },
   {
     eyebrow: 'Layer C',
     title: 'Value Graph (relational)',
-    body: 'The specification for encoding mutual value creation as a platform-agnostic relational structure. The Value Graph formalizes relationships the Value-First methodology already describes — particularly the Three-Org Model and the Value Path — into a graph specification AI systems can traverse.',
-    cta: 'Read the Value Graph spec v0.1',
+    body: VALUE_GRAPH.firstSentence,
+    cta: `Read the Value Graph reference v${VALUE_GRAPH.version}`,
     href: '/value-graph',
   },
 ];
@@ -48,10 +60,6 @@ export default function EncodingStackPage() {
       lead="VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack — lexical, structural, relational."
     >
       <dl className="encoding-meta" aria-label="Document status">
-        <div className="encoding-meta-row">
-          <dt className="encoding-meta-label">Version</dt>
-          <dd className="encoding-meta-value">v0.1</dd>
-        </div>
         <div className="encoding-meta-row">
           <dt className="encoding-meta-label">Status</dt>
           <dd className="encoding-meta-value encoding-meta-status">Active</dd>
@@ -68,8 +76,7 @@ export default function EncodingStackPage() {
 
       <Diagram
         name="encoding-stack"
-        alt="Three layers: Lexicon (lexical) → VCP-Lang (structural) → Value Graph (relational)"
-        caption="Each layer makes a different aspect of VCP machine-executable."
+        alt="The protocol's encoding stack has three layers: the Lexicon, VCP-Lang and the Value Graph. The records are written in the Lexicon's words, and the Value Graph is built on them."
       />
 
       <section className="encoding-intro">
@@ -82,7 +89,6 @@ export default function EncodingStackPage() {
         </p>
         <p>
           The encoding stack gives VCP a substrate that does not depend on prompt-level overrides.
-          Each layer makes a different aspect of VCP machine-executable.
         </p>
       </section>
 
@@ -110,19 +116,13 @@ export default function EncodingStackPage() {
       <section className="encoding-close">
         <h2 className="t-h2">How the layers work together</h2>
         <p>
-          A VCP-aligned system declares its values, context, and trust commitments using{' '}
-          <em>VCP-Lang</em>, references terms whose meaning is fixed by the <em>Lexicon</em>, and
-          operates over relationships modeled in the <em>Value Graph</em>. An AI system reading those
-          declarations can verify alignment, surface drift, and generate outputs that respect the
-          protocol without re-deriving the methodology from natural-language description.
+          The protocol&apos;s encoding stack has three layers: the Lexicon, VCP-Lang and the Value
+          Graph. The records are written in the Lexicon&apos;s words, and the Value Graph is built on
+          them.
         </p>
 
         <h2 className="t-h2">Status</h2>
-        <p>
-          All three layers are at v0.1 — defined, scoped, and entering implementation. The Lexicon
-          has the longest history (descended from a multi-year language guide). VCP-Lang is the
-          newest layer. The Value Graph is being formalized from existing relational frameworks.
-        </p>
+        <p>Each layer carries its own version and status on its own page.</p>
         <p>
           The encoding stack is not VCP. It is the substrate that makes VCP executable. VCP can be
           referenced without invoking the encoding stack; the encoding stack should not be referenced

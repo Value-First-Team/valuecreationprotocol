@@ -12,6 +12,7 @@ import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
 import { frameworkDefinedTerms } from '@vf/site-kit/framework';
 import { getTraps, getValuePathStages, getUnifiedGoals } from '@/lib/sanity/canon';
+import { LEXICON, VCP_LANG, VALUE_GRAPH } from '@/lib/stack-layers';
 
 export const metadata: Metadata = {
   title: 'Glossary',
@@ -48,17 +49,18 @@ const PROTOCOL_TERMS: Array<{ term: string; def: string; link?: string }> = [
   },
   {
     term: 'Value-First Lexicon',
-    def: 'Layer A of the encoding stack. The structured vocabulary of VCP — each entry encodes a load-bearing term with its industrial counterpart, operational definition, and contrastive training pairs.',
+    // Each layer's entry is its confirmed reference's first sentence, read from the pinned snapshot (lib/stack-layers.ts).
+    def: `Layer A of the encoding stack. ${LEXICON.firstSentence}`,
     link: '/lexicon',
   },
   {
     term: 'VCP-Lang',
-    def: 'Layer B of the encoding stack. The grammar for declaring Values, Context, and Trust in parseable syntax. Descends from the March 2026 HCP-Lang work.',
+    def: `Layer B of the encoding stack. ${VCP_LANG.firstSentence}`,
     link: '/vcp-lang',
   },
   {
     term: 'Value Graph',
-    def: 'Layer C of the encoding stack. The specification for encoding mutual value creation as a platform-agnostic relational structure. Three-Org Model and Value Path expressed as graph traversal.',
+    def: `Layer C of the encoding stack. ${VALUE_GRAPH.firstSentence}`,
     link: '/value-graph',
   },
   {
