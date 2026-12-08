@@ -812,3 +812,13 @@ Revert target: `dpl_81zXPT4rJHokwdknAJWi5YaaGzmT` (`b780493`), the production de
 On `/lexicon`, `/vcp-lang` and `/value-graph`, a link inside the reference's prose (the term links and the two companion links) shows its hairline teal underline at rest, as its own style rule always meant; before this it read as plain teal text with no underline. Nothing else moves: no word, no layout, no other page.
 
 Revert target: `dpl_EPAmqjT26YCqjKXQbe9a7vZayf8z` (`2ed86eb`), the production deploy serving this site before this push.
+
+## 2026-12-08 — deploy 9480676
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `9480676`
+**Owner:** showcase (V's dispatch, session fcd7f62d; Lathe's @vf/value-path-core 0.34.24; Chris confirmed Prospector on 2026-12-08)
+
+**`/lexicon` says Prospector.** `@vf/value-path-core` 0.34.20 (`7ae434e`) to 0.34.24 (`72148bd`); one lockfile entry, no other pin moves. What a visitor sees change, on `/lexicon`: the Value-First Lexicon reads Version 1.3, and the row "Prospect or target, for a person" reads "**Prospector**. They are still called by their stage: Audience, Researcher or Hand Raiser" (it read "The stage they are in: Audience, Researcher or Hand Raiser"). The banner, `/terms` and the `/protocol-stack` status are unchanged; the held v1.0 release is not part of this.
+
+Revert target: `dpl_9az4PSmG4Dqcjh5MvE9C6m9mwtk3` (`13891a5`), the production deploy serving this site before this push.
