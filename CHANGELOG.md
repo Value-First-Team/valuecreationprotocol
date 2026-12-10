@@ -822,3 +822,16 @@ Revert target: `dpl_EPAmqjT26YCqjKXQbe9a7vZayf8z` (`2ed86eb`), the production de
 **`/lexicon` says Prospector.** `@vf/value-path-core` 0.34.20 (`7ae434e`) to 0.34.24 (`72148bd`); one lockfile entry, no other pin moves. What a visitor sees change, on `/lexicon`: the Value-First Lexicon reads Version 1.3, and the row "Prospect or target, for a person" reads "**Prospector**. They are still called by their stage: Audience, Researcher or Hand Raiser" (it read "The stage they are in: Audience, Researcher or Hand Raiser"). The banner, `/terms` and the `/protocol-stack` status are unchanged; the held v1.0 release is not part of this.
 
 Revert target: `dpl_9az4PSmG4Dqcjh5MvE9C6m9mwtk3` (`13891a5`), the production deploy serving this site before this push.
+
+
+## 2026-12-10 — deploy 5432ae5
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `5432ae5`
+**Owner:** showcase (V's dispatch, session dd9b6654; the second pass of the door patience across the constellation)
+
+**A busy Studios door no longer stops the build on its first answer.** `@vf/site-kit` 0.262.0 to 0.262.0-door.1 (`4879ce6`, tag `v0.262.0-door.1`); the lockfile resolves `4879ce67ea26d50c90f6ece1e5ac47d510f64e6e`, one copy. This site reads the Friend reader and `aboutWork` from Studios at build. While `next build` runs each read now takes up to 8 tries on a busy answer (429, or 503 with Retry-After) or no answer, each wait the door's Retry-After but never under the doubling schedule (1.25 s, 2.5 s, 5 s) and never over 6 s, with no wait after 45 s, and one read per address serves every worker of the build. A refusal that never clears still stops the build by name, and production keeps its last good deploy. The same door stopped anotherorangemorning.com's build on 2026-12-09 and hubsessed.io's on 2026-12-08. A visitor's request is unchanged. The number is `0.262.0-door.1` because `release/0.262.x` holds 0.262.1 (the protocol banner held with the protocol's release), which this pin does not take. `next typegen`, `tsc` and `canon-drift-gate` clean.
+
+What a visitor sees is unchanged.
+
+Revert target: `dpl_2cesq59EpNShSBvuZZYtpSadKMhW` (`0541486`), the production deployment serving before this push.
