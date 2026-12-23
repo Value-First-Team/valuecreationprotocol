@@ -66,3 +66,7 @@ Canon updates flow vcp.com-first (editorial primary). All canon edits land via C
 ### PRD reference
 Full PRD at: `/mnt/d/Projects/value-first-operations/docs/plans/valuecreationprotocol-prd.md`
 Current task: FR-1 (repo + infrastructure). Showcase takes over at FR-4 (site shell).
+
+## Start every job here
+
+@../AGENTS.md
