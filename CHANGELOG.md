@@ -845,3 +845,13 @@ Revert target: `dpl_2cesq59EpNShSBvuZZYtpSadKMhW` (`0541486`), the production de
 **The seven framework pages (`/beliefs`, `/twelve-traps`, `/realities`, `/value-path`, `/five-layers`, `/three-orgs`, `/unified-views`) and `/what-is-value-first` each name the same page on valuefirstteam.com as the main one**, and they leave this site's sitemap (Chris, 23 December 2026). Several of our sites carry the same pages, and each copy told search engines it was the main one. The pages stay up here and no word on them changes.
 
 Revert target: `dpl_HZJw5LTQGk8hCpZNRBrZZJv7QmTm` (`ca0c077`), the production deployment serving before this push.
+
+## 2026-12-24 — deploy c4e9de6
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `c4e9de6`
+**Owner:** showcase
+
+**`/language-of-value` names valuefirstteam.com's word list as the main one**, and leaves this site's sitemap, as this site's other copied pages did on 23 December (Chris). The page stays up and no word on it changes. The two forwards for the Unified Strategy View and the Unified Operations View (`/unified-views/business-context`, `/unified-views/team-enablement`) now land on those pages' new addresses in one step.
+
+Revert target: `dpl_9Bo3KjLSsiGajn7JsacohzdvdDCi` (`4c96f87`), the production deployment serving before this push.
