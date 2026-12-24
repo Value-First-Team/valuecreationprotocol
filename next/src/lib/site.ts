@@ -362,3 +362,12 @@ export function peerIsLive(url: string): Promise<boolean> {
 export function getCrossCitation(path: string): CrossCitationEntry | null {
   return CROSS_CITATIONS[path] ?? null;
 }
+
+/**
+ * THE SEVEN FRAMEWORK PAGES HERE ARE COPIES of valuefirstteam.com's, which are the main ones (Chris, 2026-12-23): each
+ * names that page as its main address and leaves this site's sitemap (src/app/sitemap.ts reads this list). A family
+ * that is not on this list names its own address.
+ */
+export const COPIED_FRAMEWORK_PATHS: readonly string[] = [
+  '/beliefs', '/twelve-traps', '/realities', '/value-path', '/five-layers', '/three-orgs', '/unified-views',
+];

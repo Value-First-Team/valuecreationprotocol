@@ -27,6 +27,8 @@ const URL = `https://valuecreationprotocol.com${WHAT_IS_VALUE_FIRST_PATH}`;
 export const metadata: Metadata = {
   title: WHAT_IS_VALUE_FIRST_TITLE,
   description: WHAT_IS_VALUE_FIRST_DESCRIPTION,
+  // valuefirstteam.com's page is the main one and this is a copy of it (Chris, 2026-12-23).
+  alternates: { canonical: `https://valuefirstteam.com${WHAT_IS_VALUE_FIRST_PATH}` },
   openGraph: {
     title: WHAT_IS_VALUE_FIRST_TITLE,
     description: WHAT_IS_VALUE_FIRST_DESCRIPTION,

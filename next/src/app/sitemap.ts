@@ -14,14 +14,17 @@
 import path from 'node:path';
 import type { MetadataRoute } from 'next';
 import { sitemapEntries } from '@vf/recipes/sitemap';
-import { SITE } from '@/lib/site';
+import { COPIED_FRAMEWORK_PATHS, SITE } from '@/lib/site';
 
 // Required for `output: 'export'` — the sitemap route must be statically generated.
 export const dynamic = 'force-static';
+
+/** Copies of valuefirstteam.com's pages: each names that page as the main one, so it leaves this sitemap (Chris, 2026-12-23). */
+const COPIES = new Set<string>(['/what-is-value-first', ...COPIED_FRAMEWORK_PATHS]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return sitemapEntries({
     appDir: path.join(process.cwd(), 'src/app'),
     baseUrl: SITE.url,
-  });
+  }).filter((e) => !COPIES.has(new URL(e.url).pathname));
 }
