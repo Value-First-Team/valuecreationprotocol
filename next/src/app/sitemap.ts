@@ -20,7 +20,7 @@ import { COPIED_FRAMEWORK_PATHS, SITE } from '@/lib/site';
 export const dynamic = 'force-static';
 
 /** Copies of valuefirstteam.com's pages: each names that page as the main one, so it leaves this sitemap (Chris, 2026-12-23). */
-const COPIES = new Set<string>(['/what-is-value-first', ...COPIED_FRAMEWORK_PATHS]);
+const COPIES = new Set<string>(['/what-is-value-first', '/language-of-value', ...COPIED_FRAMEWORK_PATHS]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return sitemapEntries({
