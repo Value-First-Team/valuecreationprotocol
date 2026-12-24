@@ -835,3 +835,13 @@ Revert target: `dpl_9az4PSmG4Dqcjh5MvE9C6m9mwtk3` (`13891a5`), the production de
 What a visitor sees is unchanged.
 
 Revert target: `dpl_2cesq59EpNShSBvuZZYtpSadKMhW` (`0541486`), the production deployment serving before this push.
+
+## 2026-12-23 — deploy 8900307
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `8900307`
+**Owner:** showcase
+
+**The seven framework pages (`/beliefs`, `/twelve-traps`, `/realities`, `/value-path`, `/five-layers`, `/three-orgs`, `/unified-views`) and `/what-is-value-first` each name the same page on valuefirstteam.com as the main one**, and they leave this site's sitemap (Chris, 23 December 2026). Several of our sites carry the same pages, and each copy told search engines it was the main one. The pages stay up here and no word on them changes.
+
+Revert target: `dpl_HZJw5LTQGk8hCpZNRBrZZJv7QmTm` (`ca0c077`), the production deployment serving before this push.
