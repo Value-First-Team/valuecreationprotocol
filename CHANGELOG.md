@@ -855,3 +855,13 @@ Revert target: `dpl_HZJw5LTQGk8hCpZNRBrZZJv7QmTm` (`ca0c077`), the production de
 **`/language-of-value` names valuefirstteam.com's word list as the main one**, and leaves this site's sitemap, as this site's other copied pages did on 23 December (Chris). The page stays up and no word on it changes. The two forwards for the Unified Strategy View and the Unified Operations View (`/unified-views/business-context`, `/unified-views/team-enablement`) now land on those pages' new addresses in one step.
 
 Revert target: `dpl_9Bo3KjLSsiGajn7JsacohzdvdDCi` (`4c96f87`), the production deployment serving before this push.
+
+## 2026-12-24 — deploy 1126e78
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `1126e78`
+**Owner:** showcase
+
+**`/what-is-value-first` says what Value-First means before anything else.** It opens with "Value-First means leading with value: you create it and give it before you ask for anything, whether or not you ever do." Chris said yes to that sentence on 24 December, and his own follows it, unchanged. Three of the five doors at the foot are brought up to date: valuecreationprotocol.com, valuefirstteam.com and ainativeshift.com. The page is one shared page, so every site that shows it changes the same way: `@vf/site-kit` 0.262.0-door.1 to 0.262.0-door.2, which changes that page and nothing else.
+
+Revert target: `dpl_DWsfwXzWKoVABJjrkecTvS8e7WiT` (`d533fc7`), the production deploy serving this site before this push.
