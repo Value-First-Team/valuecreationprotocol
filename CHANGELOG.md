@@ -865,3 +865,13 @@ Revert target: `dpl_9Bo3KjLSsiGajn7JsacohzdvdDCi` (`4c96f87`), the production de
 **`/what-is-value-first` says what Value-First means before anything else.** It opens with "Value-First means leading with value: you create it and give it before you ask for anything, whether or not you ever do." Chris said yes to that sentence on 24 December, and his own follows it, unchanged. Three of the five doors at the foot are brought up to date: valuecreationprotocol.com, valuefirstteam.com and ainativeshift.com. The page is one shared page, so every site that shows it changes the same way: `@vf/site-kit` 0.262.0-door.1 to 0.262.0-door.2, which changes that page and nothing else.
 
 Revert target: `dpl_DWsfwXzWKoVABJjrkecTvS8e7WiT` (`d533fc7`), the production deploy serving this site before this push.
+
+## 2026-12-24 — deploy c7fd04c
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `c7fd04c`
+**Owner:** showcase (for V)
+
+**What someone types into a question box here stays out of HubSpot.** On `/beliefs`, `/twelve-traps` and `/value-path`, HubSpot's tracking code tried to keep a copy of the answer when it held an email address. It has kept none so far (Broadcast read all its copies). The three boxes now tell it not to (`@vf/brand` 0.246.1, this site's own line). The answers come from the same place as before, and nothing on the pages looks different.
+
+Revert target: `dpl_Fuoh2pPq8ecx9kgjjRa1bz5wpNV7` (`7bddbe2`), the production deployment serving before this push.
