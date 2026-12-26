@@ -31,21 +31,21 @@ export const metadata: Metadata = {
 const LAYER_CARDS = [
   {
     eyebrow: 'Layer A',
-    title: 'Lexicon (lexical)',
+    title: 'Lexicon',
     body: LEXICON.firstSentence,
     cta: `Read the Lexicon reference v${LEXICON.version}`,
     href: '/lexicon',
   },
   {
     eyebrow: 'Layer B',
-    title: 'VCP-Lang (structural)',
+    title: 'VCP-Lang',
     body: VCP_LANG.firstSentence,
     cta: `Read the VCP-Lang reference v${VCP_LANG.version}`,
     href: '/vcp-lang',
   },
   {
     eyebrow: 'Layer C',
-    title: 'Value Graph (relational)',
+    title: 'Value Graph',
     body: VALUE_GRAPH.firstSentence,
     cta: `Read the Value Graph reference v${VALUE_GRAPH.version}`,
     href: '/value-graph',
@@ -57,7 +57,7 @@ export default function EncodingStackPage() {
     <HubArchetype
       eyebrow="Substrate · Overview"
       title="The Encoding Stack"
-      lead="VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack — lexical, structural, relational."
+      lead="VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack: the Lexicon, VCP-Lang and the Value Graph."
     >
       <dl className="encoding-meta" aria-label="Document status">
         <div className="encoding-meta-row">
