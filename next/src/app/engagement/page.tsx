@@ -39,6 +39,7 @@ const PATHWAYS: Pathway[] = [
     body: 'Start here if you are new: the home page for what it is, the methodology for how it works, and the positioning paper for why.',
     links: [
       { label: 'Protocol home', href: '/' },
+      { label: 'Give this to your AI', href: '/give-this-to-your-ai' },
       { label: 'Methodology', href: '/methodology' },
       { label: 'Positioning paper', href: '/positioning' },
       { label: 'Glossary', href: '/glossary' },

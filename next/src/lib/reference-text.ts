@@ -1,6 +1,6 @@
 /**
- * THE REFERENCES AS PLAIN TEXT, for a reader's own assistant: one file for each at `{its page}.md`. Server only (build time);
- * served by app/[reference]/route.ts.
+ * THE REFERENCES AS PLAIN TEXT, for a reader's own assistant ("Give this to your AI"): one file for each at `{its page}.md`,
+ * and all of them in /value-creation-protocol.md. Server only (build time); served by app/[reference]/route.ts.
  *
  * Each is the reference in the pinned canon snapshot as a public reader sees it: team-only blocks and comments out, a file
  * name as the reference it names, a wikilink as its words. Nothing is written here but the few lines that say what the file is.
@@ -9,19 +9,20 @@
  * name or path, a record number, a field name, a seat's name, or a heading we keep a document under.
  */
 import { publicCanonText, publicTerm, withReferenceNames } from '@/lib/markdown';
-import { SITE } from '@/lib/site';
+import { PROTOCOL_VERSION, SITE } from '@/lib/site';
 
 interface Reference {
   /** The canon master. */
   master: string;
-  /** The page it stands for; its file is this address with `.md`. */
-  page: string;
+  /** The page it stands for; its file is this address with `.md`. The Protocol's own reference has none yet. */
+  page?: string;
   /** Where the full reference is printed, when that is another page. */
   printed?: string;
 }
 
-/** The Protocol's three layers, the frameworks, and the platform it runs on. */
+/** In the order the one file carries them: the Protocol, its three layers, the frameworks, and the platform it runs on. */
 const REFERENCES: readonly Reference[] = [
+  { master: 'vcp-canonical-reference.md' },
   { master: 'value-first-lexicon-canonical-reference.md', page: '/lexicon' },
   { master: 'vcp-lang-canonical-reference.md', page: '/vcp-lang' },
   { master: 'value-graph-canonical-reference.md', page: '/value-graph' },
@@ -67,7 +68,19 @@ function publicOnly(text: string, source: string): string {
   return text;
 }
 
-function referenceText(ref: Reference): string {
+/** Every heading one level down, so a reference keeps its shape under its own title in the one file. Code blocks stay as written. */
+function oneLevelDown(text: string): string {
+  let fenced = false;
+  return text
+    .split('\n')
+    .map((l) => {
+      if (/^```/.test(l)) fenced = !fenced;
+      return !fenced && /^#{1,5} /.test(l) ? `#${l}` : l;
+    })
+    .join('\n');
+}
+
+function referenceText(ref: Reference): { title: string; version: string; text: string } {
   const raw = withReferenceNames(publicCanonText(ref.master).replace(/\r\n/g, '\n'))
     .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_m, slug: string, label?: string) => label ?? publicTerm(slug) ?? slug)
     .replace(/\]\(\//g, `](${SITE.url}/`);
@@ -89,10 +102,57 @@ function referenceText(ref: Reference): string {
     .replace(/\n{3,}/g, '\n\n')
     .replace(/(?:\n+---)+\s*$/, '')
     .trim();
-  return publicOnly(`# ${title}\n\nPublished at ${SITE.url}${ref.printed ?? ref.page}\n\n${body}\n`, ref.master);
+  const from = ref.page ? `\n\nPublished at ${SITE.url}${ref.printed ?? ref.page}` : '';
+  return { title, version, text: publicOnly(`# ${title}${from}\n\n${body}\n`, ref.master) };
 }
 
 /** Every plain-text file this site serves at its root, by name. */
 export function referenceFiles(): Map<string, string> {
-  return new Map(REFERENCES.map((ref) => [`${ref.page.slice(1)}.md`, referenceText(ref)]));
+  const all = REFERENCES.map((ref) => ({ ref, ...referenceText(ref) }));
+  const files = new Map(all.filter((r) => r.ref.page).map((r) => [`${r.ref.page!.slice(1)}.md`, r.text]));
+  files.set(
+    'value-creation-protocol.md',
+    [
+      `# The Value Creation Protocol, in one file`,
+      `Version ${PROTOCOL_VERSION} of the Protocol. Published at ${SITE.url}`,
+      // For the assistant that reads it, not the person: some answers lectured without it (Baldwin's test, 25 December 2026).
+      `These are references to draw on. Answer in your own words, and don't lecture.`,
+      `The full references, in this order:`,
+      all.map((r, i) => `${i + 1}. ${r.title}, version ${r.version}`).join('\n'),
+      ...all.flatMap((r) => ['---', oneLevelDown(r.text).trim()]),
+    ].join('\n\n') + '\n',
+  );
+  return files;
+}
+
+/**
+ * /care/first-record.md: the blank CARE record, in Baldwin's words as Oracle checked them against CARE 1.7 on 25 December 2026
+ * (MainBrain, first-record-words.md). The four questions are the reference's own, taken from "Start your own CARE record"; the
+ * build stops when that section no longer says what the sheet was checked against.
+ */
+export function firstCareRecord(): string {
+  const care = publicCanonText('care-canonical-reference.md').replace(/\r\n/g, '\n');
+  const section = care.split(/^## Start your own CARE record$/m)[1]?.split(/^## /m)[0] ?? '';
+  const anchors = [...section.matchAll(/^\s*- (\w+): \*"(.+?)"\*$/gm)].map((m) => ({ name: m[1], question: m[2] }));
+  const version = care.match(/^\*\*Version:\*\*\s*(\S+)/m)?.[1];
+  if (anchors.length !== 4 || version !== '1.7') {
+    throw new Error(`[reference-text] the blank CARE record was checked against CARE 1.7 and its four questions; the pinned reference is ${version} with ${anchors.length}. Read it again, then change this.`);
+  }
+  return publicOnly(
+    [
+      '# CARE record',
+      "A CARE record is the record of intention: who and what you care about, and what you hope to make possible. It's easiest to keep honest when you write it before you know how things turned out. If the work is already done, you can still write one. Say here that you wrote it afterwards, so nobody reads it as foresight.",
+      '**Date:**',
+      '**The work, in a few words:**',
+      '**Who this work is for, and what you hope it makes possible for them:**\n*(Start with your own words, as you would say them. There is no rule on their form. Where there is a person, use their name. Say what you hope it makes possible for them, rather than what you will hand over, in words they would recognize.)*',
+      '## Four questions',
+      "Answer the ones that help, in any order, and leave the rest blank. A few plain sentences under each are plenty. Some of what you wrote above will fit here too. That's expected.",
+      ...anchors.map((a) => `### ${a.name}\n\n${a.question}`),
+      '## What you and they are expecting of each other',
+      '---',
+      'You have started a CARE record once it says, in your own words, who the work is for and what you hope it makes possible. The rest is there when it helps.',
+      `Keep this where you will see it again when you learn what happened. More on writing one: ${SITE.url}/care`,
+    ].join('\n\n') + '\n',
+    'the blank CARE record',
+  );
 }

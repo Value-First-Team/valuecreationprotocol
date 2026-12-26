@@ -1,6 +1,6 @@
 /**
- * The references as plain text, one file at each reference's address with `.md` (/care.md, /value-path.md, /lexicon.md).
- * Written at build time by lib/reference-text.ts; no other name is served here.
+ * The references as plain text, one file at each reference's address with `.md` (/care.md, /value-path.md, /lexicon.md) and all
+ * of them in /value-creation-protocol.md. Written at build time by lib/reference-text.ts; no other name is served here.
  */
 import { referenceFiles } from '@/lib/reference-text';
 

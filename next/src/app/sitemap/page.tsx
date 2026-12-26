@@ -61,6 +61,7 @@ const MANIFESTOS: Route[] = MANIFESTO_PAGES.map((m, i) => ({
 }));
 
 const REFERENCE: Route[] = [
+  { href: '/give-this-to-your-ai', title: 'Give this to your AI', summary: 'Load the Value Creation Protocol into your own assistant with one file, then ask it one question to check it worked.', meta: 'Files for your AI' },
   { href: '/language-of-value', title: 'The Language of Value', summary: `The installable firing pack — the reflex, ${PACK_COUNTS.swaps} swaps, and ${PACK_COUNTS.traps} traps as a paste-in artifact for any AI agent. Copy or download and drop into your assistant.`, meta: 'Installable pack' },
   { href: '/glossary', title: 'Glossary', summary: 'The canonical vocabulary in one place — every defined term used across the protocol home.', meta: 'Defined terms' },
 ];
