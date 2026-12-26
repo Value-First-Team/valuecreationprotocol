@@ -78,6 +78,76 @@
     font-variation-settings: "opsz" 22;
   }
 
+  /* The list a framework page opens with (components/OpeningList.tsx): the version line, then every item by name with
+     its one line. One column on a phone, name beside line from 768px; CARE's four are peers, so they stand two by two. */
+  .canon-opening { margin: 2.25rem 0 0; }
+  .canon-opening-version {
+    font-family: var(--vcp-font-mono);
+    font-size: 0.875rem;
+    color: var(--vcp-ink-3);
+    margin: 0;
+  }
+  .canon-opening-group { margin-top: 1.5rem; }
+  .canon-opening-title {
+    font-family: var(--vcp-font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--vcp-ink);
+    margin: 0;
+  }
+  .canon-opening-intro {
+    font-family: var(--vcp-font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--vcp-ink-2);
+    margin: 0.35rem 0 0;
+    max-width: 68ch;
+  }
+  .canon-opening-list {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--vcp-border);
+  }
+  .canon-opening-item {
+    display: flex;
+    gap: 0.875rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--vcp-border);
+    font-family: var(--vcp-font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--vcp-ink-2);
+  }
+  .canon-opening-mark {
+    flex: none;
+    font-family: var(--vcp-font-mono);
+    font-size: 0.875rem;
+    line-height: 1.714;
+    color: var(--vcp-teal-deep);
+  }
+  .canon-opening-text { flex: 1; min-width: 0; }
+  .canon-opening-name { display: block; font-weight: 600; color: var(--vcp-ink); }
+  .canon-opening-line { display: block; }
+  .canon-opening-note { display: block; font-size: 0.875rem; color: var(--vcp-ink-3); }
+  @media (min-width: 768px) {
+    .canon-opening-text {
+      display: grid;
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+    .canon-opening-line, .canon-opening-note { grid-column: 2; }
+    .canon-opening-peers { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+    .canon-opening-peers .canon-opening-text { display: block; }
+  }
+  .canon-opening-closing {
+    font-family: var(--vcp-font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--vcp-ink-2);
+    margin: 1rem 0 0;
+  }
+
   /* Spec meta — definition list, mono labels, ink values. */
   .canon-spec {
     margin: 2.75rem 0 0;
@@ -999,6 +1069,11 @@
     height: 32px;
     display: block;
   }
+  /* A protocol's mark comes in two drawings (components/ProtocolMark.tsx): the light one's lettering is dark and was
+     faint on the dark theme's band, so each theme shows its own. */
+  img.protocol-mark-dark { display: none; }
+  .dark img.protocol-mark-light { display: none; }
+  .dark img.protocol-mark-dark { display: block; }
   .hub-protocol-id {
     font-family: var(--vcp-font-mono);
     font-size: 0.875rem;

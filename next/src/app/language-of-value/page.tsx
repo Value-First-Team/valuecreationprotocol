@@ -26,6 +26,7 @@ import { join } from 'node:path';
 import { LovSwapsModule, LovTrapsModule, lovSwapFrameworkJoins } from '@vf/brand';
 import { LOV_PACK_COUNTS, LOV_PACK_SWAPS, LOV_PACK_TRAPS, countWordCapital } from '@vf/brand/methodology';
 import { CardArtTableProvider, SwapGameCard, TermGameCard, TrapGameCard } from '@vf/recipes/game-cards';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SITE } from '@/lib/site';
 import { cardArtTable } from '@/lib/card-art-table';
 import { frameworkMedia } from '@/lib/framework-media';
@@ -49,11 +50,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'The Language of Value',
-  // Derived. This string is indexed by search engines and rendered in every link
-  // preview, so it travels to people who never open the page and persists in caches
-  // after the page itself is corrected — the copy of a count with the longest reach
-  // and the least chance of anyone noticing it went stale.
-  description: `Your AI assistant speaks fluent funnel. The Language of Value is a paste-in pack that installs the reflex — notice the loaded word, reframe to value, say why — into any agent you run. ${PACK_SUMMARY_PROSE}.`,
+  description: PAGE_DESCRIPTIONS['/language-of-value'],
   openGraph: {
     url: SITE.url + '/language-of-value',
     images: ['/og/og-language-of-value.jpg'],

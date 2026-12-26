@@ -14,24 +14,24 @@
  * site. The title and description come from the kit too, so twelve title tags
  * cannot drift either; only the absolute OG url is this property's own.
  */
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import type { Metadata } from 'next';
 import {
   WhatIsValueFirst,
   WHAT_IS_VALUE_FIRST_PATH,
   WHAT_IS_VALUE_FIRST_TITLE,
-  WHAT_IS_VALUE_FIRST_DESCRIPTION,
 } from '@vf/site-kit';
 
 const URL = `https://valuecreationprotocol.com${WHAT_IS_VALUE_FIRST_PATH}`;
 
 export const metadata: Metadata = {
   title: WHAT_IS_VALUE_FIRST_TITLE,
-  description: WHAT_IS_VALUE_FIRST_DESCRIPTION,
+  description: PAGE_DESCRIPTIONS['/what-is-value-first'],
   // valuefirstteam.com's page is the main one and this is a copy of it (Chris, 2026-12-23).
   alternates: { canonical: `https://valuefirstteam.com${WHAT_IS_VALUE_FIRST_PATH}` },
   openGraph: {
     title: WHAT_IS_VALUE_FIRST_TITLE,
-    description: WHAT_IS_VALUE_FIRST_DESCRIPTION,
+    description: PAGE_DESCRIPTIONS['/what-is-value-first'],
     url: URL,
   },
 };

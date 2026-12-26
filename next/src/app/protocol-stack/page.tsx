@@ -7,6 +7,7 @@
 // card is one link, and nothing else is a control. Touched on 2026-12-07 for one status word (the v1.0 release),
 // so the layout stays as it renders today.
 import type { Metadata } from 'next';
+import { ProtocolMark } from '@/components/ProtocolMark';
 import { SITE, PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
@@ -100,14 +101,7 @@ export default function ProtocolStackPage() {
                 rel={p.external ? 'noopener noreferrer' : undefined}
               >
                 <div className="hub-protocol-band">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/assets/marks/${p.band}-mark-tight.png`}
-                    alt=""
-                    width={32}
-                    height={32}
-                    className="hub-protocol-mark"
-                  />
+                  <ProtocolMark protocol={p.band} size={32} className="hub-protocol-mark" />
                   <span className="hub-protocol-id">{p.id}</span>
                 </div>
                 <div className="hub-protocol-body">

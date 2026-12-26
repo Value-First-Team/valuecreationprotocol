@@ -24,6 +24,7 @@ import type { Metadata } from 'next';
 import { CanonPageModule, canonPageFilm, type CanonPageFilm } from '@vf/brand';
 import { CANON_PAGE_FAMILIES, countWord, countWordCapital, type MethodologyFrameworkKey } from '@vf/brand/methodology';
 import { CanonPageGameCard, CardArtTableProvider } from '@vf/recipes/game-cards';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SITE, MANIFESTO_PAGES, METHODOLOGY_PAGES, type MethodologyPage } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
@@ -84,7 +85,7 @@ if (DRAWN_PAGES.length !== METHODOLOGY_PAGES.length) {
 }
 
 const PAGE_COUNT = METHODOLOGY_PAGES.length;
-const DESCRIPTION = `The methodology canon. ${countWordCapital(PAGE_COUNT)} pages indexing the operating principles, frameworks, patterns and implementation guidance the Value Creation Protocol encodes.`;
+const DESCRIPTION = PAGE_DESCRIPTIONS['/methodology'];
 
 export const metadata: Metadata = {
   title: 'Methodology Canon',

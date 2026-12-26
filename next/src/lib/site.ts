@@ -114,7 +114,7 @@ export const METHODOLOGY_PAGES: readonly MethodologyPage[] = [
     term: 'cvp',
     line: canonLine(
       'hubspot-cvp-canonical-reference.md',
-      27,
+      29,
       'A Customer Value Platform (CVP) is a unified business system that enables organizations to recognize, create, deliver, and multiply customer value across all functions—replacing fragmented tool stacks with coherent operational capability.',
     ),
   },
@@ -129,7 +129,7 @@ export const METHODOLOGY_PAGES: readonly MethodologyPage[] = [
     // vcp-canonical-reference.md, "Disambiguation: VCP vs. CVP", its closing line.
     line: canonLine(
       'vcp-canonical-reference.md',
-      137,
+      143,
       'VCP is what is declared. CVP is what it runs on. They are not synonyms, alternates, or competing names.',
     ),
   },
@@ -150,10 +150,22 @@ export const MANIFESTO_PAGES: Array<{ label: string; href: string; summary: stri
     summary: 'A manifesto for organizational transformation in the AI era.',
   },
   {
-    label: 'Positioning Paper',
+    label: 'A Positioning Paper',
     href: '/positioning',
     summary: 'Where VCP sits in the protocol stack.',
   },
+];
+
+/** The files made for a reader's own assistant, as /llms.txt lists them; every framework also has one at its address with `.md`. */
+export const FILE_LIST: ReadonlyArray<{ name: string; href: string }> = [
+  { name: 'The whole Protocol, in one file', href: '/value-creation-protocol.md' },
+  { name: 'The Language of Value rules', href: '/language-of-value.md' },
+  { name: 'Lexicon', href: '/lexicon.md' },
+  { name: 'VCP-Lang', href: '/vcp-lang.md' },
+  { name: 'Value Graph', href: '/value-graph.md' },
+  ...METHODOLOGY_PAGES.filter((p) => p.key !== 'cvp-vs-vcp').map((p) => ({ name: p.name, href: `${p.href}.md` })),
+  { name: 'A blank CARE record', href: '/care/first-record.md' },
+  { name: 'A blank first entry for a book of value', href: '/value-accounting/first-entry.csv' },
 ];
 
 /**

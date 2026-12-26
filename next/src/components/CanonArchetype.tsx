@@ -56,6 +56,8 @@ export interface CanonArchetypeProps {
    * is a page whose title is decoration, and it is invisible to every other check.
    */
   opening?: ReactNode;
+  /** What stands under the opening and above the spec strip: a framework page's list (components/OpeningList.tsx). */
+  openingList?: ReactNode;
   /** Path on vcp.com (e.g. "/value-path") — drives the cross-citation lookup. */
   path: string;
   /** Optional spec-meta strip rows. */
@@ -69,6 +71,7 @@ export async function CanonArchetype({
   lead,
   titleScale = 'display',
   opening,
+  openingList,
   path,
   specMeta = [],
   children,
@@ -102,6 +105,7 @@ export async function CanonArchetype({
               ))}
             </>
           )}
+          {openingList}
           {specMeta.length > 0 && (
             <dl className="canon-spec">
               {specMeta.map((row) => (

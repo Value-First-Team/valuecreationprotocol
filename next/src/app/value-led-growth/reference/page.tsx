@@ -7,6 +7,7 @@
 // page on this site renders its reference; the way back is @vf/site-kit's BackLink and nothing here is a control.
 import type { Metadata } from 'next';
 import { BackLink } from '@vf/site-kit/back-link';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { renderCanonReference, STAGED_FILES } from '@/lib/markdown';
@@ -16,7 +17,7 @@ const PATH = '/value-led-growth/reference';
 
 export const metadata: Metadata = {
   title: 'Value-Led Growth: full reference',
-  description: 'The full reference for Value-Led Growth, from its record.',
+  description: PAGE_DESCRIPTIONS[PATH],
   openGraph: { url: SITE.url + PATH, images: ['/og/og-value-led-growth.jpg'] },
   alternates: { canonical: SITE.url + PATH },
 };

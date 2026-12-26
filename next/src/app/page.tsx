@@ -25,6 +25,7 @@ import { CanonPagesModule, canonPageFilm, type CanonPageFilm } from '@vf/brand';
 import { CANON_PAGE_FAMILIES, countWord, countWordCapital, type MethodologyFrameworkKey } from '@vf/brand/methodology';
 import { CanonPageGameCard, CardArtTableProvider } from '@vf/recipes/game-cards';
 import { PageVideoSpot, WHAT_IS_VALUE_FIRST_WORDS, whatIsValueFirst80Percent } from '@vf/site-kit/video';
+import { ProtocolMark } from '@/components/ProtocolMark';
 import { SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES, ENCODING_PAGES, CANON_PAGE_ARCHETYPES } from '@/lib/site';
 import { JsonLd } from '@/components/JsonLd';
 import { cardArtTable } from '@/lib/card-art-table';
@@ -53,8 +54,7 @@ const PEER_PROTOCOLS = [
     desc: 'The capability layer. How AI accesses tools, data, and models.',
     owner: 'Anthropic',
     href: 'https://modelcontextprotocol.io',
-    mark: '/assets/marks/mcp-mark-tight.png',
-    band: 'mcp',
+    band: 'mcp' as const,
   },
   {
     id: 'HCP',
@@ -62,8 +62,7 @@ const PEER_PROTOCOLS = [
     desc: 'The human-context layer. Human intent, authority, and history.',
     owner: 'community',
     href: 'https://humancontextprotocol.com',
-    mark: '/assets/marks/hcp-mark-tight.png',
-    band: 'hcp',
+    band: 'hcp' as const,
   },
   {
     id: 'VCP',
@@ -71,8 +70,7 @@ const PEER_PROTOCOLS = [
     desc: 'The methodology layer. It translates AI capability and human context into realized value for all stakeholders.',
     owner: 'Value-First Team',
     href: '/',
-    mark: '/assets/marks/vcp-mark-tight.png',
-    band: 'vcp',
+    band: 'vcp' as const,
   },
 ];
 
@@ -214,8 +212,7 @@ export default async function HomePage() {
                   rel={ext ? 'noopener' : undefined}
                 >
                   <div className="vcp-peer-band">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.mark} alt="" width={36} height={36} className="vcp-peer-mark" />
+                    <ProtocolMark protocol={p.band} size={36} className="vcp-peer-mark" />
                     <span className="vcp-peer-id">{p.id}</span>
                   </div>
                   <div className="vcp-peer-body">

@@ -7,7 +7,7 @@
 // always drawn them. The words now come from the record; the layout is unchanged.
 import type { Metadata } from 'next';
 import { THREE_ORGS, UNIFIED_VIEWS, VALUE_PATH_STAGES } from '@vf/brand';
-import { SITE } from '@/lib/site';
+import { METHODOLOGY_PAGES, SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { renderCanonReference, STAGED_FILES } from '@/lib/markdown';
 import { dayMonthYear } from '@/lib/stack-layers';
@@ -17,8 +17,7 @@ const PATH = '/value-led-growth';
 
 export const metadata: Metadata = {
   title: 'Value-Led Growth',
-  description:
-    'The growth framework an AI-native organization adopts. Growth as the natural consequence of value created across mutual stakeholders. Paired operationally with the Value Path.',
+  description: METHODOLOGY_PAGES.find((p) => p.href === PATH)!.line,
   openGraph: { url: SITE.url + PATH, images: ['/og/og-value-led-growth.jpg'] },
   alternates: { canonical: SITE.url + PATH },
 };
@@ -114,11 +113,6 @@ export default function ValueLedGrowthPage() {
       {/* THE OTHER MODELS */}
       <p className="canon-section-label">In context</p>
       <h2 className="canon-section-sub">How Value-Led Growth relates to other models.</h2>
-      <p className="canon-section-note">
-        Sales-Led, Product-Led, Marketing-Led, Community-Led — each names a real motion. Value-Led
-        Growth doesn&apos;t compete with them; it reorganizes the firm so they all serve a common
-        question: are we creating more value today than yesterday?
-      </p>
       <ol className="canon-records">
         {vlg.comparisons.map((c) => (
           <li className="canon-record" id={c.model.toLowerCase().replace(/\s+/g, '-')} key={c.model}>

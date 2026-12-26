@@ -8,7 +8,8 @@ import path from 'node:path';
 import { llmsTxt } from '@vf/recipes/sitemap';
 import { CANON_PAGE_FAMILIES } from '@vf/brand';
 import { frameworkReferenceRecords } from '@vf/site-kit/framework';
-import { METHODOLOGY_PAGES } from '@/lib/site';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
+import { FILE_LIST, METHODOLOGY_PAGES, SITE } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
@@ -26,8 +27,31 @@ const FAMILIES: readonly string[] = CANON_PAGE_FAMILIES;
  */
 const TITLES: Record<string, string> = Object.fromEntries([
   ...METHODOLOGY_PAGES.filter((p) => FAMILIES.includes(p.key)).map((p) => [p.href, p.name]),
-  ...frameworkReferenceRecords().map((r) => [r.path, r.title]),
+  ...frameworkReferenceRecords().map((r) => [r.path, `${r.title}: full reference`]),
+  ['/what-is-value-first', 'What Is Value-First?'],
 ]);
+
+/** Value-Led Growth's is its record's opening sentence, as its page's search description is. */
+const DESCRIPTIONS: Record<string, string> = {
+  ...PAGE_DESCRIPTIONS,
+  '/value-led-growth': METHODOLOGY_PAGES.find((p) => p.key === 'value-led-growth')!.line,
+};
+
+/** Each page this list names by its own description, from the one table its search description uses; a page left without one stops the build. */
+function describe(body: string): string {
+  const seen = new Set<string>();
+  const out = body.replace(/^- \[([^\]]+)\]\(https:\/\/valuecreationprotocol\.com([^)]*)\)(.*)$/gm, (line, title: string, page: string, own: string) => {
+    // The files for an assistant say what they are by name.
+    if (/\.\w+$/.test(page)) return line;
+    seen.add(page);
+    const words = DESCRIPTIONS[page];
+    if (!words && !own) throw new Error(`/llms.txt: ${page} has no description. Add its words to lib/page-descriptions.ts.`);
+    return words ? `- [${title}](${SITE.url}${page}): ${words}` : line;
+  });
+  const lost = Object.keys(DESCRIPTIONS).find((p) => !seen.has(p));
+  if (lost) throw new Error(`/llms.txt: lib/page-descriptions.ts describes ${lost}, which is not in the list.`);
+  return out;
+}
 
 export function GET() {
   const body = llmsTxt({
@@ -35,8 +59,9 @@ export function GET() {
     baseUrl: 'https://valuecreationprotocol.com',
     siteName: 'Value Creation Protocol',
     titles: TITLES,
+    sections: [{ heading: 'Files for your AI', body: FILE_LIST.map((f) => `- [${f.name}](${SITE.url}${f.href})`).join('\n') }],
   });
-  return new Response(body, {
+  return new Response(describe(body), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }

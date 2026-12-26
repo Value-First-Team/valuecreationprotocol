@@ -61,6 +61,7 @@ const MANIFESTOS: Route[] = MANIFESTO_PAGES.map((m, i) => ({
 }));
 
 const REFERENCE: Route[] = [
+  { href: '/give-this-to-your-ai', title: 'Give this to your AI', summary: 'Load the Value Creation Protocol into your own assistant with one file, then ask it one question to check it worked.', meta: 'Files for your AI' },
   { href: '/language-of-value', title: 'The Language of Value', summary: `The installable firing pack — the reflex, ${PACK_COUNTS.swaps} swaps, and ${PACK_COUNTS.traps} traps as a paste-in artifact for any AI agent. Copy or download and drop into your assistant.`, meta: 'Installable pack' },
   { href: '/glossary', title: 'Glossary', summary: 'The canonical vocabulary in one place — every defined term used across the protocol home.', meta: 'Defined terms' },
 ];
@@ -83,15 +84,13 @@ const GROUPS: Group[] = [
   { id: 'methodology', label: '§ 03 · Methodology canon', title: 'Methodology canon', note: `${countWordCapital(METHODOLOGY_PAGES.length)} canon pages — the operating principles, frameworks, patterns and implementation guidance the protocol encodes.`, routes: METHODOLOGY },
   { id: 'encoding', label: '§ 04 · Encoding stack', title: 'Encoding stack', note: 'The substrate that makes VCP machine-parseable. Three layers — lexical, structural, relational — plus a short overview.', routes: ENCODING },
   { id: 'manifestos', label: '§ 05 · Manifestos', title: 'Manifestos', note: 'Three long-form arguments for why the protocol exists.', routes: MANIFESTOS },
-  { id: 'reference', label: '§ 06 · Reference', title: 'Reference', note: 'The vocabulary — as an installable pack and as a defined-term glossary.', routes: REFERENCE },
+  { id: 'reference', label: '§ 06 · Reference', title: 'Reference', note: 'The protocol as files for your own AI, and the vocabulary as an installable pack and a defined-term glossary.', routes: REFERENCE },
   { id: 'sitemap', label: '§ 07 · This page', title: 'This page', note: 'The wayfinding-of-wayfinding. Machine-readable companion linked below.', routes: SITEMAP_SELF },
 ];
 
-const totalRoutes = GROUPS.reduce((sum, g) => sum + g.routes.length, 0);
-
 export const metadata: Metadata = {
   title: 'Sitemap',
-  description: `Human-readable sitemap for valuecreationprotocol.com — ${totalRoutes} public routes grouped by archetype. The wayfinding-of-wayfinding surface.`,
+  description: 'The main pages of valuecreationprotocol.com, grouped by archetype.',
   openGraph: { url: SITE.url + '/sitemap', images: ['/og/og-default.jpg'] },
   alternates: { canonical: SITE.url + '/sitemap' },
 };
@@ -101,12 +100,12 @@ const collectionLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Sitemap — Value Creation Protocol',
-  description: `Human-readable sitemap for valuecreationprotocol.com. ${totalRoutes} routes grouped by archetype.`,
+  description: 'The main pages of valuecreationprotocol.com, grouped by archetype.',
   url: `${SITE.url}/sitemap`,
   isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
   hasPart: {
     '@type': 'ItemList',
-    name: 'All public routes',
+    name: 'The main pages',
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
     numberOfItems: allRoutes.length,
     itemListElement: allRoutes.map((r, i) => ({
@@ -123,9 +122,9 @@ export default function SitemapHumanPage() {
     <>
       <JsonLd data={collectionLd} />
       <HubArchetype
-        eyebrow={`§ Sitemap · ${totalRoutes} routes`}
-        title="Every page, grouped."
-        lead="Wayfinding for the protocol home. Every public route on valuecreationprotocol.com, grouped by archetype. The machine-readable companion lives at /sitemap.xml — this page is for humans."
+        eyebrow="§ Sitemap · The main pages"
+        title="The main pages, grouped."
+        lead="Wayfinding for the protocol home. The main pages on valuecreationprotocol.com, grouped by archetype. The machine-readable companion lives at /sitemap.xml — this page is for humans."
       >
         <nav className="sitemap-toc" aria-label="Sitemap groups">
           <p className="sitemap-toc-label">Groups</p>

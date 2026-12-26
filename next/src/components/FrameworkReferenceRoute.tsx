@@ -9,12 +9,12 @@
  * the canon hero (the family's eyebrow, the document's own title) and the citation rows the kit composes
  * (version and effective date, and the address to cite). No "Status" and no "Verified" row.
  *
- * Today: /care/reference, /value-accounting/reference and, since @vf/brand 0.229.0 (the Value Loop 1.2),
- * /value-loop/reference. TEACH keeps its own reader until it moves onto this one.
+ * All twelve frameworks print here (25 December 2026); TEACH moved over from a reader of its own.
  */
 import type { Metadata } from 'next';
 import { frameworkClaim, type FrameworkKey } from '@vf/brand';
-import { FrameworkReferenceBody, frameworkReference, frameworkReferenceSpec } from '@vf/site-kit/framework';
+import { FRAMEWORK_PATHS, FrameworkReferenceBody, frameworkReference, frameworkReferenceSpec } from '@vf/site-kit/framework';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 
@@ -26,18 +26,18 @@ function referenceOf(framework: FrameworkKey) {
   return ref;
 }
 
-/** The reference's own title, for a link that names it (the Value Loop's spec strip on its framework page). */
-export function frameworkReferenceTitle(framework: FrameworkKey): string {
-  return referenceOf(framework).title;
-}
+/** Where each framework's full reference is printed: its page's address and "/reference". */
+export const FRAMEWORK_REFERENCE_PATHS = Object.fromEntries(
+  Object.entries(FRAMEWORK_PATHS).map(([key, path]) => [key, `${path}/reference`]),
+) as Record<FrameworkKey, string>;
 
 /** `ogImage`: a family whose reference already had a share card of its own keeps it; the rest take the default. */
 export function frameworkReferenceMetadata(framework: FrameworkKey, opts: { ogImage?: string } = {}): Metadata {
   const ref = referenceOf(framework);
-  const description = frameworkClaim(framework).lines[0];
+  if (ref.path !== FRAMEWORK_REFERENCE_PATHS[framework]) throw new Error(`@vf/brand serves ${framework}'s reference at ${ref.path}, not ${FRAMEWORK_REFERENCE_PATHS[framework]}.`);
   return {
-    title: ref.title,
-    ...(description ? { description } : {}),
+    title: `${ref.title}: full reference`,
+    description: PAGE_DESCRIPTIONS[ref.path],
     openGraph: { url: SITE.url + ref.path, images: [opts.ogImage ?? '/og/og-default.jpg'] },
     alternates: { canonical: SITE.url + ref.path },
   };

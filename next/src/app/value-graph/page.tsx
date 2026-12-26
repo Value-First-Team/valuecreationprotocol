@@ -24,6 +24,7 @@
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { SpecArchetype } from '@/components/SpecArchetype';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { renderCanonReference, renderStagedMarkdown, STAGED_FILES } from '@/lib/markdown';
 import { VALUE_GRAPH, dayMonthYear } from '@/lib/stack-layers';
 
@@ -31,7 +32,7 @@ const LEAD = VALUE_GRAPH.cardLine;
 
 export const metadata: Metadata = {
   title: 'Value Graph',
-  description: LEAD,
+  description: PAGE_DESCRIPTIONS['/value-graph'],
   openGraph: { url: SITE.url + '/value-graph', images: ['/og/og-value-graph.jpg'] },
   alternates: { canonical: SITE.url + '/value-graph' },
 };

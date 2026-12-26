@@ -135,8 +135,9 @@ import { SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { JsonLd } from '@/components/JsonLd';
 import { frameworkMedia } from '@/lib/framework-media';
-import { teachReferenceTitle } from '@/lib/teach-reference';
-import { frameworkReferenceTitle } from '@/components/FrameworkReferenceRoute';
+import { FRAMEWORK_REFERENCE_PATHS } from '@/components/FrameworkReferenceRoute';
+import { OpeningList } from '@/components/OpeningList';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { cardArtTable } from '@/lib/card-art-table';
 
 // The AI-Native Shift plates this property serves. Static imports straight out of
@@ -193,19 +194,6 @@ const OG: Record<FrameworkKey, string> = {
 };
 
 /**
- * Where a framework's full canonical reference lives on this property, when it has an
- * address of its own. TEACH's did: the hand-built /teach rendered the whole reference
- * below its stage, and that reading moved to /teach/reference when /teach became a
- * thin route. Its link text is the reference's own title, read by that page.
- */
-const REFERENCE: Partial<Record<FrameworkKey, { href: string; title: () => string }>> = {
-  'teach-values': { href: '/teach/reference', title: () => teachReferenceTitle() },
-  // The Value Loop's reference moved the same way when /value-loop became a thin route (builds 5 and 6). Since
-  // @vf/brand 0.229.0 that page is on the shared reader, so its title is the record's.
-  'value-loop': { href: '/value-loop/reference', title: () => frameworkReferenceTitle('value-loop') },
-};
-
-/**
  * The frameworks this property places in the module's ROW (build 1, see the header). A framework
  * the module does not draw in the row yet throws at build, naming itself, so a key added here
  * before @vf/brand draws its row stops the build rather than drawing a column nobody asked for.
@@ -247,7 +235,9 @@ const ACROSS_PLACED: readonly FrameworkKey[] = ['three-org-model', 'care'];
  * what this property adds is its own OG card.
  */
 export function frameworkMetadata(framework: FrameworkKey): Metadata {
-  return frameworkPageMetadata(framework, SITE.url, { ogImage: OG[framework] }) as Metadata;
+  const description = PAGE_DESCRIPTIONS[FRAMEWORK_PATHS[framework]];
+  const base = frameworkPageMetadata(framework, SITE.url, { ogImage: OG[framework] }) as Metadata;
+  return { ...base, description, openGraph: { ...base.openGraph, description } };
 }
 
 /** The page title where the reference's name for the framework is not the package's eyebrow. */
@@ -304,7 +294,7 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
         ...(framework === 'value-accounting' ? { sheetFileHref: '/value-accounting/first-entry.csv' } : {}),
       }
     : {};
-  const reference = REFERENCE[framework];
+  const name = TITLE[framework] ?? claim.eyebrow;
   // A framework this property places in the row (ROW_PLACED) or across (ACROSS_PLACED) asks for
   // that layout by the module's layout field and is handed its game cards; any other keeps its
   // stacked column cards.
@@ -377,15 +367,15 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
                 : {
                     // THE TITLE IS THE FRAMEWORK'S NAME (Chris, 2026-09-07), as on the stage; canon's definition goes under it.
                     eyebrow: 'Value-First framework',
-                    title: TITLE[framework] ?? claim.eyebrow,
+                    title: name,
                   }),
               // A page-record family's first section prints these sentences; the hero carries none (no duplicated lede).
               lead: paged ? '' : LINES_ONLY.includes(framework) ? claim.lines : [claim.headline, ...claim.lines],
             })}
         path={path}
-        // Only a family with no close to carry its reference door keeps the strip, and only that row: TEACH and
-        // the Value Loop. CARE and Value Accounting carry the door in their close; the other eight draw no strip.
-        specMeta={reference && !paged ? [{ label: 'Reference', value: reference.title(), href: reference.href }] : []}
+        openingList={<OpeningList framework={framework} name={name} />}
+        // CARE and Value Accounting carry the door to their full reference in their close; every other family has it here.
+        specMeta={paged ? [] : [{ label: 'Reference', value: `${name}: full reference`, href: FRAMEWORK_REFERENCE_PATHS[framework] }]}
       >
         {/* The hover/focus preview on every "what exists" row. It is a CLIENT wrapper
             over a server-rendered module — it attaches by delegation over the row
