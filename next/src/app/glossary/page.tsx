@@ -43,7 +43,7 @@ const PROTOCOL_TERMS: Array<{ term: string; def: string; link?: string }> = [
   },
   {
     term: 'Encoding Stack',
-    def: 'The three-layer substrate that makes VCP machine-parseable: Lexicon (lexical), VCP-Lang (structural), Value Graph (relational).',
+    def: 'The protocol\'s encoding stack has three layers: the Lexicon, VCP-Lang and the Value Graph.',
     link: '/encoding-stack',
   },
   {

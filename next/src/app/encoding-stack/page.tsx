@@ -20,10 +20,13 @@ import { HubArchetype } from '@/components/HubArchetype';
 import { Diagram } from '@/components/Diagram';
 import { LEXICON, VCP_LANG, VALUE_GRAPH } from '@/lib/stack-layers';
 
+/** The line under the title, and the page's search description. */
+const LEAD =
+  'VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack: the Lexicon, VCP-Lang and the Value Graph.';
+
 export const metadata: Metadata = {
   title: 'Encoding Stack',
-  description:
-    'The three-layer substrate that makes VCP machine-parseable: Lexicon (lexical), VCP-Lang (structural), Value Graph (relational).',
+  description: LEAD,
   openGraph: { url: SITE.url + '/encoding-stack', images: ['/og/og-encoding-stack.jpg'] },
   alternates: { canonical: SITE.url + '/encoding-stack' },
 };
@@ -57,7 +60,7 @@ export default function EncodingStackPage() {
     <HubArchetype
       eyebrow="Substrate · Overview"
       title="The Encoding Stack"
-      lead="VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack: the Lexicon, VCP-Lang and the Value Graph."
+      lead={LEAD}
     >
       <dl className="encoding-meta" aria-label="Document status">
         <div className="encoding-meta-row">

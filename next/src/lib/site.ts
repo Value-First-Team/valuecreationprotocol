@@ -182,17 +182,17 @@ export const ENCODING_PAGES: Array<{ label: string; href: string; summary: strin
   {
     label: 'Value-First Lexicon',
     href: '/lexicon',
-    summary: 'Layer A — the lexical substrate.',
+    summary: 'Layer A.',
   },
   {
     label: 'VCP-Lang',
     href: '/vcp-lang',
-    summary: 'Layer B — the structural substrate.',
+    summary: 'Layer B.',
   },
   {
     label: 'Value Graph',
     href: '/value-graph',
-    summary: 'Layer C — the relational substrate.',
+    summary: 'Layer C.',
   },
 ];
 
