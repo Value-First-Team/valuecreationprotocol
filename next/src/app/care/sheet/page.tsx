@@ -7,6 +7,8 @@ import { FrameworkSheetRoute } from '@/components/FrameworkSheetRoute';
 
 export const metadata: Metadata = {
   title: frameworkClaim('care').eyebrow,
+  description:
+    'A one-page CARE sheet to print: who and what you care about, what you hope to make possible, and the four questions.',
   robots: { index: false },
 };
 

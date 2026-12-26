@@ -77,6 +77,12 @@
     max-width: 56ch;
     font-variation-settings: "opsz" 22;
   }
+  .canon-lead a {
+    color: var(--vcp-teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dark .canon-lead a { color: var(--vcp-d-teal); }
 
   /* The list a framework page opens with (components/OpeningList.tsx): the version line, then every item by name with
      its one line. One column on a phone, name beside line from 768px; CARE's four are peers, so they stand two by two. */
@@ -194,7 +200,7 @@
   }
   /* A spec value that leads somewhere (the TEACH reference): the strip's own mono type, the
      link teal and an underline at rest; @vf/ui's TextLink keeps the 44 px floor. */
-  .canon-spec-value .canon-spec-link {
+  :is(.canon-spec-value, .spec-meta-value) .canon-spec-link {
     font-family: var(--vcp-font-mono);
     font-size: 0.8125rem;
     font-weight: 500;
@@ -202,7 +208,7 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .dark .canon-spec-value .canon-spec-link { color: var(--vcp-d-teal); }
+  .dark :is(.canon-spec-value, .spec-meta-value) .canon-spec-link { color: var(--vcp-d-teal); }
 
   /* TEACH's opening, canon's Quick Reference Card (@vf/site-kit 0.234.0), in this site's type: the
      mono eyebrow, the display heading and pair names, the ink of the reading. Its colour is the

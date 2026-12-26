@@ -10,6 +10,7 @@ import { BackLink } from '@vf/site-kit/back-link';
 import { ReferenceContents, withSectionAddresses } from '@vf/site-kit/framework';
 import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SITE } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { renderCanonReference, STAGED_FILES } from '@/lib/markdown';
 import { dayMonthYear } from '@/lib/stack-layers';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: 'Value-Led Growth: full reference',
   description: PAGE_DESCRIPTIONS[PATH],
   openGraph: { url: SITE.url + PATH, images: ['/og/og-value-led-growth.jpg'] },
-  alternates: { canonical: SITE.url + PATH },
+  alternates: addressesOf(PATH),
 };
 
 export default function ValueLedGrowthReferencePage() {

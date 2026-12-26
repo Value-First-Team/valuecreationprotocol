@@ -16,6 +16,7 @@
 import type { Metadata } from 'next';
 import { TextLink } from '@vf/ui';
 import { SITE } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { SpecArchetype } from '@/components/SpecArchetype';
 import { renderCanonReference, STAGED_FILES } from '@/lib/markdown';
 import { dayMonthYear } from '@/lib/stack-layers';
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   description:
     "The form the protocol's records take: a record of what you intend and for whom, a record of what someone actually received in their own words, the promises in between, and how they link.",
   openGraph: { url: SITE.url + '/vcp-lang', images: ['/og/og-vcp-lang.jpg'] },
-  alternates: { canonical: SITE.url + '/vcp-lang' },
+  alternates: addressesOf('/vcp-lang'),
 };
 
 export default function VcpLangPage() {

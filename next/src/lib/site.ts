@@ -12,7 +12,7 @@ export const SITE = {
   shortName: 'VCP',
   url: 'https://valuecreationprotocol.com',
   description:
-    'An open protocol for designing systems where value flows naturally between people, organizations, and AI.',
+    'Where the Value Creation Protocol is published, whole and current, for people to read and cite and their AI to load, without hiring us.',
   implementer: {
     name: 'Value-First Team',
     url: 'https://valuefirstteam.com',
@@ -20,6 +20,18 @@ export const SITE = {
   },
   github: 'https://github.com/chris-carolan/valuecreationprotocol',
 } as const;
+
+/**
+ * The site's share picture: the home page's, /privacy's, /terms's, and any page's without one of its own. Motif's, from
+ * @vf/brand (og-sources/vcp-share.SOURCE.txt). A new picture takes a new file name, because some apps keep an old one by its
+ * address.
+ */
+export const SHARE_PICTURE = {
+  url: '/og/vcp-share.png',
+  width: 1200,
+  height: 630,
+  alt: 'The Value Creation Protocol sits atop MCP and HCP: VCP for methodology, HCP for human context, MCP for capability.',
+};
 
 /**
  * The protocol's own version, as the banner, /protocol-stack and /terms state it. Ruled 2026-12-07 (MainBrain log.md

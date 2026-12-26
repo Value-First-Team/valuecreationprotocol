@@ -7,7 +7,9 @@
  * highlighted) → implementer band.
  */
 import type { ReactNode } from 'react';
+import { TextLink } from '@vf/ui';
 import { SITE } from '@/lib/site';
+import { plainTextRow } from '@/lib/plain-text';
 
 export type SpecLayer = 'A' | 'B' | 'C';
 
@@ -15,6 +17,7 @@ export interface SpecMetaRow {
   label: string;
   value: string;
   emphasis?: 'status' | 'plain';
+  href?: string;
 }
 
 export interface SpecArchetypeProps {
@@ -32,6 +35,8 @@ const LAYERS: Record<SpecLayer, { name: string; href: string; short: string }> =
 };
 
 export function SpecArchetype({ layer, title, lead, meta = [], children }: SpecArchetypeProps) {
+  // Every layer links to its plain-text file, last in the strip.
+  const rows: SpecMetaRow[] = [...meta, ...plainTextRow(LAYERS[layer].href)];
   const eyebrowText = `§ Encoding Stack · Layer ${layer}`;
 
   return (
@@ -45,12 +50,20 @@ export function SpecArchetype({ layer, title, lead, meta = [], children }: SpecA
           <h1 className="spec-display">{title}</h1>
           <p className="spec-lead">{lead}</p>
 
-          {meta.length > 0 && (
+          {rows.length > 0 && (
             <dl className="spec-status-strip" aria-label="Specification status">
-              {meta.map((row) => (
+              {rows.map((row) => (
                 <div className={`spec-meta-row${row.emphasis === 'status' ? ' is-status' : ''}`} key={row.label}>
                   <dt className="spec-meta-label">{row.label}</dt>
-                  <dd className="spec-meta-value">{row.value}</dd>
+                  <dd className="spec-meta-value">
+                    {row.href ? (
+                      <TextLink href={row.href} arrow={false} standalone className="canon-spec-link">
+                        {row.value}
+                      </TextLink>
+                    ) : (
+                      row.value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

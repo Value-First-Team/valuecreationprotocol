@@ -26,23 +26,22 @@ import { CANON_PAGE_FAMILIES, countWord, countWordCapital, type MethodologyFrame
 import { CanonPageGameCard, CardArtTableProvider } from '@vf/recipes/game-cards';
 import { PageVideoSpot, WHAT_IS_VALUE_FIRST_WORDS, whatIsValueFirst80Percent } from '@vf/site-kit/video';
 import { ProtocolMark } from '@/components/ProtocolMark';
-import { SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES, ENCODING_PAGES, CANON_PAGE_ARCHETYPES } from '@/lib/site';
+import { SHARE_PICTURE, SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES, ENCODING_PAGES, CANON_PAGE_ARCHETYPES } from '@/lib/site';
 import { JsonLd } from '@/components/JsonLd';
 import { cardArtTable } from '@/lib/card-art-table';
 import { frameworkMedia } from '@/lib/framework-media';
 
 export const metadata: Metadata = {
-  title: 'Open Protocol Home',
+  title: 'Value Creation Protocol (VCP): an open protocol',
   description:
-    'The Value Creation Protocol (VCP) is an open framework for designing systems where value flows naturally between people, organizations, and AI. A peer to MCP and HCP in the AI-native protocol stack.',
+    'The Value Creation Protocol is the Value-First methodology expressed in a form that machine systems can parse, declare, and execute. Open to read, cite and use.',
   openGraph: {
     url: SITE.url + '/',
-    // Motif full-static plate. SoR @vf/brand assets/value-creation-protocol/vcp-og-home.png (public/og copy; regen on brand bump).
-    images: ['/og/vcp-og-home.png'],
+    images: [SHARE_PICTURE],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/og/vcp-og-home.png'],
+    images: [SHARE_PICTURE],
   },
   alternates: { canonical: SITE.url + '/' },
 };
@@ -126,7 +125,7 @@ if (FAMILIES.length !== CANON_PAGE_FAMILIES.length || !CANON_LABEL) {
 const homeLd = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTerm',
-  name: 'Open protocol home',
+  name: SITE.name,
   termCode: 'VCP',
   description: metadata.description,
   url: SITE.url + '/',

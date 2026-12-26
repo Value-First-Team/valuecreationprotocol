@@ -132,6 +132,7 @@ import {
   frameworkSiblingCard,
 } from '@vf/site-kit/framework';
 import { SITE } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { JsonLd } from '@/components/JsonLd';
 import { frameworkMedia } from '@/lib/framework-media';
@@ -237,7 +238,7 @@ const ACROSS_PLACED: readonly FrameworkKey[] = ['three-org-model', 'care'];
 export function frameworkMetadata(framework: FrameworkKey): Metadata {
   const description = PAGE_DESCRIPTIONS[FRAMEWORK_PATHS[framework]];
   const base = frameworkPageMetadata(framework, SITE.url, { ogImage: OG[framework] }) as Metadata;
-  return { ...base, description, openGraph: { ...base.openGraph, description } };
+  return { ...base, description, openGraph: { ...base.openGraph, description }, alternates: addressesOf(FRAMEWORK_PATHS[framework]) };
 }
 
 /** The page title where the reference's name for the framework is not the package's eyebrow. */

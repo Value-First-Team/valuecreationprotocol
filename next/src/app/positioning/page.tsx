@@ -22,7 +22,7 @@ export default function PositioningPage() {
 
   return (
     <ManifestoArchetype
-      title="A Positioning Paper"
+      title="Value Creation Protocol: A Positioning Paper"
       lead="Two protocols have emerged to solve the layers below value creation: MCP for capability, HCP for human context. Neither one creates value on its own. Neither one was ever supposed to. This is the layer that does."
       byline="Value-First Team"
       filedUnder="Positioning · Protocol Stack"

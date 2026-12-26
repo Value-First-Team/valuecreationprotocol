@@ -28,6 +28,7 @@ import { LOV_PACK_COUNTS, LOV_PACK_SWAPS, LOV_PACK_TRAPS, countWordCapital } fro
 import { CardArtTableProvider, SwapGameCard, TermGameCard, TrapGameCard } from '@vf/recipes/game-cards';
 import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SITE } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { cardArtTable } from '@/lib/card-art-table';
 import { frameworkMedia } from '@/lib/framework-media';
 import { CanonArchetype } from '@/components/CanonArchetype';
@@ -49,7 +50,7 @@ import {
 } from '@/lib/language-of-value';
 
 export const metadata: Metadata = {
-  title: 'The Language of Value',
+  title: 'The Language of Value: a pack for your AI',
   description: PAGE_DESCRIPTIONS['/language-of-value'],
   openGraph: {
     url: SITE.url + '/language-of-value',
@@ -60,8 +61,10 @@ export const metadata: Metadata = {
     images: ['/og/og-language-of-value.jpg'],
   },
   // This site is the source for the Value Creation Protocol, so the page names its own address (Chris, 2026-12-25).
-  alternates: { canonical: SITE.url + '/language-of-value' },
+  alternates: addressesOf('/language-of-value'),
 };
+
+const WORD_LIST_URL = 'https://valuefirstteam.com/language-of-value';
 
 const howToLd = {
   '@context': 'https://schema.org',
@@ -103,6 +106,11 @@ export default async function LanguageOfValuePage() {
         eyebrow={HERO.eyebrow}
         title={HERO.title}
         lead={HERO.lead}
+        openingList={
+          <p className="canon-lead">
+            Looking for the words themselves? Browse <a href={WORD_LIST_URL}>the word list on valuefirstteam.com</a>.
+          </p>
+        }
         path="/language-of-value"
         specMeta={[
           { label: 'Reads as', value: 'Paste-in agent rules' },
