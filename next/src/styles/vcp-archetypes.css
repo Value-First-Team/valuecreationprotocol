@@ -859,7 +859,7 @@
   }
   /* Variant: pathway 2x2 used by /engagement. */
   .hub-grid-pathways {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   @media (min-width: 768px) {
     .hub-grid-pathways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1883,10 +1883,13 @@
     color: var(--vcp-teal-deep);
     font-weight: 500;
     margin: 0 0 2.25rem;
+    max-width: 100%;
   }
+  /* The rule gives way before the page does: at 320px it ran past the edge. */
   .manifesto-eyebrow-rule {
     height: 1px;
-    width: 88px;
+    flex: 0 1 88px;
+    min-width: 0;
     background: var(--vcp-ink);
     display: inline-block;
   }
@@ -3323,6 +3326,9 @@
     transition: background var(--vcp-t-fast), color var(--vcp-t-fast),
       border-color var(--vcp-t-fast);
     white-space: nowrap;
+  }
+  @media (max-width: 379px) {
+    .lov-btn { white-space: normal; line-height: 1.3; text-align: center; }
   }
   .lov-btn-primary {
     background: var(--vcp-ink);
