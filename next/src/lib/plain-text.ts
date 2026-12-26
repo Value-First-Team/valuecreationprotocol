@@ -14,7 +14,7 @@ function plainText(path: string) {
 /** The strip's row, or none where the page has no file. The Language of Value page hands over its file itself. */
 export function plainTextRow(path: string): { label: string; value: string; href: string }[] {
   const file = path === '/language-of-value' ? undefined : plainText(path);
-  return file ? [{ label: 'For your AI', value: `${file.name}: plain text`, href: file.href }] : [];
+  return file ? [{ label: 'For your AI', value: `The full ${file.name} reference, as a text file`, href: file.href }] : [];
 }
 
 /** A page's own address and, where it has one, its plain-text file, for the head. A page with no file stops the build. */
