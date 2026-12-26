@@ -887,3 +887,20 @@ Revert target: `dpl_Fuoh2pPq8ecx9kgjjRa1bz5wpNV7` (`7bddbe2`), the production de
 **Checked before release:** all 41 pages and files compared with the live site; only those eight main-page lines and the sitemap differ.
 
 Revert target: `dpl_3wkTmUzmhiyU3XmG9s1BEWE9Z8mS` (`06c242e`), the production deployment serving before this push.
+
+## 2026-12-25 — deploy c426eb6
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `c426eb6`
+**Owner:** showcase (for V; words by Baldwin, packages by Motif)
+
+**The old memberships are off this site, and the privacy page says what the site does.**
+
+- **`/value-path`** no longer names Collective Practitioner or Founding Pathfinder, and the Champion stage has no "Doors that meet you here" list, because Founding Pathfinder was its only entry. Their prices and payment addresses are out of the downloaded code (`@vf/design-engine` 0.198.0 to 0.198.2, `5515e76`).
+- **The boxes on `/beliefs`, `/twelve-traps` and `/value-path`** say "Google's AI reads what you type to answer. We don't store it." (`@vf/brand` 0.246.1 to 0.246.2, `2c60a4e`).
+- **`/privacy`** says what the boxes and the search send, and to whom. It said this site had nothing to fill in.
+- **`/positioning`** starts at the paper's first section. It opened with our own notes on how to use it. The build stops if that opening changes, so a cut never takes part of the paper.
+- **`/glossary` and `/value-led-growth`:** 12 trap links and 4 view links land on their items, not at the top of the page. Each trap in the glossary has its own definition, from `@vf/brand`, and is no longer read from Sanity.
+- **`/`** prints `ainativeshift.com/vcp`. The address it printed before doesn't exist.
+
+Revert target: `dpl_5uhMtucsYjvnE5YEprBofAcprmuk` (`adedbfc`), the production deployment serving before this push. Going back brings the old memberships back.
