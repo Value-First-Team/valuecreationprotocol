@@ -19,7 +19,7 @@ import '../styles/vcp-tokens.css';
 import '../styles/vcp-archetypes.css';
 import '../styles/vcp-dark.css';
 import './globals.css';
-import { SiteShell, THEME_BOOT_SCRIPT } from '@vf/site-kit';
+import { OneFilmAtATime, SiteShell, THEME_BOOT_SCRIPT } from '@vf/site-kit';
 // THE FLY-IN LAYER. One mount, and every page of this site has fly-ins
 // available at every side (left/right/top/bottom/center), every stack axis
 // (z depth, x parallel, y nested) and every mode (overlay, push, inset — an
@@ -147,6 +147,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {children}
         </SiteShell>
+        <OneFilmAtATime />
       </body>
     </html>
   );

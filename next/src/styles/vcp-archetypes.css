@@ -320,6 +320,8 @@
   :is(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) ul:not([class]) { list-style: disc; }
   :is(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) ol:not([class]) { list-style: decimal; }
   .canon-callout-body ul, .canon-callout-body ol { padding-left: 1.4em; }
+  /* The paragraph after a list stands as far from it as from another paragraph. */
+  :is(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) > :is(ul, ol) + p { margin-top: 1.2em; }
   .canon-prose li + li { margin-top: 0.45em; }
   .canon-prose strong { color: var(--vcp-ink); font-weight: 600; }
   .canon-prose em { font-style: italic; color: var(--vcp-ink); }
@@ -1904,6 +1906,10 @@
     gap: var(--vf-space-3);
     margin-bottom: var(--vf-space-8);
   }
+
+  /* /twelve-traps prints the record's line on the foundational traps once, in the opening list. @vf/brand's module prints it
+     again over their two cards; this goes when a host can ask the module to leave it out. */
+  .canon section[aria-label="Foundational traps"] > header > p:nth-child(2) { display: none; }
 
   /* A card's small label ("The way out is Value-First Communication") takes a second line on a narrow phone. The label is @vf/brand's,
      which holds it to one line and cuts it off; this goes when the package wraps it. */

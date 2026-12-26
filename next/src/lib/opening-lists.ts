@@ -133,7 +133,6 @@ const LISTS: Partial<Record<FrameworkKey, Read>> = {
     count: 5,
     read: (t) => ({
       groups: [{ items: t.under(/Official Definitions/).all(/^\| \*\*L(\d)\*\* \| \*\*(.+?)\*\*.*? \| (.+?) \|$/gm).map((m) => ({ mark: `Layer ${m[1]}`, name: m[2], line: flat(m[3]) })) }],
-      closing: `${t.words('stacked bottom-up; each layer earns the one above').replace(/^s/, 'S')}.`,
     }),
   },
   'three-org-model': {
@@ -217,9 +216,12 @@ export function referenceDate(file: string): { version: string; effective: strin
 
 const TEACH = 'teach-values-canonical-reference.md';
 
-/** The opening list of a framework; `groups` is empty for TEACH, whose stage already draws it. */
+/** The opening list of a framework; `groups` is empty for TEACH, whose stage already draws it, and its closing line stays. */
 export function openingList(framework: FrameworkKey): OpeningList {
-  if (framework === 'teach-values') return { ...referenceDate(TEACH), ordered: false, groups: [] };
+  if (framework === 'teach-values') {
+    const words = new Reader(TEACH, publicCanonText(TEACH)).words('Each pair held in productive tension, not hierarchy');
+    return { ...referenceDate(TEACH), ordered: false, groups: [], closing: `${words}.` };
+  }
   const spec = LISTS[framework];
   if (!spec) throw new Error(`[opening-lists] no opening list for "${framework}".`);
   const t = new Reader(spec.file, publicCanonText(spec.file).replace(/\r\n/g, '\n'));

@@ -27,7 +27,7 @@ export default function HubspotCvpPage() {
       specMeta={[
         { label: 'Status', value: `v${version} · canonical` },
         { label: 'Effective', value: effective },
-        { label: 'Verified', value: '12 May 2026' },
+        { label: 'Verified', value: '26 December 2026' },
         { label: 'Cite', value: 'valuecreationprotocol.com/hubspot-cvp' },
       ]}
     >

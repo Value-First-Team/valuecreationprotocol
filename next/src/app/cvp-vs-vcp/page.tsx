@@ -48,7 +48,7 @@ export default function CvpVsVcpPage() {
         path="/cvp-vs-vcp"
         specMeta={[
           { label: 'Status', value: 'canonical disambiguation' },
-          { label: 'Verified', value: '12 May 2026' },
+          { label: 'Verified', value: '26 December 2026' },
           { label: 'Cite', value: 'valuecreationprotocol.com/cvp-vs-vcp' },
         ]}
       >
@@ -56,7 +56,7 @@ export default function CvpVsVcpPage() {
           <li className="canon-record" id="cvp">
             <p className="canon-record-eyebrow">Customer Value Platform · the substrate</p>
             <h3 className="canon-record-title">CVP</h3>
-            <p className="canon-record-mantra">&ldquo;The software your customer-facing team operates from.&rdquo;</p>
+            <p className="canon-record-mantra">&ldquo;CVP is what it runs on.&rdquo;</p>
             <p className="canon-record-body">
               A <strong>platform category</strong>. Software organized around customer relationships
               and value creation rather than internal record-keeping. Configuration-driven,
@@ -76,7 +76,7 @@ export default function CvpVsVcpPage() {
           <li className="canon-record" id="vcp">
             <p className="canon-record-eyebrow">Value Creation Protocol · the methodology</p>
             <h3 className="canon-record-title">VCP</h3>
-            <p className="canon-record-mantra">&ldquo;The operating protocol the system runs.&rdquo;</p>
+            <p className="canon-record-mantra">&ldquo;VCP is what is declared.&rdquo;</p>
             <p className="canon-record-body">
               A <strong>protocol</strong>. The methodology layer of the AI-native protocol stack.
               Sits atop MCP (capability) and HCP (human context). Gives organizations the operating
@@ -121,8 +121,7 @@ export default function CvpVsVcpPage() {
 
           <h2>Why the naming hurts</h2>
           <p>
-            The acronyms differ by a single letter and live in adjacent conceptual space. This is
-            unfortunate and intentional: both names come from the same lineage. CVP names the
+            The acronyms differ by a single letter and live in adjacent conceptual space. CVP names the
             platform category that VCP runs on top of. They were never meant to be heard in
             isolation, and they are not competing for the same slot.
           </p>

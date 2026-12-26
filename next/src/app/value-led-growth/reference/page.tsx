@@ -7,6 +7,7 @@
 // page on this site renders its reference; the way back is @vf/site-kit's BackLink and nothing here is a control.
 import type { Metadata } from 'next';
 import { BackLink } from '@vf/site-kit/back-link';
+import { ReferenceContents, withSectionAddresses } from '@vf/site-kit/framework';
 import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 
 export default function ValueLedGrowthReferencePage() {
   const ref = renderCanonReference(STAGED_FILES.valueLedGrowthReference);
+  const { html, sections } = withSectionAddresses(ref.html);
   return (
     <CanonArchetype
       eyebrow="Value-Led Growth"
@@ -36,7 +38,8 @@ export default function ValueLedGrowthReferencePage() {
       ]}
     >
       <BackLink href="/value-led-growth" label="Value-Led Growth" followReferrer={false} />
-      <section className="canon-prose" dangerouslySetInnerHTML={{ __html: ref.html }} />
+      <ReferenceContents sections={sections} />
+      <section className="canon-prose" data-vf-reference-body="" dangerouslySetInnerHTML={{ __html: html }} />
     </CanonArchetype>
   );
 }

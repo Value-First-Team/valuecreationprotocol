@@ -34,6 +34,8 @@ export function OpeningList({ framework, name }: { framework: FrameworkKey; name
 
   return (
     <section className="canon-opening" aria-label={`${name}, at a glance`}>
+      {/* TEACH's list is on its stage, right above: its closing line comes before the version, to stand under the list. */}
+      {!list.groups.length && list.closing && <p className="canon-opening-closing">{list.closing}</p>}
       <p className="canon-opening-version">
         Version {list.version} · effective {list.effective}
       </p>
@@ -50,7 +52,7 @@ export function OpeningList({ framework, name }: { framework: FrameworkKey; name
           )}
         </div>
       ))}
-      {list.closing && <p className="canon-opening-closing">{list.closing}</p>}
+      {list.groups.length > 0 && list.closing && <p className="canon-opening-closing">{list.closing}</p>}
     </section>
   );
 }

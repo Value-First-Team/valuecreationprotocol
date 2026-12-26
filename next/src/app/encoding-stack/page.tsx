@@ -66,7 +66,7 @@ export default function EncodingStackPage() {
         </div>
         <div className="encoding-meta-row">
           <dt className="encoding-meta-label">Verified</dt>
-          <dd className="encoding-meta-value">12 May 2026</dd>
+          <dd className="encoding-meta-value">26 December 2026</dd>
         </div>
         <div className="encoding-meta-row">
           <dt className="encoding-meta-label">Cite</dt>
