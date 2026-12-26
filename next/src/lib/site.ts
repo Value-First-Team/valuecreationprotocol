@@ -101,7 +101,7 @@ export const METHODOLOGY_PAGES: readonly MethodologyPage[] = [
     term: 'value-led-growth',
     line: canonLine(
       'value-led-growth-canonical-reference.md',
-      29,
+      31,
       'Value-Led Growth is an organizational philosophy that answers a fundamentally different question than traditional growth models.',
     ),
   },
