@@ -228,5 +228,7 @@ export function openingList(framework: FrameworkKey): OpeningList {
   if (items.length !== spec.count) t.fail(`${spec.count} items for its opening list (read ${items.length})`);
   const bad = items.find((i) => !i.name || !i.line || /[[\]*`|<>]/.test(`${i.name}${i.line}${i.note ?? ''}`));
   if (bad) t.fail(`plain words for "${bad.name}" (read "${bad.line}")`);
+  // Three references write their lines after a dash, without a capital; on its own row a line takes one (Oracle, step 4, rule 4).
+  for (const i of items) i.line = i.line[0].toUpperCase() + i.line.slice(1);
   return { ...referenceDate(spec.file), ordered: spec.ordered ?? false, ...list };
 }

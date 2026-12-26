@@ -4,6 +4,7 @@
  * Uses the ManifestoArchetype aside (protocol-stack figure) + pull-quote.
  */
 import type { Metadata } from 'next';
+import { ProtocolStack } from '@vf/brand';
 import { SITE, PROTOCOL_PEERS } from '@/lib/site';
 import { ManifestoArchetype } from '@/components/ManifestoArchetype';
 import { renderPositioningPaper } from '@/lib/markdown';
@@ -30,14 +31,9 @@ export default function PositioningPage() {
         <section className="manifesto-aside" aria-label="The protocol stack">
           <div className="manifesto-aside-inner">
             <div className="manifesto-aside-grid">
-              <figure className="manifesto-aside-figure">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/diagrams/protocol-stack.svg"
-                  alt="Protocol stack diagram: MCP for capability, HCP for human context, VCP for methodology, read bottom-up."
-                  loading="lazy"
-                />
-              </figure>
+              <div className="manifesto-aside-figure">
+                <ProtocolStack titleAs="p" />
+              </div>
               <aside className="manifesto-aside-card">
                 <p className="manifesto-aside-card-eyebrow">The Stack</p>
                 <p className="manifesto-aside-card-body">

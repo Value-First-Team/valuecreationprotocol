@@ -1155,33 +1155,8 @@
     color: var(--vcp-teal-deep);
   }
 
-  /* ============= Aside diagram frame =============
-     Used by /protocol-stack to surface the protocol-stack.svg under the
-     three cards as a single editorial figure. */
-  .hub-figure {
-    margin: 3.5rem 0 0;
-  }
-  .hub-figure-frame {
-    border: 1px solid var(--vcp-border);
-    background: var(--vcp-paper);
-    border-radius: var(--vcp-r-lg);
-    padding: 1.75rem;
-  }
-  .hub-figure-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0 auto;
-    max-width: 880px;
-  }
-  .hub-figure-caption {
-    font-family: var(--vcp-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    color: var(--vcp-ink-3);
-    margin: 1rem 0 0;
-    text-align: center;
-  }
+  /* The protocol stack under the three cards on /protocol-stack: @vf/brand's drawing, which carries its own caption. */
+  .hub-figure { margin: 3.5rem auto 0; max-width: 880px; }
 
   /* ============= Pathway card variants =============
      Used by /engagement. Larger, more declarative, ordered list semantics.

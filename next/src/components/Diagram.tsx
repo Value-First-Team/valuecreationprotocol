@@ -4,7 +4,7 @@
  * Server-safe.
  */
 export interface DiagramProps {
-  name: 'protocol-stack' | 'encoding-stack' | 'three-org' | 'value-path';
+  name: 'encoding-stack' | 'three-org' | 'value-path';
   alt: string;
   caption?: string;
   maxWidth?: number;

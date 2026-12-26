@@ -7,6 +7,7 @@
 // card is one link, and nothing else is a control. Touched on 2026-12-07 for one status word (the v1.0 release),
 // so the layout stays as it renders today.
 import type { Metadata } from 'next';
+import { ProtocolStack } from '@vf/brand';
 import { ProtocolMark } from '@/components/ProtocolMark';
 import { SITE, PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
@@ -126,21 +127,9 @@ export default function ProtocolStackPage() {
           ))}
         </ul>
 
-        <figure className="hub-figure">
-          <div className="hub-figure-frame">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/diagrams/protocol-stack.svg"
-              alt="Diagram of the AI-native protocol stack: MCP for capability at the bottom, HCP for human context above it, and VCP for methodology on top."
-              width={880}
-              height={440}
-              loading="lazy"
-            />
-          </div>
-          <figcaption className="hub-figure-caption">
-            Three layers, read bottom-up. Each is necessary; none is sufficient on its own.
-          </figcaption>
-        </figure>
+        <div className="hub-figure">
+          <ProtocolStack titleAs="p" />
+        </div>
       </HubArchetype>
     </>
   );
