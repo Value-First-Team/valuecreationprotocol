@@ -28,6 +28,7 @@ import { countWordCapital } from '@vf/brand/methodology';
 import { PageVideoSpot, WHAT_IS_VALUE_FIRST_WORDS, whatIsValueFirst80Percent } from '@vf/site-kit/video';
 import { ProtocolMark } from '@/components/ProtocolMark';
 import { SHARE_PICTURE, SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES, ENCODING_PAGES, PROTOCOL_VERSION } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { JsonLd } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [SHARE_PICTURE],
   },
-  alternates: { canonical: SITE.url + '/' },
+  alternates: addressesOf('/'),
 };
 
 const PEER_PROTOCOLS = [

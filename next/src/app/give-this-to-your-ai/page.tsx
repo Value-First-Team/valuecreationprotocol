@@ -2,6 +2,8 @@
 // hand-roll-exempt: prose, a list and a table in the .canon-prose vocabulary vcp-archetypes.css dresses, as /terms is; no control.
 import type { Metadata } from 'next';
 import { CanonArchetype } from '@/components/CanonArchetype';
+import { JsonLd } from '@/components/JsonLd';
+import { TEXT_FILE_TYPE } from '@/lib/agent-paths';
 import { SITE } from '@/lib/site';
 
 const PATH = '/give-this-to-your-ai';
@@ -13,6 +15,29 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE.url + PATH },
 };
 
+/** How to load it, as the page prints it and as its data says it. */
+const STEPS = [
+  'Download the file.',
+  "Add it to a project as a file, or attach it to a conversation. The rules are short enough to paste into your assistant's standing instructions instead.",
+  'Start a new conversation in that project, or ask in the one where you attached it.',
+];
+
+const howToLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: metadata.title,
+  description: metadata.description,
+  url: SITE.url + PATH,
+  inLanguage: 'en',
+  associatedMedia: {
+    '@type': 'MediaObject',
+    name: 'The whole Protocol, in one file',
+    contentUrl: `${SITE.url}/value-creation-protocol.md`,
+    encodingFormat: TEXT_FILE_TYPE,
+  },
+  step: STEPS.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })),
+};
+
 export default function GiveThisToYourAiPage() {
   return (
     <CanonArchetype
@@ -21,6 +46,7 @@ export default function GiveThisToYourAiPage() {
       lead="Your assistant learned the usual business words: lead, funnel, pain point. This gives it ours, and the thinking behind them."
       path={PATH}
     >
+      <JsonLd data={howToLd} />
       <div className="canon-prose canon-flat">
         <h2>Take this one</h2>
         <p>
@@ -46,12 +72,9 @@ export default function GiveThisToYourAiPage() {
 
         <h2>How to load it</h2>
         <ol>
-          <li>Download the file.</li>
-          <li>
-            Add it to a project as a file, or attach it to a conversation. The rules are short enough to paste into your
-            assistant&apos;s standing instructions instead.
-          </li>
-          <li>Start a new conversation in that project, or ask in the one where you attached it.</li>
+          {STEPS.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
         </ol>
         <p>
           The one file is long, about 45,000 words. If your assistant won&apos;t take it, load the rules and then the one

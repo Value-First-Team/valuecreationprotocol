@@ -35,7 +35,7 @@ import { SiteOverlayRoot } from '@vf/site-kit/flyin';
 import { EcosystemSearchPanel } from '@vf/site-kit/search';
 import { SHELL_CONFIG } from '@/lib/shell-config';
 import { SHARE_PICTURE, SITE } from '@/lib/site';
-import { FOR_AGENTS_PATH } from '@/lib/agent-paths';
+import { FOR_AGENTS_PATH, TEXT_FILE_TYPE } from '@/lib/agent-paths';
 import { HEADER_BRAND_MARK, FOOTER_BRAND_MARK } from '@/components/VcpBrandMark';
 
 /**
@@ -86,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Where an AI agent reads who this site is for, how to start, and what it may do. */}
-        <link rel="service-doc" type="text/markdown" title="For AI agents" href={FOR_AGENTS_PATH} />
+        <link rel="service-doc" type={TEXT_FILE_TYPE} title="For AI agents" href={FOR_AGENTS_PATH} />
         {/* VCP fonts — Newsreader (display/prose), Geist (UI), Geist Mono (technical). */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         {/* eslint-disable-next-line @next/next/google-font-preconnect */}
