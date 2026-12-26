@@ -287,8 +287,9 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
   const paged = hasFrameworkPage(framework);
   const friendSlugs = paged ? frameworkPageFriendSlugs(framework) : [];
   const friendsRead = friendSlugs.length ? await readFriends(friendSlugs).catch(() => []) : [];
+  // Nothing draws the Friend's HubSpot record number, so it stays out of the page's data.
   const friendsBySlug = Object.fromEntries(
-    friendSlugs.flatMap((slug, i) => (friendsRead[i] ? [[slug, friendsRead[i]] as const] : [])),
+    friendSlugs.flatMap((slug, i) => (friendsRead[i] ? [[slug, { ...friendsRead[i], record: null }] as const] : [])),
   );
   // The sibling's canon page card is sized by the package's close (@vf/brand 0.222.0, at the card floor), which took
   // over the box this route put round it on 2026-11-20 (0c6760f), so it is handed over bare.
