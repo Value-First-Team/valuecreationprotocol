@@ -21,7 +21,7 @@ export default function GiveThisToYourAiPage() {
       lead="Your assistant learned the usual business words: lead, funnel, pain point. This gives it ours, and the thinking behind them."
       path={PATH}
     >
-      <div className="canon-prose">
+      <div className="canon-prose canon-flat">
         <h2>Take this one</h2>
         <p>
           <strong>
