@@ -1043,3 +1043,13 @@ Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production de
 **This release reverses two of Chris's earlier choices, both on his answer of 26 December 2026:** nothing above the film on the home page (13 November 2026), and the framework cards on the home page (12 November 2026).
 
 Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production deployment serving before this release.
+
+## 2026-12-26 — deploy 7c18e8b
+**Breaking:** No.
+**Consumer action:** None.
+**Commit:** `7c18e8b`
+**Owner:** showcase (for V)
+
+On `/give-this-to-your-ai` the first download link, "The whole Protocol, in one file", reads as one line. The large first letter the site gives an opening paragraph had split its "T" from the rest. Found in the live look after the release above.
+
+Revert target: `dpl_3rMMW52EPatMUBLiw3x8MjrtLuAi` (`878dfc8`), the four-entry release above, live since 26 December 2026. To go back past that release: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`).
