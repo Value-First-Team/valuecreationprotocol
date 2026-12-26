@@ -125,7 +125,7 @@ import {
   FrameworkRowPreviews,
   FrameworkNextStepGap,
   frameworkItemCards,
-  frameworkOpensOnStage,
+  frameworkOpensOnFilm,
   frameworkClaimScale,
   frameworkPageMetadata,
   frameworkJsonLd,
@@ -273,7 +273,13 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
   // when it has a liftable overview visual or an opening of its own (TEACH's Quick
   // Reference Card, drawn in the same slot). The rest render exactly what they rendered
   // before this branch existed.
-  const staged = frameworkOpensOnStage(framework, media);
+  //
+  // EXCEPT WHERE THE STAGE IS A DRAWING. Every framework page opens with its full list (the plan Chris approved on 25
+  // December 2026, step 4), and a drawing on the stage pushes the list down: on a phone, /five-layers put it five screens
+  // below the title. So the Value Realities, the Five-Layer Model and the Four Unified Views open like the other pages, on
+  // name, definition and list, and the module draws the same figure right under them. TEACH's stage is its list, and a
+  // film's stage holds the film with the list directly under it, so those stay.
+  const staged = framework === 'teach-values' || frameworkOpensOnFilm(framework, media);
   // A family with a page record (CARE, Value Accounting) draws its sections around its cards, and the host hands
   // over what only a host has. The Friends come through the ruled Friend reader (@vf/site-kit/friend, Studios'
   // endpoint) at build; if the read fails nothing is passed, and the module draws the receiver by name, never blank.
