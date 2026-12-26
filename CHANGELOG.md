@@ -904,3 +904,15 @@ Revert target: `dpl_3wkTmUzmhiyU3XmG9s1BEWE9Z8mS` (`06c242e`), the production de
 - **`/`** prints `ainativeshift.com/vcp`. The address it printed before doesn't exist.
 
 Revert target: `dpl_5uhMtucsYjvnE5YEprBofAcprmuk` (`adedbfc`), the production deployment serving before this push. Going back brings the old memberships back.
+
+## 2026-12-25 — deploy d753ce5
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `d753ce5`
+**Owner:** showcase (V's dispatch, session 9f44a7fa; Chris's ruling of 2026-12-07, MainBrain log.md 2026-12-07T19:30Z, and his word of 2026-12-25 to release it, log.md 2026-12-26T03:04Z; the three lines checked by Oracle, `release-1.0-corrections.md`)
+
+**The protocol is at version 1.0, and no page calls it a draft.** The banner on every page reads "An open protocol · v1.0". `/protocol-stack` gives the protocol's status as "v1.0". `/terms` says "The protocol is at v1.0, and each specification carries its own version and status on its page", and is dated 25 December 2026. Each layer shows its own version on its own page, read from its reference, as before.
+
+The banner's words are in `@vf/site-kit` 0.262.0-door.3 (`73d0b87`), which is door.2 with those words and nothing else. The version is written once here, `PROTOCOL_VERSION` in `next/src/lib/site.ts`; `next/src/lib/shell-config.ts` stops the build if the banner names another. This takes the place of the branch held since 7 December (`showcase/vcp-protocol-1.0`), whose package pin is not on this site's line. Nothing is announced.
+
+Revert target: `dpl_8dk6Vd3XJREaanffXAWaWbCwiPf7` (`18b9bbd`), the production deploy serving this site before this push. It brings "v0.1 · Draft" back.
