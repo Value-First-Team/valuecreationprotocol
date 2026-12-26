@@ -891,6 +891,25 @@
     padding-top: 3rem;
     border-top: 1px solid var(--vcp-border);
   }
+  /* THE CARD'S FULL HEIGHT IS HELD FROM THE FIRST PAINT. The shared card is drawn 326px wide until the browser measures
+     its column, then grows to fill it: 155px a row on a desktop, 2,330px over the page, so a link to a section below
+     (the menu's "Papers") landed where that section used to be. This holds the space the grown card takes: its 5:7 face
+     at the column's width, and the turn control under it. Measured the same at 900, 1024, 1280, 1440 and 1920. */
+  .hub-rows [data-vf-canon-page-at='wide'] [data-vf-canon-page-slot='card'] {
+    display: grid;
+    align-items: start;
+  }
+  .hub-rows [data-vf-canon-page-at='wide'] [data-vf-canon-page-slot='card'] > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .hub-rows [data-vf-canon-page-at='wide'] [data-vf-canon-page-slot='card']::before {
+    content: '';
+    grid-area: 1 / 1;
+    padding-top: calc(140% + 53.2px);
+    pointer-events: none;
+  }
+
   .hub-group-label {
     margin: 0 0 0.5rem;
     padding-top: 1.25rem;
