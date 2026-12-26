@@ -2,8 +2,12 @@
  * /protocol-stack — Wayfinding hub for the three-protocol comparison. React
  * port of src/pages/protocol-stack.astro.
  */
+// hand-roll-exempt: a hub page in this site's own HubArchetype shell. The three protocol cards and the figure are
+// the markup vcp-archetypes.css dresses (.hub-grid/.hub-protocol, .hub-figure), as on every hub page here; each
+// card is one link, and nothing else is a control. Touched on 2026-12-07 for one status word (the v1.0 release),
+// so the layout stays as it renders today.
 import type { Metadata } from 'next';
-import { SITE, PROTOCOL_PEERS } from '@/lib/site';
+import { SITE, PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
 
@@ -45,7 +49,7 @@ const PROTOCOLS: ProtocolCard[] = [
     name: 'Value Creation Protocol',
     scope: 'The value-creation layer. What creates value, for whom, and why — the operating methodology that translates capability and context into realized outcomes across customer, operations, and finance.',
     owner: 'Value-First Team',
-    status: 'v0.1 · Draft',
+    status: `v${PROTOCOL_VERSION}`,
     href: '/positioning',
     linkLabel: 'Read the positioning paper',
     external: false,
