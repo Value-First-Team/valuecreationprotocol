@@ -315,6 +315,11 @@
   .canon-prose ul, .canon-prose ol {
     padding-left: 1.4em;
   }
+  /* The base styles take every list's markers off; a list in running text keeps them. `:where` so a list that sets its
+     own still wins. */
+  :where(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) ul { list-style: disc; }
+  :where(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) ol { list-style: decimal; }
+  .canon-callout-body ul, .canon-callout-body ol { padding-left: 1.4em; }
   .canon-prose li + li { margin-top: 0.45em; }
   .canon-prose strong { color: var(--vcp-ink); font-weight: 600; }
   .canon-prose em { font-style: italic; color: var(--vcp-ink); }
@@ -1280,7 +1285,9 @@
     background: var(--vcp-ink);
     transform: translateY(-2px);
   }
-  .hub-pathway-invert .hub-pathway-num { color: var(--vcp-teal); }
+  /* This card's ground is --vcp-ink, cream in the dark theme, so its label takes the teal made for that ground: the lifted
+     teal read 1.7:1 on it (Mirror, 26 December 2026). */
+  .hub-pathway-invert .hub-pathway-num { color: var(--vcp-impl-link); }
   .hub-pathway-invert .hub-pathway-title { color: var(--vcp-surface); }
   .hub-pathway-invert .hub-pathway-body { color: var(--vcp-surface); opacity: 0.92; }
   .hub-pathway-invert .hub-pathway-note {
@@ -1885,6 +1892,12 @@
     margin: 0 0 2.25rem;
     max-width: 100%;
   }
+  /* A card's small label ("The way out is Value-First Communication") takes a second line on a narrow phone. The label is @vf/brand's,
+     which holds it to one line and cuts it off; this goes when the package wraps it. */
+  @media (max-width: 379px) {
+    .canon [data-vf-item-chip] { white-space: normal; }
+  }
+
   /* The rule gives way before the page does: at 320px it ran past the edge. */
   .manifesto-eyebrow-rule {
     height: 1px;
@@ -3244,7 +3257,10 @@
      already prove AA-safe on this surface.
      ============================================================ */
 
-  /* Kill the canon-prose drop-cap on the non-opening prose blocks. */
+  /* No large first letter on a prose block that does not open its page (.canon-flat, .lov-flat), nor on a paragraph a list
+     follows: the list wrapped around the letter. */
+  .canon-prose > p:first-of-type:has(+ :is(ul, ol))::first-letter,
+  .canon-flat > p:first-of-type::first-letter,
   .lov-flat > p:first-of-type::first-letter {
     float: none;
     font-size: inherit;
@@ -3306,7 +3322,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    flex-shrink: 0;
+    min-width: 0;
   }
 
   /* ---- Buttons (shared by install + CTA) ---- */

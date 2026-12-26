@@ -21,7 +21,7 @@
   --vcp-ink:            #1a1815;   /* rich near-black with warm bias */
   --vcp-ink-2:          #3f3c36;   /* secondary copy */
   --vcp-ink-3:          #6b6760;   /* muted / captions */
-  --vcp-ink-4:          #9a958c;   /* tertiary, timestamps */
+  --vcp-ink-4:          #6e6961;   /* small labels, timestamps: 4.5:1 or better on every ground here (was 2.8) */
   --vcp-ink-5:          #c4bfb4;   /* hairline rules on cream */
 
   /* ============= Border ============= */

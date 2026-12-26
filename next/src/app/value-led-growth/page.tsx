@@ -6,7 +6,7 @@
 // hand-roll-exempt: the raw tags are the .canon-* and .vlg-* vocabulary vcp-archetypes.css dresses, as this page has
 // always drawn them. The words now come from the record; the layout is unchanged.
 import type { Metadata } from 'next';
-import { THREE_ORGS, UNIFIED_VIEWS, VALUE_PATH_STAGES } from '@vf/brand';
+import { stageAnchor, THREE_ORGS, UNIFIED_VIEWS, VALUE_PATH_STAGES } from '@vf/brand';
 import { METHODOLOGY_PAGES, SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { renderCanonReference, STAGED_FILES } from '@/lib/markdown';
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 /** The names a component lists, each with the place on its own page that explains it. */
 const PLACES: Record<string, readonly { name: string; href: string }[]> = {
-  WHERE: VALUE_PATH_STAGES.map((s) => ({ name: s.name, href: `/value-path#stage-${s.slug}` })),
+  WHERE: VALUE_PATH_STAGES.map((s) => ({ name: s.name, href: `/value-path#${stageAnchor(s.name)}` })),
   WHO: THREE_ORGS.map((o) => ({ name: o.name, href: `/three-orgs#org-${o.id}` })),
   WHAT: UNIFIED_VIEWS.map((v) => ({ name: v.name, href: `/unified-views#view-${v.order}` })),
 };
@@ -63,12 +63,12 @@ export default function ValueLedGrowthPage() {
         </p>
       </div>
 
-      <section className="canon-prose" dangerouslySetInnerHTML={{ __html: vlg.othersAskHtml }} />
+      <section className="canon-prose canon-flat" dangerouslySetInnerHTML={{ __html: vlg.othersAskHtml }} />
       <section className="vlg-qa">
         <p className="vlg-qa-question">{vlg.question}</p>
         <p className="vlg-qa-answer">{vlg.answer}</p>
       </section>
-      <section className="canon-prose" dangerouslySetInnerHTML={{ __html: vlg.meansHtml }} />
+      <section className="canon-prose canon-flat" dangerouslySetInnerHTML={{ __html: vlg.meansHtml }} />
 
       {/* THE REFRAME */}
       <p className="canon-section-label">The reframe</p>
@@ -104,7 +104,7 @@ export default function ValueLedGrowthPage() {
           <li className="canon-record" id={c.label.toLowerCase()} key={c.label}>
             <p className="canon-record-eyebrow">{c.label}</p>
             <h3 className="canon-record-title">{c.name}</h3>
-            <div className="canon-prose" dangerouslySetInnerHTML={{ __html: withPlaces(c.label, c.html) }} />
+            <div className="canon-prose canon-flat" dangerouslySetInnerHTML={{ __html: withPlaces(c.label, c.html) }} />
             {c.quote && <p className="canon-record-mantra">&ldquo;{c.quote.replace(/"([^"]+)"/g, '‘$1’')}&rdquo;</p>}
           </li>
         ))}
@@ -174,7 +174,7 @@ export default function ValueLedGrowthPage() {
       {/* THE INVITATION */}
       <p className="canon-section-label">The invitation</p>
       <h2 className="canon-section-sub">The question the framework asks of its reader.</h2>
-      <section className="canon-prose" dangerouslySetInnerHTML={{ __html: vlg.invitationHtml }} />
+      <section className="canon-prose canon-flat" dangerouslySetInnerHTML={{ __html: vlg.invitationHtml }} />
 
       <div className="canon-callout">
         <p className="canon-callout-label">Where this fits</p>
