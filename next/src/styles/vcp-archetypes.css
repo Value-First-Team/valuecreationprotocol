@@ -2321,24 +2321,45 @@
      Reads from tokens.css variables. No Tailwind arbitrary values.
      ============================================================ */
 
-  /* ============= The opening (build 4; the film first since 2026-11-13) =============
-     The film (@vf/site-kit PageVideoSpot) on the film band's own ground, with
-     nothing visible above it (Chris, 2026-11-13); the page's one h1 is in the
-     document, visually hidden (Tailwind's sr-only, as @vf/ui's primitives use
-     it). The film, the families' heading and § 01 share one left edge: VCP's
-     measure (--vcp-max-content, 1.5rem gutters), the same as
-     .vcp-section-inner. */
+  /* ============= The opening =============
+     The Protocol's name, its definition and two ways in, then the film
+     (@vf/site-kit PageVideoSpot), all on the film band's own ground. The
+     words, the film and § 01 share one left edge: VCP's measure
+     (--vcp-max-content, 1.5rem gutters), the same as .vcp-section-inner. */
   .vcp-opening {
     border-bottom: 1px solid var(--vcp-border);
   }
   /* The film's inner column, on VCP's measure. PageVideoSpot takes it as
      containerClassName (@vf/site-kit 0.238.0) in place of the kit's
-     .container-max, so the film starts on the families' edge. */
+     .container-max, so the film starts on the words' edge. */
   .vcp-opening-measure {
     width: 100%;
     max-width: var(--vcp-max-content);
     margin-inline: auto;
     padding-inline: 1.5rem;
+  }
+  /* The words. The film's band brings its own space above it, so none is added below the buttons. */
+  .vcp-opening-words { padding-top: 2.5rem; }
+  .vcp-opening-words > h1 { max-width: none; }
+  .vcp-opening-words > p {
+    max-width: 40rem;
+    margin: 1rem 0 0;
+    text-wrap: pretty;
+  }
+  .vcp-opening-words > .canon-opening-version { margin-top: 0.75rem; }
+  .vcp-opening-words strong {
+    font-weight: var(--vcp-fw-600);
+    color: var(--vcp-ink);
+  }
+  .vcp-opening-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .vcp-opening-words { padding-top: 4.5rem; }
+    .vcp-opening-words > .t-lead { margin-top: 1.75rem; }
   }
 
   /* The 404 page's two links reuse the hero's button row. */
@@ -2355,16 +2376,6 @@
   }
   .vcp-btn-ghost .vcp-arrow {
     color: var(--vcp-teal-deep);
-  }
-
-  /* ============= The framework families (build 4) =============
-     @vf/brand CanonPagesModule lays out its own grid and column cards; this
-     spaces it from the heading and sets the link to every canon page. */
-  .vcp-families {
-    margin-top: 3rem;
-  }
-  .vcp-families-all {
-    margin: 2rem 0 0;
   }
 
   /* ============= Sections (shared shell) ============= */

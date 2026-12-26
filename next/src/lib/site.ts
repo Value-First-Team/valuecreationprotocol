@@ -34,7 +34,8 @@ export const SHARE_PICTURE = {
 };
 
 /**
- * The protocol's own version, as the banner, /protocol-stack and /terms state it. Ruled 2026-12-07 (MainBrain log.md
+ * The protocol's own version, as the banner, the home page (on a phone, where the banner is hidden),
+ * /protocol-stack and /terms state it. Ruled 2026-12-07 (MainBrain log.md
  * 2026-12-07T19:30Z): the version says the protocol's claims and reference are stable, and each encoding layer shows
  * its own version on its own page. The banner's words are the kit's (CONSTELLATION_PRESETS['vcp'] in @vf/site-kit);
  * lib/shell-config.ts stops the build when they name another version.
@@ -206,23 +207,6 @@ export const ENCODING_PAGES: Array<{ label: string; href: string; summary: strin
     href: '/value-graph',
     summary: 'Layer C.',
   },
-];
-
-/**
- * Canon-page archetypes — the grouped inventory of every canon page this site
- * publishes, each with its archetype's own label (the homepage's families band
- * reads "Methodology canon" from here). The homepage's "N across M archetypes"
- * stat that this structure once fed left with the At a glance box (build 4).
- *
- * "Canon pages" = the substantive protocol content pages (methodology,
- * encoding stack, manifestos). It intentionally excludes wayfinding/hub pages
- * (methodology, manifestos, protocol-stack, engagement, sitemap), the homepage,
- * and the glossary — those are navigation and reference surfaces, not canon.
- */
-export const CANON_PAGE_ARCHETYPES: Array<{ id: string; label: string; pages: readonly { href: string }[] }> = [
-  { id: 'methodology', label: 'Methodology canon', pages: METHODOLOGY_PAGES },
-  { id: 'encoding', label: 'Encoding stack', pages: ENCODING_PAGES },
-  { id: 'manifestos', label: 'Manifestos', pages: MANIFESTO_PAGES },
 ];
 
 /**

@@ -1,35 +1,34 @@
 /**
- * / — Homepage. The protocol overview.
+ * / — Homepage. What the protocol is, that it is open, and where to start.
  *
- * BUILD 4 OF THE ELEVATION (plan vcp-elevation-plan.md, ruled by Chris 2026-11-12: the home page "opens on the approved
- * 'What is Value-First' film module, then shows the framework families as a row of cards, in place of the text headline
- * and the At-a-glance box"; Motif's proposal, build4-home/proposal.md, on @vf/brand 0.179.0). In order:
- *   1. the opening is the film (Chris, 2026-11-13: no visible eyebrow or title above it): @vf/site-kit's
- *      PageVideoSpot with the approved 80% film and Chris's approved words, as valuefirstteam.com's home
- *      places it; it publishes one VideoObject naming this page. The page's one h1 stays, visually hidden;
- *   2. the framework families as painted cards (@vf/brand CanonPagesModule): from 900px a grid of build 2's
- *      CanonPageGameCards, below it the column cards with their films; each card is the hub's one copy of the page;
- *   3. § 01 onward, word for word, with § 02's counts derived from the lists they count.
- * ONE LEFT EDGE. The film, the families' heading and § 01 share VCP's 1120px measure: the film's inner
- * column takes this page's own measure class through PageVideoSpot's containerClassName (@vf/site-kit 0.238.0).
+ * In order:
+ *   1. the opening: the Protocol's name as the page's one h1, its definition word for word from the reference, and two
+ *      ways in (Baldwin's words, approved by Chris 2026-12-26);
+ *   2. the film, "What is Value-First": @vf/site-kit's PageVideoSpot with the approved 80% film and Chris's approved
+ *      words, publishing one VideoObject that names this page;
+ *   3. § 01 onward, with § 02's counts derived from the lists they count.
+ *
+ * TWO EARLIER RULINGS ARE REVERSED HERE, both by Chris on 2026-12-26 ("Yes to all 5"):
+ *   - the opening's words stand above the film. On 2026-11-13 he had chosen nothing visible above it;
+ *   - the twelve framework cards are off this page. On 2026-11-12 he had chosen the row of cards. /methodology holds
+ *     them, one press away.
+ *
+ * ONE LEFT EDGE. The opening's words, the film and § 01 share VCP's 1120px measure: the film's inner column takes this
+ * page's own measure class through PageVideoSpot's containerClassName (@vf/site-kit 0.238.0).
  */
 // hand-roll-exempt: the protocol home's editorial front page. Its visual rhythm is
 // the Homepage block of vcp-archetypes.css (.vcp-opening / .vcp-section / .vcp-peers),
 // which is where this site's per-node design language is authored; the page emits the
-// semantic markup that stylesheet dresses. The film is @vf/site-kit's PageVideoSpot, the
-// cards are @vf/brand's CanonPagesModule with @vf/recipes' CanonPageGameCard, and the
-// global shell around it (SiteShell, header, footer, overlay root) is @vf/site-kit.
+// semantic markup that stylesheet dresses. The buttons are @vf/ui's Button, the film is
+// @vf/site-kit's PageVideoSpot, and the global shell around it (SiteShell, header,
+// footer, overlay root) is @vf/site-kit.
 import type { Metadata } from 'next';
-import { TextLink } from '@vf/ui';
-import { CanonPagesModule, canonPageFilm, type CanonPageFilm } from '@vf/brand';
-import { CANON_PAGE_FAMILIES, countWord, countWordCapital, type MethodologyFrameworkKey } from '@vf/brand/methodology';
-import { CanonPageGameCard, CardArtTableProvider } from '@vf/recipes/game-cards';
+import { Button } from '@vf/ui';
+import { countWordCapital } from '@vf/brand/methodology';
 import { PageVideoSpot, WHAT_IS_VALUE_FIRST_WORDS, whatIsValueFirst80Percent } from '@vf/site-kit/video';
 import { ProtocolMark } from '@/components/ProtocolMark';
-import { SHARE_PICTURE, SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES, ENCODING_PAGES, CANON_PAGE_ARCHETYPES } from '@/lib/site';
+import { SHARE_PICTURE, SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES, ENCODING_PAGES, PROTOCOL_VERSION } from '@/lib/site';
 import { JsonLd } from '@/components/JsonLd';
-import { cardArtTable } from '@/lib/card-art-table';
-import { frameworkMedia } from '@/lib/framework-media';
 
 export const metadata: Metadata = {
   title: 'Value Creation Protocol (VCP): an open protocol',
@@ -113,15 +112,6 @@ const IMPLEMENTATIONS = [
   },
 ];
 
-// The eight framework families, read from the hub's own list, so each card's name, line, painting, count, group and
-// address are /methodology's one copy.
-const FAMILY_KEYS: readonly string[] = CANON_PAGE_FAMILIES;
-const FAMILIES = METHODOLOGY_PAGES.filter((p) => FAMILY_KEYS.includes(p.key));
-const CANON_LABEL = CANON_PAGE_ARCHETYPES.find((x) => x.id === 'methodology')?.label ?? '';
-if (FAMILIES.length !== CANON_PAGE_FAMILIES.length || !CANON_LABEL) {
-  throw new Error(`/: the home draws ${FAMILIES.length} of the ${CANON_PAGE_FAMILIES.length} framework families from METHODOLOGY_PAGES, or the methodology archetype has no label`);
-}
-
 const homeLd = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTerm',
@@ -138,20 +128,42 @@ const homeLd = {
   isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url, inLanguage: 'en' },
 };
 
-export default async function HomePage() {
-  const table = cardArtTable();
-  const films: Record<string, CanonPageFilm | null> = Object.fromEntries(
-    await Promise.all(FAMILIES.map(async (p) => [p.key, canonPageFilm(await frameworkMedia(p.key as MethodologyFrameworkKey))] as const)),
-  );
-
+export default function HomePage() {
   return (
     <>
       <JsonLd data={homeLd} />
 
-      {/* THE OPENING: the film, first (Chris, 2026-11-13). The page's one h1 stays in the document, visually
-          hidden, for a reader that moves by headings and for search; nothing visible stands above the film. */}
+      {/* THE OPENING: the words, then the film. */}
       <div className="vcp-opening bg-vf-surface">
-        <h1 className="sr-only">Value, drawn open and operable.</h1>
+        <header className="vcp-opening-measure vcp-opening-words">
+          <h1 className="canon-display">The Value Creation Protocol</h1>
+          {/* From 768px the header's banner carries the version; below it that banner is hidden, so it stands here. */}
+          <p className="canon-opening-version md:hidden">Version {PROTOCOL_VERSION}</p>
+          <p className="t-lead">
+            The <strong>Value Creation Protocol (VCP)</strong> is the protocol identity of the Value-First methodology — the
+            methodology expressed in a form that machine systems can parse, declare, and execute without regressing to
+            industrial-age defaults.
+          </p>
+          <p className="t-body">
+            Put plainly: Value-First means you create value and give it before you ask for anything, and the Protocol is that
+            way of working written so your AI can follow it too.
+          </p>
+          <p className="t-body">
+            It&apos;s open. You may read it, quote it, cite it, teach it, build on it, and use it on your own work or your
+            clients&apos; work, without asking us and without entering any agreement with us.
+          </p>
+          <p className="t-body">
+            <strong>Start here:</strong> give it to your AI, or read the frameworks.
+          </p>
+          <div className="vcp-opening-actions">
+            <Button asChild size="body" className="hover:text-primary-foreground">
+              <a href="/give-this-to-your-ai">Give this to your AI</a>
+            </Button>
+            <Button asChild size="body" variant="outline-strong" className="hover:text-vcp-ink">
+              <a href="/methodology">See every framework</a>
+            </Button>
+          </div>
+        </header>
         <PageVideoSpot
           containerClassName="vcp-opening-measure"
           placement={whatIsValueFirst80Percent(SITE.url + '/')}
@@ -160,32 +172,6 @@ export default async function HomePage() {
           words={WHAT_IS_VALUE_FIRST_WORDS}
         />
       </div>
-
-      {/* THE FRAMEWORK FAMILIES as painted cards: the grid from 900px, the column cards with their films below. */}
-      <section className="vcp-section vcp-section-families" aria-labelledby="vcp-families-heading">
-        <div className="vcp-section-inner">
-          <p className="t-eyebrow vcp-section-eyebrow">{CANON_LABEL}</p>
-          <h2 className="t-h2 vcp-section-h2" id="vcp-families-heading">
-            {countWordCapital(FAMILIES.length)} open ideas.
-          </h2>
-          <div className="vcp-families">
-            <CardArtTableProvider table={table}>
-              <CanonPagesModule
-                sources={FAMILIES}
-                layout="responsive"
-                cards={Object.fromEntries(FAMILIES.map((p) => [p.key, <CanonPageGameCard source={p} />]))}
-                art={table}
-                films={films}
-              />
-            </CardArtTableProvider>
-          </div>
-          <p className="vcp-families-all">
-            <TextLink href="/methodology" standalone>
-              All {countWord(METHODOLOGY_PAGES.length)} canon pages
-            </TextLink>
-          </p>
-        </div>
-      </section>
 
       {/* § 01 · THE STACK */}
       <section className="vcp-section vcp-section-stack">

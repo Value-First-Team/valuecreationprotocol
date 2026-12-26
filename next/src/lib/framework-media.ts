@@ -32,7 +32,7 @@ const BUILD_READ = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_CO
 const linksPromises = new Map<FrameworkKey, Promise<FrameworkLinksRead>>();
 
 /**
- * ONE READ AT A TIME, AND A BUSY HUBSPOT WAITED OUT. The home page and /methodology ask for every framework at once, and
+ * ONE READ AT A TIME, AND A BUSY HUBSPOT WAITED OUT. /methodology asks for every framework at once, and
  * HubSpot's search answers "too many requests" when reads arrive together; the door passes that on as a 502. So this build's
  * reads queue behind each other, and a 502 is asked again after 2, 5, 10 and 15 seconds, except where the door says it read
  * HubSpot and could not see its control link, which waiting does not change. One that outlasts the waits fails the build.
