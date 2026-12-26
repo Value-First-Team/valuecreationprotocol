@@ -115,8 +115,8 @@ export function referenceFiles(): Map<string, string> {
     [
       `# The Value Creation Protocol, in one file`,
       `Version ${PROTOCOL_VERSION} of the Protocol. Published at ${SITE.url}`,
-      // For the assistant that reads it, not the person: some answers lectured without it (Baldwin's test, 25 December 2026).
-      `These are references to draw on. Answer in your own words, and don't lecture.`,
+      // For the assistant that reads it, not the person. Baldwin's words, from his tests of 25 and 26 December 2026.
+      'These are references to draw on. Use their words as your own. When one differs from mine, say why in one friendly line, then help.',
       `The full references, in this order:`,
       all.map((r, i) => `${i + 1}. ${r.title}, version ${r.version}`).join('\n'),
       ...all.flatMap((r) => ['---', oneLevelDown(r.text).trim()]),
