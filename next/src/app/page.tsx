@@ -32,9 +32,9 @@ import { cardArtTable } from '@/lib/card-art-table';
 import { frameworkMedia } from '@/lib/framework-media';
 
 export const metadata: Metadata = {
-  title: 'Open Protocol Home',
+  title: 'Value Creation Protocol (VCP): an open protocol',
   description:
-    'The Value Creation Protocol (VCP) is an open framework for designing systems where value flows naturally between people, organizations, and AI. A peer to MCP and HCP in the AI-native protocol stack.',
+    'The Value Creation Protocol is the Value-First methodology expressed in a form that machine systems can parse, declare, and execute. Open to read, cite and use.',
   openGraph: {
     url: SITE.url + '/',
     // Motif full-static plate. SoR @vf/brand assets/value-creation-protocol/vcp-og-home.png (public/og copy; regen on brand bump).
@@ -126,7 +126,7 @@ if (FAMILIES.length !== CANON_PAGE_FAMILIES.length || !CANON_LABEL) {
 const homeLd = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTerm',
-  name: 'Open protocol home',
+  name: SITE.name,
   termCode: 'VCP',
   description: metadata.description,
   url: SITE.url + '/',

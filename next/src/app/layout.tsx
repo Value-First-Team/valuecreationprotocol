@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     template: '%s — Value Creation Protocol',
-    default: 'Value Creation Protocol — Open Protocol Home',
+    default: 'Value Creation Protocol (VCP): an open protocol',
   },
   description: SITE.description,
   // SELF-REFERENCING CANONICAL, per page: './' resolves against each route, so

@@ -12,7 +12,7 @@ export const SITE = {
   shortName: 'VCP',
   url: 'https://valuecreationprotocol.com',
   description:
-    'An open protocol for designing systems where value flows naturally between people, organizations, and AI.',
+    'Where the Value Creation Protocol is published, whole and current, for people to read and cite and their AI to load, without hiring us.',
   implementer: {
     name: 'Value-First Team',
     url: 'https://valuefirstteam.com',

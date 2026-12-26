@@ -8,6 +8,8 @@ import { FrameworkSheetRoute } from '@/components/FrameworkSheetRoute';
 
 export const metadata: Metadata = {
   title: frameworkClaim('value-accounting').eyebrow,
+  description:
+    'A page to print for your book of value: the moment of value, who received it, who did the work and their own words.',
   robots: { index: false },
 };
 

@@ -3,8 +3,9 @@
  * /.well-known/api-catalog, where agents look first. /llms.txt carries the same rules.
  *
  * This site sells nothing and books nothing, so there is no price and no request here. The words are Baldwin's (26 December
- * 2026): the Protocol's definition, what the site is for as Chris confirmed it, and what /terms allows. What an agent may not do is the kit's, the same on every Value-First site. For help putting the protocol
- * to work it sends an agent to valuefirstteam.com's own description, which holds the offers and prices.
+ * 2026): the Protocol's definition, what the site is for as Chris confirmed it, and what /terms allows. What an agent may not do
+ * is the kit's, the same on every Value-First site. For help putting the protocol to work it sends an agent to
+ * valuefirstteam.com's own description, which holds the offers and prices.
  */
 import { agentDescription } from '@vf/site-kit/agent-description';
 import { FOR_AGENTS_PATH } from '@/lib/agent-paths';
