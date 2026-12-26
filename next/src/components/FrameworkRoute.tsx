@@ -114,7 +114,7 @@
  *     "Status" and "Cite" are off the framework pages, and "Reference" stays only on TEACH and the Value Loop.
  */
 import type { Metadata } from 'next';
-import { FiveLayerModel, FrameworkModule, frameworkClaim, hasFrameworkPage, frameworkPageFriendSlugs, type FrameworkKey } from '@vf/brand';
+import { FiveLayerModel, FrameworkModule, FrameworkOverviewCaption, frameworkClaim, hasFrameworkPage, frameworkPageFriendSlugs, type FrameworkKey } from '@vf/brand';
 import { friends as readFriends } from '@vf/site-kit/friend';
 import { CardArtTableProvider } from '@vf/recipes/game-cards';
 import {
@@ -277,9 +277,14 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
   // EXCEPT WHERE THE STAGE IS A DRAWING. Every framework page opens with its full list (the plan Chris approved on 25
   // December 2026, step 4), and a drawing on the stage pushes the list down: on a phone, /five-layers put it five screens
   // below the title. So the Value Realities, the Five-Layer Model and the Four Unified Views open like the other pages, on
-  // name, definition and list, and the module draws the same figure right under them. TEACH's stage is its list, and a
+  // name, definition and list, and the figure comes right under them: the module's own, or for the Five-Layer Model this
+  // page's (`fiveLayer`, below). TEACH's stage is its list, and a
   // film's stage holds the film with the list directly under it, so those stay.
   const staged = framework === 'teach-values' || frameworkOpensOnFilm(framework, media);
+  // The module's Five-Layer figure is a fixed 1520px picture shrunk to fit: its smallest words are under 6px on a desktop and
+  // unreadable on a phone. So this page draws the readable one, as the kit's stage does, with the module's own caption. Goes
+  // when @vf/brand's module draws a figure that reads at every width.
+  const fiveLayer = framework === 'five-layer-model';
   // A family with a page record (CARE, Value Accounting) draws its sections around its cards, and the host hands
   // over what only a host has. The Friends come through the ruled Friend reader (@vf/site-kit/friend, Studios'
   // endpoint) at build; if the read fails nothing is passed, and the module draws the receiver by name, never blank.
@@ -322,7 +327,7 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
          the glance stands down and starts at its set. The same accepted figure
          twice on one page is a fork wearing a duplicate, and nothing would
          tell you. Unstaged frameworks keep `inline`, the default. */
-      overview={staged ? 'hosted' : 'inline'}
+      overview={staged || fiveLayer ? 'hosted' : 'inline'}
       hrefs={{
         trap: (slug) => `${FRAMEWORK_PATHS['complexity-traps']}#trap-${slug}`,
         // The other direction, added 2026-09-04: the Realities page has always
@@ -393,11 +398,10 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
         {/* The "One next step" box a section apart from the family (@vf/site-kit 0.243.0; Motif's finding cdbf22b77):
             the kit's one rule, as FrameworkPage places it, so a family's closing line stays with its module. */}
         <FrameworkNextStepGap />
-        {/* Below 1024px the module's Five-Layer figure is too small to read, so the live one people can read stands there
-            (styles/vcp-archetypes.css, THE FIVE-LAYER FIGURE ON A NARROW SCREEN). Mounted as the kit's stage mounts it. */}
-        {framework === 'five-layer-model' ? (
-          <div className="five-layer-narrow">
+        {fiveLayer ? (
+          <div className="five-layer-figure">
             <FiveLayerModel audience="external" substrate={false} />
+            <FrameworkOverviewCaption framework={framework} />
           </div>
         ) : null}
         <FrameworkRowPreviews>

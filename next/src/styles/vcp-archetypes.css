@@ -1897,14 +1897,12 @@
      640; here it may at every width, as it did before step 2. Goes when the kit does it. */
   [data-vf-site-header] a[aria-label="Value Creation Protocol"] { flex-shrink: 1; }
 
-  /* THE FIVE-LAYER FIGURE ON A NARROW SCREEN. The one @vf/brand's module draws is a fixed 1520px picture shrunk to fit, so
-     on a phone nobody can read it. Below 1024px FrameworkRoute's FiveLayerModel stands in its place. Both rules go when
-     the package draws a figure that reads at every width. */
-  @media (max-width: 1023.98px) {
-    .canon figure[aria-label^="The Five-Layer Shift"] { display: none; }
-  }
-  @media (min-width: 1024px) {
-    .five-layer-narrow { display: none; }
+  /* The Five-Layer Model's figure and its caption, spaced as @vf/brand's module spaces its own (FrameworkRoute.tsx). */
+  .five-layer-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vf-space-3);
+    margin-bottom: var(--vf-space-8);
   }
 
   /* A card's small label ("The way out is Value-First Communication") takes a second line on a narrow phone. The label is @vf/brand's,
