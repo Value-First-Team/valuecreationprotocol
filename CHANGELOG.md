@@ -977,3 +977,19 @@ Revert target: `dpl_5XeRxppLtyvTWbCoFdNbWsLnCzUq` (`67649a9`), the production de
 - **Packages:** site-kit 1.26.0 to 1.27.0. The other five stay.
 
 Revert target: `dpl_BFqQYUHut4RPf1ZBgxYNkA2JkuCJ` (`8a96a46`), the production deployment serving before this push.
+
+## 2026-12-26 — deploy 6fb573e
+**Breaking:** No.
+**Consumer action:** None.
+**Commit:** `6fb573e`
+**Owner:** showcase (for V; packages by Motif)
+
+**Not released yet.** It goes out in one release with what Chris approves: the home page's opening and cards, the Protocol's reference, the single file and "Give this to your AI". The branch is `showcase/next-release`.
+
+- **Packages:** brand 1.7.2 to 1.8.0, recipes 1.14.4 to 1.14.5, site-kit 1.27.0 to 1.27.1. The other three stay.
+- **Cards:** every trap's card says "The" on its face, on `/twelve-traps`, `/realities` and `/language-of-value`.
+- **The site's stand-ins come out,** now the packages do it: the name that gives way in the header, the readable Five-Layer figure, the label that wraps on a narrow phone, and the traps' line that printed twice (`foundationalLine={false}`).
+- **On X,** a page with a share picture of its own shows it. Most showed the site's default.
+- **The header:** the search box is its icon alone from 1024 to 1280, where the full menu leaves its words no room.
+
+Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production deployment serving before this push.
