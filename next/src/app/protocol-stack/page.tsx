@@ -14,7 +14,7 @@ import { JsonLd } from '@/components/JsonLd';
 export const metadata: Metadata = {
   title: 'The Protocol Stack',
   description:
-    'Three peer protocols for AI-native operations: MCP (capability), VCP (value creation), HCP (human context). Each layer is necessary; none is sufficient on its own.',
+    'Three protocols for AI-native operations: MCP (capability), HCP (human context) and VCP (methodology), which sits atop the other two. Each layer is necessary; none is sufficient on its own.',
   openGraph: { url: SITE.url + '/protocol-stack', images: ['/og/og-protocol-stack.jpg'] },
   alternates: { canonical: SITE.url + '/protocol-stack' },
 };
@@ -36,23 +36,12 @@ const PROTOCOLS: ProtocolCard[] = [
     band: 'mcp',
     id: 'MCP',
     name: 'Model Context Protocol',
-    scope: 'The machine-context layer. How AI systems reach tools, data, and external context — capability surfaces that make models operate against arbitrary software substrates.',
+    scope: 'The capability layer. How AI systems reach tools, data, and external context — capability surfaces that make models operate against arbitrary software substrates.',
     owner: 'Anthropic',
     status: 'Released · 2024',
     href: PROTOCOL_PEERS.mcp.url,
     linkLabel: 'modelcontextprotocol.io',
     external: true,
-  },
-  {
-    band: 'vcp',
-    id: 'VCP',
-    name: 'Value Creation Protocol',
-    scope: 'The value-creation layer. What creates value, for whom, and why — the operating methodology that translates capability and context into realized outcomes across customer, operations, and finance.',
-    owner: 'Value-First Team',
-    status: `v${PROTOCOL_VERSION}`,
-    href: '/positioning',
-    linkLabel: 'Read the positioning paper',
-    external: false,
   },
   {
     band: 'hcp',
@@ -64,6 +53,17 @@ const PROTOCOLS: ProtocolCard[] = [
     href: PROTOCOL_PEERS.hcp.url,
     linkLabel: 'humancontextprotocol.com',
     external: true,
+  },
+  {
+    band: 'vcp',
+    id: 'VCP',
+    name: 'Value Creation Protocol',
+    scope: 'The methodology layer. It gives organizations the ability to translate AI capability and human context into realized value for all stakeholders.',
+    owner: 'Value-First Team',
+    status: `v${PROTOCOL_VERSION}`,
+    href: '/positioning',
+    linkLabel: 'Read the positioning paper',
+    external: false,
   },
 ];
 
@@ -87,8 +87,8 @@ export default function ProtocolStackPage() {
       <JsonLd data={itemListLd} />
       <HubArchetype
         eyebrow="§ The Protocol Stack"
-        title="Three peer protocols. No hierarchy implied."
-        lead="MCP is the machine-context layer. HCP is the human-context layer. VCP is the value-creation layer — what creates value, for whom, and why. They are peers because each addresses a layer the others do not reach. This page indexes the three; the bodies live on their own homes."
+        title="Three protocols. VCP sits atop two, and inherits from neither."
+        lead="MCP gives AI systems capability. HCP gives AI systems human context. VCP gives organizations methodology: the ability to translate AI capability and human context into realized value for all stakeholders. The stack reads bottom-up as capability, context, methodology. Each layer is necessary; none is sufficient on its own. This page indexes the three; the bodies live on their own homes."
       >
         <ul className="hub-grid">
           {PROTOCOLS.map((p) => (
@@ -137,14 +137,14 @@ export default function ProtocolStackPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/diagrams/protocol-stack.svg"
-              alt="Diagram of the AI-native protocol stack: MCP for capability, VCP for value creation, HCP for human context, shown as three peer layers."
+              alt="Diagram of the AI-native protocol stack: MCP for capability at the bottom, HCP for human context above it, and VCP for methodology on top."
               width={880}
               height={440}
               loading="lazy"
             />
           </div>
           <figcaption className="hub-figure-caption">
-            Three layers, read as peers. Each is necessary; none is sufficient on its own.
+            Three layers, read bottom-up. Each is necessary; none is sufficient on its own.
           </figcaption>
         </figure>
       </HubArchetype>

@@ -250,6 +250,12 @@ export function frameworkMetadata(framework: FrameworkKey): Metadata {
   return frameworkPageMetadata(framework, SITE.url, { ogImage: OG[framework] }) as Metadata;
 }
 
+/** The page title where the reference's name for the framework is not the package's eyebrow. */
+const TITLE: Partial<Record<FrameworkKey, string>> = { 'complexity-traps': 'The 12 Complexity Traps' };
+
+/** Families whose opening lines restate the definition, so the definition is not printed above them. */
+const LINES_ONLY: readonly FrameworkKey[] = ['value-path', 'three-org-model'];
+
 export async function FrameworkRoute({ framework }: { framework: FrameworkKey }) {
   const claim = frameworkClaim(framework);
   const path = FRAMEWORK_PATHS[framework];
@@ -366,12 +372,15 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
               ),
             }
           : {
-              eyebrow: claim.eyebrow,
-              title: claim.headline,
-              // A claim over the kit's FRAMEWORK_CLAIM_DISPLAY_MAX sets at heading size (@vf/site-kit 0.239.0).
-              titleScale: frameworkClaimScale(framework),
+              ...(paged
+                ? { eyebrow: claim.eyebrow, title: claim.headline, titleScale: frameworkClaimScale(framework) }
+                : {
+                    // THE TITLE IS THE FRAMEWORK'S NAME (Chris, 2026-09-07), as on the stage; canon's definition goes under it.
+                    eyebrow: 'Value-First framework',
+                    title: TITLE[framework] ?? claim.eyebrow,
+                  }),
               // A page-record family's first section prints these sentences; the hero carries none (no duplicated lede).
-              lead: paged ? '' : (claim.lines[0] ?? ''),
+              lead: paged ? '' : LINES_ONLY.includes(framework) ? claim.lines : [claim.headline, ...claim.lines],
             })}
         path={path}
         // Only a family with no close to carry its reference door keeps the strip, and only that row: TEACH and

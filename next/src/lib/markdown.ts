@@ -189,6 +189,29 @@ export function canonReferenceOpening(master: string): { version: string; paragr
 }
 
 /**
+ * HubSpot as a Customer Value Platform, from "Purpose" to the end of "Common Errors to Avoid". Its reference is written in
+ * place and does not mark its team-only parts yet, so the four that are about how we keep the document (the currency note
+ * above Purpose, Governance Process, Changelog, Related Documents) are left out here by name. The build stops when an
+ * expected part is missing, so a change to the reference never prints one of them or drops a part of the page.
+ */
+export function renderHubspotCvpReference(): { html: string; version: string; effective: string } {
+  const master = 'hubspot-cvp-canonical-reference.md';
+  const raw = readSnapshot(master);
+  if (!raw) throw new Error(`[markdown] ${master} is not in the pinned canon snapshot.`);
+  const version = raw.match(/^\*\*Version:\*\*\s*(\d+(?:\.\d+)+)/m)?.[1];
+  const dates = raw.match(/^\*\*Effective Date:\*\*\s*(\w+ \d+, \d{4}).*·\s*(\w+ \d+, \d{4}) \(v([\d.]+)\)\s*$/m);
+  const start = raw.search(/^## Purpose\s*$/m);
+  const end = raw.search(/^## Governance Process\s*$/m);
+  const after = end < 0 ? [] : [...raw.slice(end).matchAll(/^## (.+?)\s*$/gm)].map((m) => m[1]);
+  if (!version || !dates || dates[3] !== version || start < 0 || end < start || after.join('|') !== 'Governance Process|Changelog|Related Documents') {
+    throw new Error(`[markdown] ${master}: its header or its parts are not the ones this page knows; read it before printing it.`);
+  }
+  const day = (d: string) => new Date(`${d} UTC`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const body = raw.slice(start, end).replace(/\n---\s*$/, '\n');
+  return { html: renderMarkdown(body, master), version, effective: `${day(dates[1])} · updated ${day(dates[2])}` };
+}
+
+/**
  * Strip the first H1 from rendered HTML — many canon docs start with their own
  * H1, but the page layout already renders the title.
  */
@@ -225,7 +248,7 @@ export const STAGED_FILES = {
   valueGraph: 'value-graph-canonical-reference.md',
   valueGraphMayKept: 'value-graph-may-2026-kept.md',
   teach: 'teach-values-canonical-reference.md',
-  hubspotCvp: 'hubspot-cvp-canonical-reference-v1_1.md',
+  valueLedGrowthReference: 'value-led-growth-canonical-reference.md',
   beyondLeads: 'beyond_leads_manifesto_v2.md',
   valueLedGrowth: 'value-led-growth-manifesto.md',
   positioning: 'Value-Creation-Protocol-Positioning-Paper.md',

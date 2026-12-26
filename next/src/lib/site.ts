@@ -48,18 +48,6 @@ export const PROTOCOL_PEERS = {
 } as const;
 
 /**
- * Top navigation — five primary groupings + glossary. Engagement sits in footer.
- * Schema.org-adjacent: this is a documentation site, not a marketing site.
- */
-export const NAV: Array<{ label: string; href: string }> = [
-  { label: 'Protocol', href: '/' },
-  { label: 'Encoding Stack', href: '/encoding-stack' },
-  { label: 'Methodology', href: '/methodology' },
-  { label: 'Manifestos', href: '/manifestos' },
-  { label: 'Glossary', href: '/glossary' },
-];
-
-/**
  * Methodology sub-pages — drawn on the /methodology hub, each as its painted card, and listed in the
  * /sitemap Methodology group. ONE LIST: the hub reads its groups, its cards, its counts and its structured
  * data from it, so no page can be listed on the site and missing from the hub (the hub asserts this at build).
@@ -104,26 +92,12 @@ export const METHODOLOGY_PAGES: readonly MethodologyPage[] = [
   family('teach-values', '/teach', 'Patterns'),
   // Family twelve (build 8; @vf/brand 0.182.0): canon calls CARE "a practice", so it joins the Patterns.
   family('care', '/care', 'Patterns'),
-  {
-    key: 'ai-native-shift',
-    name: 'AI-Native Shift',
-    href: '/ai-native-shift',
-    group: 'Programs',
-    term: 'the-ai-native-shift',
-    // The AI-Native Shift has no canonical reference of its own; this is the line the
-    // VCP positioning paper writes about it, under "Where VCP Already Lives".
-    line: canonLine(
-      'value-creation-protocol-positioning-paper.md',
-      115,
-      'Inside the AI-Native Shift program — a four-rung progression from Office Hours through the Value-First OS deployment. Each rung is VCP being adopted at a different depth.',
-    ),
-  },
   family('value-realities', '/realities', 'Patterns'),
   {
     key: 'value-led-growth',
     name: 'Value-Led Growth',
     href: '/value-led-growth',
-    group: 'Programs',
+    group: 'Frameworks',
     term: 'value-led-growth',
     line: canonLine(
       'value-led-growth-canonical-reference.md',
@@ -260,7 +234,7 @@ export const CROSS_CITATIONS: Record<string, CrossCitationEntry> = {
   // reason. Both ends read the constellation's one route table now.
   '/twelve-traps': {
     peerSlug: '/twelve-traps',
-    peerLabel: 'Twelve Traps at valuefirstteam.com',
+    peerLabel: 'The 12 Complexity Traps at valuefirstteam.com',
   },
   '/unified-views': {
     peerSlug: '/unified-views',
@@ -269,10 +243,6 @@ export const CROSS_CITATIONS: Record<string, CrossCitationEntry> = {
   '/realities': {
     peerSlug: '/realities',
     peerLabel: 'Value Realities at valuefirstteam.com',
-  },
-  '/ai-native-shift': {
-    peerSlug: '/ai-native-shift',
-    peerLabel: 'AI-Native Shift at valuefirstteam.com',
   },
   // 2026-09-05: the firm site now hosts the Five-Layer Model too, at the same
   // path. It was peerless here because /five-layers did not exist there; it
@@ -325,7 +295,6 @@ export const CROSS_CITATIONS: Record<string, CrossCitationEntry> = {
   // Hub / glossary — no per-page peer cross-citation.
   '/glossary': { peerSlug: null, note: 'glossary — footer attribution sufficient' },
   '/methodology': { peerSlug: null, note: 'hub page — footer attribution sufficient' },
-  '/manifestos': { peerSlug: null, note: 'hub page — footer attribution sufficient' },
   '/protocol-stack': { peerSlug: null, note: 'hub page — footer attribution sufficient' },
   '/engagement': { peerSlug: null, note: 'engagement page — implementer framing inline' },
 };

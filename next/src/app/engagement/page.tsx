@@ -1,5 +1,5 @@
 /**
- * /engagement — Read · Implement · Contribute · Reach pathway hub. React port
+ * /engagement — Read · Use · Correct · Get help. React port
  * of src/pages/engagement.astro. .hub-pathway* / .hub-attribution styling lives
  * in vcp-archetypes.css (HubArchetype block).
  */
@@ -15,7 +15,7 @@ import { JsonLd } from '@/components/JsonLd';
 export const metadata: Metadata = {
   title: 'Engagement',
   description:
-    'Four ways to engage with the Value Creation Protocol: read it, implement it, contribute to it, or reach the originating firm for guided implementation.',
+    'Four ways to take part in the Value Creation Protocol: read it, use it, correct it, or get help putting it to work.',
   openGraph: { url: SITE.url + '/engagement', images: ['/og/og-engagement.jpg'] },
   alternates: { canonical: SITE.url + '/engagement' },
 };
@@ -30,55 +30,58 @@ interface Pathway {
   title: string;
   body: string;
   links: PathwayLink[];
-  note?: string;
 }
 
 const PATHWAYS: Pathway[] = [
   {
     num: '§ 01 · Read',
     title: 'Read',
-    body: 'Start here if you are new. The protocol home is navigable in a session: positioning paper for the why, methodology canon for the operating model, manifestos for the arguments behind the frame.',
+    body: 'Start here if you are new: the home page for what it is, the methodology for how it works, and the positioning paper for why.',
     links: [
       { label: 'Protocol home', href: '/' },
+      { label: 'Methodology', href: '/methodology' },
       { label: 'Positioning paper', href: '/positioning' },
-      { label: 'Methodology canon', href: '/methodology' },
-      { label: 'Manifestos', href: '/manifestos' },
       { label: 'Glossary', href: '/glossary' },
     ],
   },
   {
-    num: '§ 02 · Implement',
-    title: 'Implement',
-    body: 'Apply VCP in your own organization. The protocol is platform-agnostic; the canonical implementing substrate documented here is HubSpot, but the methodology operates on any system you can configure.',
+    num: '§ 02 · Use',
+    title: 'Use',
+    body: 'Use it in your own organization. It applies to any system serving as the operational substrate. Current best-fit implementation: HubSpot.',
     links: [
       { label: 'Encoding stack', href: '/encoding-stack' },
       { label: 'HubSpot as CVP', href: '/hubspot-cvp' },
-      { label: 'AI-Native Shift', href: '/ai-native-shift' },
       { label: 'Three-Org Model', href: '/three-orgs' },
       { label: 'Four Unified Views', href: '/unified-views' },
     ],
-    note: 'No license, no permission required. The protocol is open.',
   },
   {
-    num: '§ 03 · Contribute',
-    title: 'Contribute',
-    // Lexicon entries and VCP-Lang refinements left this invitation on 2026-12-07: for both layers, the pages say
-    // the Value-First Team keeps them and name no way to propose changes until a working one exists.
-    body: 'The encoding stack is in active development. Value Graph extensions and methodology canon corrections are welcome — under the editorial governance of the originating firm.',
+    num: '§ 03 · Correct',
+    title: 'Correct',
+    body: 'Corrections are welcome, to the frameworks and to the Value Graph. Write to chris.carolan@valuefirstteam.com.',
     links: [
       { label: 'Value Graph', href: '/value-graph' },
       { label: 'GitHub', href: SITE.github, external: true },
     ],
-    note: 'A formal contribution process is being formed. In the meantime, reach the originating firm.',
   },
 ];
 
 const REACH = {
-  num: '§ 04 · Reach',
-  title: 'Reach the implementer',
-  body: 'For organizations that want guided implementation — pattern recognition, architecture review, methodology coaching, or substrate configuration — the originating firm is the canonical place to begin. The protocol does not require the firm; the firm exists because protocols benefit from a reference implementer, and because the distance between reading a protocol and operating an organization on top of it is bigger than most teams realize on first read.',
+  num: '§ 04 · Get help',
+  title: 'Get help',
+  body: [
+    "If you want help putting it to work, Value-First Team does that. You don't need us to use the protocol.",
+    'AI-native coaching helps leaders and teams learn to work this way for themselves. The Build is for teams that want us to put it in place with them.',
+  ],
   cta: 'valuefirstteam.com',
   href: SITE.implementer.url,
+};
+
+/** Where a reader sent on from the old /ai-native-shift page finds what it was about. */
+const SHIFT = {
+  name: 'The AI-Native Shift.',
+  line: 'The shift a company makes when AI stops being a tool it adds and becomes the substrate it operates on. A methodology, not a program.',
+  href: 'https://ainativeshift.com/shift',
 };
 
 const itemListLd = {
@@ -103,9 +106,9 @@ export default function EngagementPage() {
     <>
       <JsonLd data={itemListLd} />
       <HubArchetype
-        eyebrow="§ Engagement · Four Pathways"
-        title="Three doors in. One open protocol."
-        lead="The protocol is open. Anyone can read it, implement it, and contribute to it. The originating firm exists for organizations that want guided implementation — the fourth door, opened by request."
+        eyebrow="§ Engagement"
+        title="Four ways in. One open protocol."
+        lead="The protocol is open. You can read it, use it and suggest corrections without asking us. If you want help putting it to work, you can ask."
       >
         <ul className="hub-grid hub-grid-pathways">
           {PATHWAYS.map((p) => (
@@ -129,7 +132,6 @@ export default function EngagementPage() {
                     </li>
                   ))}
                 </ul>
-                {p.note && <p className="hub-pathway-note">{p.note}</p>}
               </article>
             </li>
           ))}
@@ -140,7 +142,11 @@ export default function EngagementPage() {
                 <span className="hub-pathway-num">{REACH.num}</span>
               </header>
               <h2 className="hub-pathway-title">{REACH.title}</h2>
-              <p className="hub-pathway-body">{REACH.body}</p>
+              {REACH.body.map((p) => (
+                <p className="hub-pathway-body" key={p}>
+                  {p}
+                </p>
+              ))}
               <a href={REACH.href} target="_blank" rel="noopener noreferrer" className="hub-pathway-cta">
                 {REACH.cta} <span aria-hidden="true">&rarr;</span>
               </a>
@@ -148,24 +154,15 @@ export default function EngagementPage() {
                 VCP was originated and is canonically implemented by Value-First Team. The protocol
                 does not require firm engagement.
               </p>
+              <p className="hub-pathway-note">
+                <strong>{SHIFT.name}</strong> {SHIFT.line}{' '}
+                <a href={SHIFT.href} target="_blank" rel="noopener noreferrer">
+                  ainativeshift.com/shift
+                </a>
+              </p>
             </article>
           </li>
         </ul>
-
-        <section className="hub-attribution">
-          <p className="hub-attribution-eyebrow">Open protocol, opinionated implementation</p>
-          <h2 className="hub-attribution-title">The protocol is open. The implementation is opinionated.</h2>
-          <p className="hub-attribution-body">
-            Both statements carry weight. Anyone can implement VCP — the methodology is documented,
-            the encoding stack is published, the principles are stated with the contrastive precision
-            protocols require. The originating firm holds opinions about how to do that well, formed
-            over years of practice across many organizations. Those opinions are available through{' '}
-            <a href={SITE.implementer.url} target="_blank" rel="noopener noreferrer">
-              Value-First Team
-            </a>
-            ; they are not preconditions for using the protocol.
-          </p>
-        </section>
       </HubArchetype>
     </>
   );

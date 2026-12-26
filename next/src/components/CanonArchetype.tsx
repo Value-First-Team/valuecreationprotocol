@@ -28,8 +28,8 @@ export interface CanonArchetypeProps {
   eyebrow?: string;
   /** Display heading — the concept's name. May contain HTML. Omit when `opening` is given. */
   title?: string;
-  /** Lead paragraph below the title. Omit when `opening` is given. */
-  lead?: string;
+  /** Lead below the title: one paragraph, or several in order. Omit when `opening` is given. */
+  lead?: string | readonly string[];
   /**
    * The title's size (builds 5 and 6). `display` (the default): as every canon page has always set it. `heading`: a
    * title that is a canon paragraph rather than a name, set at heading size so it holds to a few lines. A framework
@@ -95,7 +95,11 @@ export async function CanonArchetype({
                 className={titleScale === 'heading' ? 'canon-display canon-display-heading' : 'canon-display'}
                 dangerouslySetInnerHTML={{ __html: title ?? '' }}
               />
-              {lead ? <p className="canon-lead">{lead}</p> : null}
+              {(typeof lead === 'string' ? [lead] : (lead ?? [])).filter(Boolean).map((p) => (
+                <p className="canon-lead" key={p}>
+                  {p}
+                </p>
+              ))}
             </>
           )}
           {specMeta.length > 0 && (

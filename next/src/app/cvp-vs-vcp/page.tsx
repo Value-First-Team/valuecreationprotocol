@@ -23,7 +23,7 @@ const definedTermsLd = {
       name: 'Customer Value Platform',
       termCode: 'CVP',
       description:
-        'A platform category — software organized around customer relationships and value creation rather than internal record-keeping. HubSpot is the canonical implementing CVP for the Value-First method.',
+        'A Customer Value Platform (CVP) is a unified business system that enables organizations to recognize, create, deliver, and multiply customer value across all functions—replacing fragmented tool stacks with coherent operational capability. Current best-fit implementation: HubSpot.',
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Value Creation Protocol Glossary', url: `${SITE.url}/glossary` },
     },
     {
@@ -60,8 +60,8 @@ export default function CvpVsVcpPage() {
             <p className="canon-record-body">
               A <strong>platform category</strong>. Software organized around customer relationships
               and value creation rather than internal record-keeping. Configuration-driven,
-              native-object-first. HubSpot is the canonical implementing CVP for the Value-First
-              method. Other CVPs are possible; the category is not vendor-locked.
+              native-object-first. HubSpot is the current best-fit
+              implementation. Other CVPs are possible; the category is not vendor-locked.
             </p>
             <p className="canon-record-body">When you hear &ldquo;CVP,&rdquo; think substrate.</p>
             <ul className="canon-record-tags">
@@ -114,7 +114,7 @@ export default function CvpVsVcpPage() {
           <p>
             VCP plus a configured CVP is the operating arrangement. The CVP is the substrate where
             VCP runs. Other substrates are possible — the protocol is platform-agnostic by design —
-            but HubSpot is the canonical implementing CVP for the Value-First method because it has
+            but HubSpot is the current best-fit implementation because it has
             the native objects, the configuration depth, and the public accessibility to make the
             configuration-over-customization principle operable.
           </p>
@@ -136,7 +136,7 @@ export default function CvpVsVcpPage() {
           <h2>Related canon</h2>
           <ul>
             <li>
-              <a href="/hubspot-cvp">HubSpot as CVP</a> — the canonical implementing substrate
+              <a href="/hubspot-cvp">HubSpot as CVP</a> — the current best-fit implementation
             </li>
             <li>
               <a href="/positioning">VCP positioning paper</a> — where VCP sits in the protocol stack

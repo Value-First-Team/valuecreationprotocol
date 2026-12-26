@@ -49,8 +49,7 @@ export default function TermsPage() {
         <p>
           Conveying Your Message LLC, doing business as Value-First Team, publishes this site as the
           canonical home of the Value Creation Protocol. Using the site means these terms apply to
-          you. They govern <strong>valuecreationprotocol.com</strong> only; other sites in the
-          Value-First constellation publish their own.
+          you. They govern <strong>valuecreationprotocol.com</strong> only.
         </p>
 
         <h2>Using the protocol</h2>
@@ -98,7 +97,7 @@ export default function TermsPage() {
 
         <h2>Links away from this site</h2>
         <p>
-          This site links to peer protocol homes, to the implementing firm, to other sites in the
+          This site links to the homes of the MCP and HCP protocols, to the implementing firm, to other sites in the
           Value-First constellation, and to GitHub. We do not control those destinations and are not
           responsible for their content or their terms.
         </p>

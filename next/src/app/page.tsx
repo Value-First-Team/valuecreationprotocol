@@ -50,20 +50,11 @@ const PEER_PROTOCOLS = [
   {
     id: 'MCP',
     name: 'Model Context Protocol',
-    desc: 'The machine-context layer. How AI accesses tools, data, and models.',
+    desc: 'The capability layer. How AI accesses tools, data, and models.',
     owner: 'Anthropic',
     href: 'https://modelcontextprotocol.io',
     mark: '/assets/marks/mcp-mark-tight.png',
     band: 'mcp',
-  },
-  {
-    id: 'VCP',
-    name: 'Value Creation Protocol',
-    desc: 'The value-creation layer. What creates value, for whom, and why.',
-    owner: 'Value-First Team',
-    href: '/',
-    mark: '/assets/marks/vcp-mark-tight.png',
-    band: 'vcp',
   },
   {
     id: 'HCP',
@@ -73,6 +64,15 @@ const PEER_PROTOCOLS = [
     href: 'https://humancontextprotocol.com',
     mark: '/assets/marks/hcp-mark-tight.png',
     band: 'hcp',
+  },
+  {
+    id: 'VCP',
+    name: 'Value Creation Protocol',
+    desc: 'The methodology layer. It translates AI capability and human context into realized value for all stakeholders.',
+    owner: 'Value-First Team',
+    href: '/',
+    mark: '/assets/marks/vcp-mark-tight.png',
+    band: 'vcp',
   },
 ];
 
@@ -103,17 +103,15 @@ const ENTRY_CARDS = [
     title: 'Beyond leads. Beyond funnels.',
     body: 'Position pieces on why the industrial-age vocabulary of growth, sales, and operations can not carry an AI-native organization.',
     meta: `${MANIFESTO_PAGES.length} ESSAYS`,
-    href: '/manifestos',
+    href: '/methodology#papers',
   },
 ];
 
 const IMPLEMENTATIONS = [
   {
-    name: 'The AI-Native Shift',
-    operator: 'Value-First Team',
-    desc: 'A daily show and transformation program for business leaders making the shift from industrial-age defaults to AI-native operations. Built on VCP; reciprocal framework reference at ainativeshift.com/vcp.',
-    handoff: '/ai-native-shift',
-    external: 'https://ainativeshift.com',
+    name: 'Value-First Team',
+    desc: 'AI-native coaching helps leaders and teams learn to work this way for themselves. The Build is for teams that want us to put it in place with them.',
+    href: SITE.implementer.url,
     status: 'Canonical',
   },
 ];
@@ -196,11 +194,12 @@ export default async function HomePage() {
       <section className="vcp-section vcp-section-stack">
         <div className="vcp-section-inner">
           <p className="t-eyebrow vcp-section-eyebrow">§ 01 · The Stack</p>
-          <h2 className="t-h2 vcp-section-h2">Three peer protocols. No hierarchy implied.</h2>
+          <h2 className="t-h2 vcp-section-h2">Three protocols. VCP sits atop two, and inherits from neither.</h2>
           <p className="t-lead vcp-section-lead">
-            MCP is the machine-context layer. HCP is the human-context layer. VCP is the
-            value-creation layer &mdash; what creates value, for whom, and why. They are peers
-            because each addresses a layer the others do not reach.
+            MCP gives AI systems capability. HCP gives AI systems human context. VCP gives organizations
+            methodology: the ability to translate AI capability and human context into realized value for
+            all stakeholders. The stack reads bottom-up as capability, context, methodology. Each layer is
+            necessary; none is sufficient on its own.
           </p>
 
           <div className="vcp-peers">
@@ -277,7 +276,7 @@ export default async function HomePage() {
 
           <div className="vcp-implementations">
             {IMPLEMENTATIONS.map((impl) => (
-              <a href={impl.handoff} className="vcp-impl-card" key={impl.name}>
+              <a href={impl.href} target="_blank" rel="noopener" className="vcp-impl-card" key={impl.name}>
                 <div className="vcp-impl-head">
                   <span className="vcp-impl-status">{impl.status}</span>
                   <span className="vcp-impl-arrow" aria-hidden="true">
@@ -285,14 +284,9 @@ export default async function HomePage() {
                   </span>
                 </div>
                 <h3 className="vcp-impl-name">{impl.name}</h3>
-                <p className="vcp-impl-operator">
-                  <span className="vcp-impl-operator-label">operator</span>
-                  <span className="vcp-impl-operator-name">{impl.operator}</span>
-                </p>
                 <p className="vcp-impl-desc">{impl.desc}</p>
                 <p className="vcp-impl-foot">
-                  <span className="vcp-impl-handoff">VCP handoff: {impl.handoff}</span>
-                  <span className="vcp-impl-external">{impl.external.replace(/^https?:\/\//, '')}</span>
+                  <span className="vcp-impl-external">{impl.href.replace(/^https?:\/\//, '')}</span>
                 </p>
               </a>
             ))}

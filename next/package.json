@@ -21,12 +21,12 @@
     "assert:changelog": "node ../repo-changelog-lint-run.mjs --repo .. --since 72ead37f9a80f9d5838590d0d220783020f2949c --behavior-paths next/src,next/public,next/next.config.ts,next/vercel.json,next/tailwind.config.ts,next/postcss.config.cjs,next/package-lock.json"
   },
   "dependencies": {
-    "@vf/brand": "github:Value-First-Team/vf-brand#2c60a4e4e42adf12c1d5b2e943e9524d7363289f",
-    "@vf/design-engine": "github:Value-First-Team/vf-design-engine#5515e766e426264d9d1bf9fcaaabe78579ba03d5",
-    "@vf/recipes": "github:Value-First-Team/vf-recipes#d7bbd0cd8e71e3290a9dd89fb08fda8b4c123ebc",
-    "@vf/site-kit": "github:Value-First-Team/vf-site-kit#73d0b87142187b0f2306652a12fcfed8558f1bfc",
-    "@vf/ui": "github:Value-First-Team/vf-ui#239e9684e19909e6343b58058f4583397c7dae45",
-    "@vf/value-path-core": "github:Value-First-Team/vf-value-path-core#72148bd72f6670979f6c8cc56101ac8c4c891d91",
+    "@vf/brand": "github:Value-First-Team/vf-brand#71823e48fa08bf5e82ade7f4a533bc1c197e96ea",
+    "@vf/design-engine": "github:Value-First-Team/vf-design-engine#6ad859b4572cd6a3826970961b2a89e5b180e25d",
+    "@vf/recipes": "github:Value-First-Team/vf-recipes#ace6ee4762548a37db9c185f7228080fd2253760",
+    "@vf/site-kit": "github:Value-First-Team/vf-site-kit#e240b40f34df5b03c21bc1191a9b74c1c64190e9",
+    "@vf/ui": "github:Value-First-Team/vf-ui#ff750c2b8d8d57f496dfae7f224bb688505544f2",
+    "@vf/value-path-core": "github:Value-First-Team/vf-value-path-core#110d9304c2678b3931bf1a9a5e797721bc3718bc",
     "marked": "^14.1.3",
     "next": "^15.3.3",
     "react": "^18.3.1",
@@ -42,10 +42,10 @@
     "typescript": "^5.6.3"
   },
   "overrides": {
-    "@vf/design-engine": "github:Value-First-Team/vf-design-engine#5515e766e426264d9d1bf9fcaaabe78579ba03d5",
-    "@vf/ui": "github:Value-First-Team/vf-ui#239e9684e19909e6343b58058f4583397c7dae45",
-    "@vf/brand": "github:Value-First-Team/vf-brand#2c60a4e4e42adf12c1d5b2e943e9524d7363289f",
-    "@vf/recipes": "github:Value-First-Team/vf-recipes#d7bbd0cd8e71e3290a9dd89fb08fda8b4c123ebc",
-    "@vf/site-kit": "github:Value-First-Team/vf-site-kit#73d0b87142187b0f2306652a12fcfed8558f1bfc"
+    "@vf/design-engine": "github:Value-First-Team/vf-design-engine#6ad859b4572cd6a3826970961b2a89e5b180e25d",
+    "@vf/ui": "github:Value-First-Team/vf-ui#ff750c2b8d8d57f496dfae7f224bb688505544f2",
+    "@vf/brand": "github:Value-First-Team/vf-brand#71823e48fa08bf5e82ade7f4a533bc1c197e96ea",
+    "@vf/recipes": "github:Value-First-Team/vf-recipes#ace6ee4762548a37db9c185f7228080fd2253760",
+    "@vf/site-kit": "github:Value-First-Team/vf-site-kit#e240b40f34df5b03c21bc1191a9b74c1c64190e9"
   }
 }

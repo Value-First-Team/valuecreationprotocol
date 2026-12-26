@@ -4,6 +4,8 @@
   "outputDirectory": "out",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/ai-native-shift", "destination": "/engagement", "permanent": true },
+    { "source": "/manifestos", "destination": "/methodology#papers", "permanent": true },
     { "source": "/unified-views/customer", "destination": "https://valuefirstteam.com/language-of-value/unified-customer-view", "permanent": true },
     { "source": "/unified-views/revenue-view", "destination": "https://valuefirstteam.com/language-of-value/unified-revenue-view", "permanent": true },
     { "source": "/unified-views/business-context", "destination": "https://valuefirstteam.com/language-of-value/unified-strategy-view", "permanent": true },

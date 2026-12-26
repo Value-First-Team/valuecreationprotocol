@@ -24,7 +24,7 @@ import type { Metadata } from 'next';
 import { CanonPageModule, canonPageFilm, type CanonPageFilm } from '@vf/brand';
 import { CANON_PAGE_FAMILIES, countWord, countWordCapital, type MethodologyFrameworkKey } from '@vf/brand/methodology';
 import { CanonPageGameCard, CardArtTableProvider } from '@vf/recipes/game-cards';
-import { SITE, METHODOLOGY_PAGES, type MethodologyPage } from '@/lib/site';
+import { SITE, MANIFESTO_PAGES, METHODOLOGY_PAGES, type MethodologyPage } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
 import { frameworkMedia } from '@/lib/framework-media';
@@ -50,7 +50,7 @@ const GROUPS: Group[] = [
     label: '§ 02 · Frameworks',
     title: 'Frameworks',
     // Names the models the group holds, by canon's names, read from the list.
-    note: (pages) => `The structural models the protocol encodes — ${AND_LIST.format(pages.map((p) => `the ${p.name}`))}.`,
+    note: (pages) => `The structural models the protocol encodes — ${AND_LIST.format(pages.map((p) => (p.key === 'value-led-growth' ? p.name : `the ${p.name}`)))}.`,
   },
   {
     label: '§ 03 · Patterns',
@@ -58,12 +58,7 @@ const GROUPS: Group[] = [
     note: 'The operating loops and values that turn the frameworks into daily practice.',
   },
   {
-    label: '§ 04 · Programs',
-    title: 'Programs',
-    note: (pages) => `${countWordCapital(pages.length)} named programs that shape how organizations grow and how teams transform.`,
-  },
-  {
-    label: '§ 05 · Implementation',
+    label: '§ 04 · Implementation',
     title: 'Implementation',
     note: 'Where the protocol meets the substrate — and how to keep them straight.',
   },
@@ -89,7 +84,7 @@ if (DRAWN_PAGES.length !== METHODOLOGY_PAGES.length) {
 }
 
 const PAGE_COUNT = METHODOLOGY_PAGES.length;
-const DESCRIPTION = `The methodology canon. ${countWordCapital(PAGE_COUNT)} pages indexing the operating principles, frameworks, patterns, programs, and implementation guidance the Value Creation Protocol encodes.`;
+const DESCRIPTION = `The methodology canon. ${countWordCapital(PAGE_COUNT)} pages indexing the operating principles, frameworks, patterns and implementation guidance the Value Creation Protocol encodes.`;
 
 export const metadata: Metadata = {
   title: 'Methodology Canon',
@@ -131,7 +126,7 @@ export default async function MethodologyPage() {
       <HubArchetype
         eyebrow={`§ Methodology · Index of ${PAGE_COUNT}`}
         title="The methodology canon."
-        lead={`${countWordCapital(PAGE_COUNT)} pages — ${countWord(DRAWN.length)} sets — covering the operating principles, frameworks, patterns, programs, and implementation guidance the protocol encodes. Pick the set that matches what you're trying to do; the canon is navigable from any page once you're in.`}
+        lead={`${countWordCapital(PAGE_COUNT)} pages — ${countWord(DRAWN.length)} sets — covering the operating principles, frameworks, patterns and implementation guidance the protocol encodes. Pick the set that matches what you're trying to do; the canon is navigable from any page once you're in.`}
       >
         <CardArtTableProvider table={table}>
           {DRAWN.map((group, gIdx) => (
@@ -158,6 +153,30 @@ export default async function MethodologyPage() {
             </section>
           ))}
         </CardArtTableProvider>
+
+        <section className="hub-group" id="papers" aria-labelledby="hub-group-papers">
+          <p className="hub-group-label">§ 05 · Papers</p>
+          <h2 className="hub-group-title" id="hub-group-papers">
+            Papers
+          </h2>
+          <p className="hub-group-note">Three long-form arguments for why the protocol exists.</p>
+          <ul className="hub-grid">
+            {MANIFESTO_PAGES.map((paper) => (
+              <li key={paper.href}>
+                <a href={paper.href} className="hub-card">
+                  <h3 className="hub-card-title">{paper.label}</h3>
+                  <p className="hub-card-body">{paper.summary}</p>
+                  <div className="hub-card-foot">
+                    <span className="hub-card-meta">{paper.href}</span>
+                    <span aria-hidden="true" className="hub-card-arrow">
+                      &rarr;
+                    </span>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </HubArchetype>
     </>
   );

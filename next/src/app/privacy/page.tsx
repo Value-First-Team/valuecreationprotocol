@@ -61,8 +61,7 @@ export default function PrivacyPage() {
           Conveying Your Message LLC, doing business as Value-First Team, operates this site as the
           canonical home of the Value Creation Protocol. This notice describes how this domain —{' '}
           <strong>valuecreationprotocol.com</strong> — handles information. It covers this site only.
-          Other sites in the Value-First constellation publish their own notices, and the protocol
-          text itself carries no data practices at all.
+          The protocol text itself carries no data practices at all.
         </p>
 
         <h2>What you type here</h2>
@@ -161,7 +160,7 @@ export default function PrivacyPage() {
 
         <h2>Links away from this site</h2>
         <p>
-          This site links to peer protocol homes (modelcontextprotocol.io, humancontextprotocol.com),
+          This site links to the homes of the MCP and HCP protocols (modelcontextprotocol.io, humancontextprotocol.com),
           to the implementing firm at valuefirstteam.com, to other sites in the Value-First
           constellation, and to GitHub. Each has its own privacy practices and its own notice. This
           one covers valuecreationprotocol.com.

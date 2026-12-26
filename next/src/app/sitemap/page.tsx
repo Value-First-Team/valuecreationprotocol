@@ -28,16 +28,15 @@ const HOMEPAGE: Route[] = [
     href: '/',
     title: 'Open Protocol Home',
     summary:
-      'The protocol home. A peer to modelcontextprotocol.io and humancontextprotocol.com — the value layer of the AI-native stack.',
+      'The protocol home. VCP sits atop MCP and HCP — the methodology layer of the AI-native stack.',
     meta: 'Root',
   },
 ];
 
 const HUBS: Route[] = [
-  { href: '/methodology', title: 'Methodology Canon', summary: `Index of the ${countWord(METHODOLOGY_PAGES.length)} canon pages — operating principles, frameworks, patterns, programs, implementation.`, meta: `${METHODOLOGY_PAGES.length} canon pages` },
-  { href: '/manifestos', title: 'Manifestos', summary: 'Three long-form artifacts arguing the case the protocol formalizes — Beyond Leads, Value-Led Growth, Positioning.', meta: '3 manifestos' },
-  { href: '/protocol-stack', title: 'The Protocol Stack', summary: 'How VCP sits beside MCP (capability) and HCP (human context) in the AI-native protocol substrate.', meta: 'MCP · HCP · VCP' },
-  { href: '/engagement', title: 'Engagement Pathways', summary: 'Four pathways through the protocol home — Read, Implement, Contribute, Reach the implementer.', meta: '4 pathways' },
+  { href: '/methodology', title: 'Methodology Canon', summary: `Index of the ${countWord(METHODOLOGY_PAGES.length)} canon pages — operating principles, frameworks, patterns, implementation.`, meta: `${METHODOLOGY_PAGES.length} canon pages` },
+  { href: '/protocol-stack', title: 'The Protocol Stack', summary: 'How VCP sits atop MCP (capability) and HCP (human context) in the AI-native protocol stack.', meta: 'MCP · HCP · VCP' },
+  { href: '/engagement', title: 'Engagement Pathways', summary: 'Four ways to take part — Read, Use, Correct, Get help.', meta: '4 pathways' },
 ];
 
 const METHODOLOGY: Route[] = METHODOLOGY_PAGES.map((p, i) => ({
@@ -80,8 +79,8 @@ interface Group {
 
 const GROUPS: Group[] = [
   { id: 'home', label: '§ 01 · Homepage', title: 'Homepage', note: 'The protocol home. One page — declarative, calm, no pitch.', routes: HOMEPAGE },
-  { id: 'hubs', label: '§ 02 · Hubs', title: 'Hubs', note: 'Four wayfinding surfaces that index the canon. Pick the one that matches what you are trying to do.', routes: HUBS },
-  { id: 'methodology', label: '§ 03 · Methodology canon', title: 'Methodology canon', note: `${countWordCapital(METHODOLOGY_PAGES.length)} canon pages — the operating principles, frameworks, patterns, programs, and implementation guidance the protocol encodes.`, routes: METHODOLOGY },
+  { id: 'hubs', label: '§ 02 · Hubs', title: 'Hubs', note: 'Three wayfinding surfaces that index the canon. Pick the one that matches what you are trying to do.', routes: HUBS },
+  { id: 'methodology', label: '§ 03 · Methodology canon', title: 'Methodology canon', note: `${countWordCapital(METHODOLOGY_PAGES.length)} canon pages — the operating principles, frameworks, patterns and implementation guidance the protocol encodes.`, routes: METHODOLOGY },
   { id: 'encoding', label: '§ 04 · Encoding stack', title: 'Encoding stack', note: 'The substrate that makes VCP machine-parseable. Three layers — lexical, structural, relational — plus a short overview.', routes: ENCODING },
   { id: 'manifestos', label: '§ 05 · Manifestos', title: 'Manifestos', note: 'Three long-form arguments for why the protocol exists.', routes: MANIFESTOS },
   { id: 'reference', label: '§ 06 · Reference', title: 'Reference', note: 'The vocabulary — as an installable pack and as a defined-term glossary.', routes: REFERENCE },

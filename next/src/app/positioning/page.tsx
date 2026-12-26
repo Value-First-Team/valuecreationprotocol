@@ -1,37 +1,26 @@
 /**
  * /positioning — Value Creation Protocol: A Positioning Paper. React port of
- * src/pages/positioning.astro. Body: staged canon markdown; meta from Sanity.
+ * src/pages/positioning.astro. Body: the paper, from the pinned canon snapshot.
  * Uses the ManifestoArchetype aside (protocol-stack figure) + pull-quote.
  */
 import type { Metadata } from 'next';
 import { SITE, PROTOCOL_PEERS } from '@/lib/site';
 import { ManifestoArchetype } from '@/components/ManifestoArchetype';
 import { renderPositioningPaper } from '@/lib/markdown';
-import { getCanonDoc } from '@/lib/sanity/canon';
 
 export const metadata: Metadata = {
   title: 'Positioning Paper',
   description:
-    'Where the Value Creation Protocol sits in the AI-native protocol stack — alongside MCP and HCP — and why a methodology layer exists at all.',
+    'Where the Value Creation Protocol sits in the AI-native protocol stack — atop MCP and HCP — and why a methodology layer exists at all.',
   openGraph: { url: SITE.url + '/positioning', images: ['/og/og-positioning.jpg'] },
   alternates: { canonical: SITE.url + '/positioning' },
 };
 
-export default async function PositioningPage() {
+export default function PositioningPage() {
   const html = renderPositioningPaper();
-  const meta = await getCanonDoc('vcp-positioning-paper');
-
-  let eyebrowDate: string | undefined;
-  if (meta?.effectiveDate) {
-    const d = new Date(meta.effectiveDate);
-    if (!isNaN(d.getTime())) {
-      eyebrowDate = d.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-    }
-  }
 
   return (
     <ManifestoArchetype
-      eyebrowDate={eyebrowDate}
       title="A Positioning Paper"
       lead="Two protocols have emerged to solve the layers below value creation: MCP for capability, HCP for human context. Neither one creates value on its own. Neither one was ever supposed to. This is the layer that does."
       byline="Value-First Team"
@@ -45,7 +34,7 @@ export default async function PositioningPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/diagrams/protocol-stack.svg"
-                  alt="Protocol stack diagram: MCP for capability, HCP for human context, VCP for methodology — three peer protocols read bottom-up."
+                  alt="Protocol stack diagram: MCP for capability, HCP for human context, VCP for methodology, read bottom-up."
                   loading="lazy"
                 />
               </figure>
@@ -60,8 +49,8 @@ export default async function PositioningPage() {
                   <a href={PROTOCOL_PEERS.hcp.url} target="_blank" rel="noopener noreferrer">
                     {PROTOCOL_PEERS.hcp.short}
                   </a>{' '}
-                  ({PROTOCOL_PEERS.hcp.role}). Each layer is independent; together they form the
-                  substrate for AI-native operations.
+                  ({PROTOCOL_PEERS.hcp.role}). Each layer is necessary; none is sufficient
+                  on its own.
                 </p>
               </aside>
             </div>
@@ -72,7 +61,7 @@ export default async function PositioningPage() {
         <section className="manifesto-pullquote">
           <div className="manifesto-pullquote-inner">
             <p className="manifesto-pullquote-body">
-              The protocol stack is <strong>not a hierarchy.</strong> It is a set of peers.
+              No layer does the others&apos; work. Each layer is irreducible.
             </p>
           </div>
         </section>
