@@ -917,10 +917,10 @@ The banner's words are in `@vf/site-kit` 0.262.0-door.3 (`73d0b87`), which is do
 
 Revert target: `dpl_8dk6Vd3XJREaanffXAWaWbCwiPf7` (`18b9bbd`), the production deploy serving this site before this push. It brings "v0.1 · Draft" back.
 
-## 2026-12-26 — deploy 9ee6d61
+## 2026-12-26 — deploy 1084ba8
 **Breaking:** No. `/manifestos` forwards to `/methodology#papers`, and `/ai-native-shift` to `/engagement`.
 **Consumer action:** None.
-**Commit:** `9ee6d61`
+**Commit:** `1084ba8`
 **Owner:** showcase (for V; words by Oracle and Baldwin, packages by Motif, records by Ledger)
 
 **Every framework page opens with its full list, every full reference is on the site, and nothing is read from Sanity.** The plan is in MainBrain, `L4-orchestration/output/2026-12-25-valuecreationprotocol-web-pages/`: steps 2, 4, 6 and 7.
@@ -931,6 +931,8 @@ Revert target: `dpl_8dk6Vd3XJREaanffXAWaWbCwiPf7` (`18b9bbd`), the production de
 - **The menu says "Papers"** and goes to a section on `/methodology`. The cards there hold their full height from the first paint: they grew by 2,330px as the page started, so the link landed short.
 - **The protocol stack is redrawn** on `/protocol-stack` and `/positioning`: MCP at the bottom, then HCP, VCP on top.
 - **Words:** VCP is no longer called a peer of MCP and HCP, the retired program is gone, and `/hubspot-cvp` prints version 1.2 of its reference where it had 1.1.
+- **Every link with a "#" lands.** `next/scripts/assert-jumps.mjs` runs after each build and stops it when a jump, or a page a link names, does not exist. Seven stage links on `/value-led-growth` had no landing place.
+- **Small labels are readable:** the palest text colour went from 2.8:1 to 5:1 or so, in both themes. Lists in running text show their bullets and numbers again, and none wraps around a large first letter.
 - **Packages:** engine 1.25.0, brand 1.7.2, site-kit 1.25.8, value-path-core 1.2.3, recipes 1.14.4, ui 1.0.1.
 
 **Not in this release, waiting for Chris:** the whole Protocol in one file, "Give this to your AI" and the blank CARE record (branch `showcase/one-file`).
