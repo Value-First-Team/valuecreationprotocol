@@ -1026,10 +1026,10 @@ Released with the entries above, on the same answer from Chris.
 
 Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production deployment serving before this release.
 
-## 2026-12-26 — deploy 9447ecf
+## 2026-12-26 — deploy 0e6d008
 **Breaking:** No.
 **Consumer action:** None.
-**Commit:** `9447ecf`
+**Commit:** `0e6d008`
 **Owner:** showcase (for V; canon by Oracle, packages by Motif, approved by Chris)
 
 **The Protocol's reference and HubSpot's reference are both at 1.3.** This is the last of the four entries in this release.
@@ -1037,7 +1037,8 @@ Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production de
 - **The Protocol's reference,** in `/value-creation-protocol.md`: the line "VCP is not finished" is gone, and the three layers are described as their own references describe them.
 - **HubSpot's reference,** on `/hubspot-cvp` and in `/hubspot-cvp.md`: "Signal" is off the list of HubSpot's own objects, and two quotes name Chris.
 - **`/three-orgs/reference`** quotes the Protocol's reference as it now reads.
-- **Packages:** value-path-core 1.2.3 to 1.2.4, brand 1.8.0 to 1.8.1. The other four stay.
+- **Packages (`9447ecf`):** value-path-core 1.2.3 to 1.2.4, brand 1.8.0 to 1.8.1. The other four stay.
+- **`/value-accounting`:** a Friend's HubSpot record number is no longer in the page's hidden data. Nothing a visitor sees changes.
 
 **This release reverses two of Chris's earlier choices, both on his answer of 26 December 2026:** nothing above the film on the home page (13 November 2026), and the framework cards on the home page (12 November 2026).
 
