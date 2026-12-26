@@ -74,8 +74,8 @@ export default function PrivacyPage() {
           and keeps it up to 55 days to prevent misuse. Leave out anything you don&apos;t want to send.
         </p>
         <p>
-          <strong>Search.</strong> What you search for is sent to our search on valuefirststudios.com
-          and isn&apos;t recorded.
+          <strong>Search.</strong> What you search for is sent to our search on valuefirststudios.com.
+          We don&apos;t record it.
         </p>
         <p>
           Nothing here asks for your name or email address. There is no sign-up, booking or checkout.
