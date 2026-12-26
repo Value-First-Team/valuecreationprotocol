@@ -158,13 +158,11 @@ export const MANIFESTO_PAGES: Array<{ label: string; href: string; summary: stri
 
 /** The files made for a reader's own assistant, as /llms.txt lists them; every framework also has one at its address with `.md`. */
 export const FILE_LIST: ReadonlyArray<{ name: string; href: string }> = [
-  { name: 'The whole Protocol, in one file', href: '/value-creation-protocol.md' },
   { name: 'The Language of Value rules', href: '/language-of-value.md' },
   { name: 'Lexicon', href: '/lexicon.md' },
   { name: 'VCP-Lang', href: '/vcp-lang.md' },
   { name: 'Value Graph', href: '/value-graph.md' },
   ...METHODOLOGY_PAGES.filter((p) => p.key !== 'cvp-vs-vcp').map((p) => ({ name: p.name, href: `${p.href}.md` })),
-  { name: 'A blank CARE record', href: '/care/first-record.md' },
   { name: 'A blank first entry for a book of value', href: '/value-accounting/first-entry.csv' },
 ];
 

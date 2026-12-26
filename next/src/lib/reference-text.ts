@@ -1,6 +1,6 @@
 /**
- * THE REFERENCES AS PLAIN TEXT, for a reader's own assistant ("Give this to your AI"): one file for each at `{its page}.md`,
- * and all of them in /value-creation-protocol.md. Server only (build time); served by app/[reference]/route.ts.
+ * THE REFERENCES AS PLAIN TEXT, for a reader's own assistant: one file for each at `{its page}.md`. Server only (build time);
+ * served by app/[reference]/route.ts.
  *
  * Each is the reference in the pinned canon snapshot as a public reader sees it: team-only blocks and comments out, a file
  * name as the reference it names, a wikilink as its words. Nothing is written here but the few lines that say what the file is.
@@ -9,20 +9,19 @@
  * name or path, a record number, a field name, a seat's name, or a heading we keep a document under.
  */
 import { publicCanonText, publicTerm, withReferenceNames } from '@/lib/markdown';
-import { PROTOCOL_VERSION, SITE } from '@/lib/site';
+import { SITE } from '@/lib/site';
 
 interface Reference {
   /** The canon master. */
   master: string;
-  /** The page it stands for; its file is this address with `.md`. The Protocol's own reference has none yet. */
-  page?: string;
+  /** The page it stands for; its file is this address with `.md`. */
+  page: string;
   /** Where the full reference is printed, when that is another page. */
   printed?: string;
 }
 
-/** In the order the one file carries them: the Protocol, its three layers, the frameworks, and the platform it runs on. */
+/** The Protocol's three layers, the frameworks, and the platform it runs on. */
 const REFERENCES: readonly Reference[] = [
-  { master: 'vcp-canonical-reference.md' },
   { master: 'value-first-lexicon-canonical-reference.md', page: '/lexicon' },
   { master: 'vcp-lang-canonical-reference.md', page: '/vcp-lang' },
   { master: 'value-graph-canonical-reference.md', page: '/value-graph' },
@@ -68,19 +67,7 @@ function publicOnly(text: string, source: string): string {
   return text;
 }
 
-/** Every heading one level down, so a reference keeps its shape under its own title in the one file. Code blocks stay as written. */
-function oneLevelDown(text: string): string {
-  let fenced = false;
-  return text
-    .split('\n')
-    .map((l) => {
-      if (/^```/.test(l)) fenced = !fenced;
-      return !fenced && /^#{1,5} /.test(l) ? `#${l}` : l;
-    })
-    .join('\n');
-}
-
-function referenceText(ref: Reference): { title: string; version: string; text: string } {
+function referenceText(ref: Reference): string {
   const raw = withReferenceNames(publicCanonText(ref.master).replace(/\r\n/g, '\n'))
     .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_m, slug: string, label?: string) => label ?? publicTerm(slug) ?? slug)
     .replace(/\]\(\//g, `](${SITE.url}/`);
@@ -97,48 +84,10 @@ function referenceText(ref: Reference): { title: string; version: string; text: 
     .replace(/\n{3,}/g, '\n\n')
     .replace(/(?:\n+---)+\s*$/, '')
     .trim();
-  const from = ref.page ? `\n\nPublished at ${SITE.url}${ref.printed ?? ref.page}` : '';
-  return { title, version, text: publicOnly(`# ${title}${from}\n\n${body}\n`, ref.master) };
+  return publicOnly(`# ${title}\n\nPublished at ${SITE.url}${ref.printed ?? ref.page}\n\n${body}\n`, ref.master);
 }
 
 /** Every plain-text file this site serves at its root, by name. */
 export function referenceFiles(): Map<string, string> {
-  const all = REFERENCES.map((ref) => ({ ref, ...referenceText(ref) }));
-  const files = new Map(all.filter((r) => r.ref.page).map((r) => [`${r.ref.page!.slice(1)}.md`, r.text]));
-  files.set(
-    'value-creation-protocol.md',
-    [
-      `# The Value Creation Protocol, in one file`,
-      `Version ${PROTOCOL_VERSION} of the Protocol. Published at ${SITE.url}`,
-      `The full references, in this order:`,
-      all.map((r, i) => `${i + 1}. ${r.title}, version ${r.version}`).join('\n'),
-      ...all.flatMap((r) => ['---', oneLevelDown(r.text).trim()]),
-    ].join('\n\n') + '\n',
-  );
-  return files;
-}
-
-/**
- * /care/first-record.md: the blank CARE record. The questions are the four anchors' own, from CARE's "Start your own CARE
- * record"; the build stops if the reference asks them differently.
- */
-export function firstCareRecord(): string {
-  const care = publicCanonText('care-canonical-reference.md').replace(/\r\n/g, '\n');
-  const section = care.split(/^## Start your own CARE record$/m)[1]?.split(/^## /m)[0] ?? '';
-  const anchors = [...section.matchAll(/^\s*- (\w+): \*"(.+?)"\*$/gm)].map((m) => ({ name: m[1], question: m[2] }));
-  const needed = ["today's date and a few words naming the work", 'who this work is for and what you hope it makes possible for them', "Leave any anchor blank that doesn't help."];
-  const missing = needed.find((w) => !section.includes(w));
-  if (anchors.length !== 4 || missing) throw new Error(`[reference-text] CARE's "Start your own CARE record" changed (${missing ?? `${anchors.length} anchors`}). Read it, then write the blank again.`);
-  return publicOnly(
-    [
-      '# CARE record',
-      '**Date:**',
-      '**The work, in a few words:**',
-      '**Who this work is for, and what you hope it makes possible for them:**',
-      ...anchors.map((a) => `## ${a.name}\n\n${a.question}`),
-      '---',
-      `Begin with any anchor. ${needed[2]} How to write one: ${SITE.url}/care`,
-    ].join('\n\n') + '\n',
-    'the blank CARE record',
-  );
+  return new Map(REFERENCES.map((ref) => [`${ref.page.slice(1)}.md`, referenceText(ref)]));
 }
