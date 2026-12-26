@@ -1053,3 +1053,20 @@ Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production de
 On `/give-this-to-your-ai` the first download link, "The whole Protocol, in one file", reads as one line. The large first letter the site gives an opening paragraph had split its "T" from the rest. Found in the live look after the release above.
 
 Revert target: `dpl_3rMMW52EPatMUBLiw3x8MjrtLuAi` (`878dfc8`), the four-entry release above, live since 26 December 2026. To go back past that release: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`).
+
+## 2026-12-26 — deploy 27b86ad
+**Breaking:** No.
+**Consumer action:** None.
+**Commit:** `27b86ad`
+**Owner:** showcase (for V; the parts and their order by Oracle, the title, description and plain sentence by Baldwin)
+
+**The Protocol has a page of its own, `/the-protocol`.** It is the page in step 3 of the plan Chris approved on 25 December 2026. It waited for the Protocol's reference to reach 1.3.
+
+- **What it holds:** the definition, one plain sentence marked as an explanation, where the Protocol sits with MCP and HCP, why it exists, its five claims, what it does not claim, its encoding stack, and how it relates to each framework. Every passage is printed from the reference in the installed canon. The build stops if a part is missing or a list changes length.
+- **Its version** is the Protocol's, v1.0. Each claim links to its word page.
+- **`/the-protocol.md`:** the reference as plain text. It names both versions, the Protocol's 1.0 and the reference's 1.3. So does the same reference inside `/value-creation-protocol.md`, which now also says where it is published.
+- **Links to it:** the Protocol's name in the home page's definition, `/give-this-to-your-ai`, `/sitemap`, `/sitemap.xml`, `/llms.txt` and `/for-agents.md`. No word on the home page changed.
+- **`/protocol-stack`:** the Protocol's card opens this page. It opened the positioning paper, which now has its own link under the cards.
+- **The three layer pages:** "Encoding stack overview" is easier to press on a phone. It looks the same.
+
+Revert target: `dpl_7mKo5R5yp785uy5wzqwziGwfnUE7` (`be6f2a0`), the production deployment serving before this push.
