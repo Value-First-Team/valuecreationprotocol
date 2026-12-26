@@ -1084,3 +1084,18 @@ Revert target: `dpl_7mKo5R5yp785uy5wzqwziGwfnUE7` (`be6f2a0`), the production de
 - No word a visitor sees changed.
 
 Revert target: `dpl_ATxmtXyjPvJrdsFgVKtwAqs7Zris` (`90969d9`), the entry above, live since 26 December 2026. To go back past both: `dpl_7mKo5R5yp785uy5wzqwziGwfnUE7` (`be6f2a0`).
+
+## 2026-12-26 — deploy e6a9533
+**Breaking:** No.
+**Consumer action:** None. Every address is the same.
+**Commit:** `e6a9533`
+**Owner:** showcase (for V; the line on `/give-this-to-your-ai` by Baldwin)
+
+**The footer links to the Protocol's own page.** "What the Value Creation Protocol is" (`/the-protocol`) is second in the footer's first list, on every page.
+
+- **"Office Hours" is off the footer.** The program ended on 14 December 2026. No other link on the site pointed to it.
+- **`/glossary`:** the entry for the Value Creation Protocol opens `/the-protocol`. It opened the positioning paper, which keeps its link in the footer.
+- **`/give-this-to-your-ai`:** the line for a newcomer reads "New to the Protocol? Start with what it is."
+- The two footer changes are this site's settings over the shared list (`next/src/lib/shell-config.ts`). No package moved.
+
+Revert target: `dpl_9kGU8bMRYgnKupVZcbnLyC9Bbahm` (`f18450f`), the production deployment serving before this push.
