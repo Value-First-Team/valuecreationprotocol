@@ -960,3 +960,20 @@ Revert target: `dpl_CGvCVJuUVJocDNLn52vgLZqPQF8U` (`1392a78`), the production de
 - **Packages:** site-kit 1.25.8 to 1.26.0. The other five stay.
 
 Revert target: `dpl_5XeRxppLtyvTWbCoFdNbWsLnCzUq` (`67649a9`), the production deployment serving before this push.
+
+## 2026-12-26 — deploy f05c21a
+**Breaking:** No.
+**Consumer action:** None.
+**Commit:** `f05c21a`
+**Owner:** showcase (for V; words by Baldwin, share picture by Motif, checks by Lookout)
+
+**Each framework links to its plain-text file, and the site describes itself to AI agents.**
+
+- **Plain text:** each framework page, each layer page and each full reference links to its file in the opening strip ("The full CARE reference, as a text file") and in the page's head.
+- **`/for-agents.md`:** who the site is for, how to start, how to cite it, and what an agent may and may not do. `/.well-known/api-catalog` and `/llms.txt` point to it, and so does every page's head. It names no price, no consult and no booking: this site sells nothing. For help it points to valuefirstteam.com's own description.
+- **Search and sharing words:** new titles for the home page, `/language-of-value`, `/value-led-growth` and its manifesto; new descriptions for the home page, nine other pages, the two printable sheets and the site's default. The home page no longer calls the Protocol "a peer to MCP and HCP" there. What a visitor sees on it is unchanged.
+- **Headings:** `/value-led-growth` opens on its name, and `/positioning` names the Protocol. `/language-of-value` links to the word list.
+- **Share picture:** a new one, `/og/vcp-share.png`, for the home page, the site's default, `/privacy` and `/terms`. The old address forwards to it.
+- **Packages:** site-kit 1.26.0 to 1.27.0. The other five stay.
+
+Revert target: `dpl_BFqQYUHut4RPf1ZBgxYNkA2JkuCJ` (`8a96a46`), the production deployment serving before this push.
