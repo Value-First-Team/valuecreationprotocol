@@ -917,10 +917,10 @@ The banner's words are in `@vf/site-kit` 0.262.0-door.3 (`73d0b87`), which is do
 
 Revert target: `dpl_8dk6Vd3XJREaanffXAWaWbCwiPf7` (`18b9bbd`), the production deploy serving this site before this push. It brings "v0.1 · Draft" back.
 
-## 2026-12-26 — deploy e5c8d1c
+## 2026-12-26 — deploy ed02e14
 **Breaking:** No. `/manifestos` forwards to `/methodology#papers`, and `/ai-native-shift` to `/engagement`.
 **Consumer action:** None.
-**Commit:** `e5c8d1c`
+**Commit:** `ed02e14`
 **Owner:** showcase (for V; words by Oracle and Baldwin, packages by Motif, records by Ledger)
 
 **Every framework page opens with its full list, every full reference is on the site, and nothing is read from Sanity.** The plan is in MainBrain, `L4-orchestration/output/2026-12-25-valuecreationprotocol-web-pages/`: steps 2, 4, 6 and 7.
