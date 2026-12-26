@@ -109,6 +109,18 @@ function renderMarkdown(raw: string, source: string): string {
   return withoutComments(marked.parse(withTermLinks(withoutTeamOnly(raw, source)), { async: false }) as string);
 }
 
+/** A canon master as a page may use it: the pinned copy, its team-only blocks and comments out, LF line ends. */
+export function publicCanonText(master: string): string {
+  const raw = readSnapshot(master);
+  if (!raw) throw new Error(`[markdown] ${master} is not in the pinned canon snapshot.`);
+  return withoutTeamOnly(raw, master).replace(/<!--[\s\S]*?-->/g, '');
+}
+
+/** One passage of a canon master as HTML, by the same path as the whole document. */
+export function renderCanonPassage(markdown: string, source: string): string {
+  return renderMarkdown(markdown, source);
+}
+
 /** The pinned snapshot's copy of a canon master, by its name under canon/canonical/. */
 function readSnapshot(filename: string): string | undefined {
   return CANONICAL_FILES.find((f) => f.name === filename)?.text;
