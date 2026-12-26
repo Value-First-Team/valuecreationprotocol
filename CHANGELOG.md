@@ -961,17 +961,17 @@ Revert target: `dpl_CGvCVJuUVJocDNLn52vgLZqPQF8U` (`1392a78`), the production de
 
 Revert target: `dpl_5XeRxppLtyvTWbCoFdNbWsLnCzUq` (`67649a9`), the production deployment serving before this push.
 
-## 2026-12-26 — deploy 7610af6
+## 2026-12-26 — deploy d76f775
 **Breaking:** No.
 **Consumer action:** None.
-**Commit:** `7610af6`
+**Commit:** `d76f775`
 **Owner:** showcase (for V; words by Baldwin, the CARE record checked by Oracle)
 
 **HELD: not released. It waits for Chris's answer on the Protocol's own reference.** The branch is `showcase/one-file`, on top of the release above.
 
 - **`/value-creation-protocol.md`:** the whole Protocol in one file. It opens with one line for the assistant that reads it.
 - **`/give-this-to-your-ai`:** how to load the file, and one question to check it worked. `/engagement` and `/sitemap` link to it, and `/llms.txt` lists the files.
-- **`/encoding-stack`** says "the Lexicon, VCP-Lang and the Value Graph", without the May labels, in Oracle's words. It goes live with the Protocol's reference.
+- **`/encoding-stack`** says "the Lexicon, VCP-Lang and the Value Graph", without the May labels, in Oracle's words. So do its search description, its entry on `/glossary` and its rows on `/sitemap`. They go live with the Protocol's reference.
 - **`/care/first-record.md`:** a blank CARE record. The build stops if CARE moves past 1.7, the version it was checked against.
 
 Revert target: the entry above. Set the deployment's id here on release.
