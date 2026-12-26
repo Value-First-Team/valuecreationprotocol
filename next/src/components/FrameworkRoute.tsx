@@ -131,7 +131,7 @@ import {
   frameworkJsonLd,
   frameworkSiblingCard,
 } from '@vf/site-kit/framework';
-import { SITE, COPIED_FRAMEWORK_PATHS } from '@/lib/site';
+import { SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { JsonLd } from '@/components/JsonLd';
 import { frameworkMedia } from '@/lib/framework-media';
@@ -247,9 +247,7 @@ const ACROSS_PLACED: readonly FrameworkKey[] = ['three-org-model', 'care'];
  * what this property adds is its own OG card.
  */
 export function frameworkMetadata(framework: FrameworkKey): Metadata {
-  const metadata = frameworkPageMetadata(framework, SITE.url, { ogImage: OG[framework] }) as Metadata;
-  const path = FRAMEWORK_PATHS[framework];
-  return COPIED_FRAMEWORK_PATHS.includes(path) ? { ...metadata, alternates: { canonical: `https://valuefirstteam.com${path}` } } : metadata;
+  return frameworkPageMetadata(framework, SITE.url, { ogImage: OG[framework] }) as Metadata;
 }
 
 export async function FrameworkRoute({ framework }: { framework: FrameworkKey }) {

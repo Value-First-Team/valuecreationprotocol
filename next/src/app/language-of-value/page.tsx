@@ -62,8 +62,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: ['/og/og-language-of-value.jpg'],
   },
-  // valuefirstteam.com's word list is the main one and this is a copy of it (Chris, 2026-12-23).
-  alternates: { canonical: 'https://valuefirstteam.com/language-of-value' },
+  // This site is the source for the Value Creation Protocol, so the page names its own address (Chris, 2026-12-25).
+  alternates: { canonical: SITE.url + '/language-of-value' },
 };
 
 const howToLd = {
