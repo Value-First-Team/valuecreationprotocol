@@ -1901,29 +1901,6 @@
     margin: 0 0 2.25rem;
     max-width: 100%;
   }
-  /* THE SITE'S NAME GIVES WAY BEFORE THE HEADER DOES. The full menu starts at 1024px, and up to about 1120 the header ran
-     past the screen and took the light switch with it. @vf/site-kit 1.25.8 lets a typed name take a second line only below
-     640; here it may at every width, as it did before step 2. Goes when the kit does it. */
-  [data-vf-site-header] a[aria-label="Value Creation Protocol"] { flex-shrink: 1; }
-
-  /* The Five-Layer Model's figure and its caption, spaced as @vf/brand's module spaces its own (FrameworkRoute.tsx). */
-  .five-layer-figure {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--vf-space-3);
-    margin-bottom: var(--vf-space-8);
-  }
-
-  /* /twelve-traps prints the record's line on the foundational traps once, in the opening list. @vf/brand's module prints it
-     again over their two cards; this goes when a host can ask the module to leave it out. */
-  .canon section[aria-label="Foundational traps"] > header > p:nth-child(2) { display: none; }
-
-  /* A card's small label ("The way out is Value-First Communication") takes a second line on a narrow phone. The label is @vf/brand's,
-     which holds it to one line and cuts it off; this goes when the package wraps it. */
-  @media (max-width: 379px) {
-    .canon [data-vf-item-chip] { white-space: normal; }
-  }
-
   /* The rule gives way before the page does: at 320px it ran past the edge. */
   .manifesto-eyebrow-rule {
     height: 1px;

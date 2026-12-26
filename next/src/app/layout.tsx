@@ -72,8 +72,8 @@ export const metadata: Metadata = {
     images: [SHARE_PICTURE],
   },
   twitter: {
+    // No picture here: X then takes each page's own share picture, or the one above.
     card: 'summary_large_image',
-    images: [SHARE_PICTURE],
   },
 };
 
