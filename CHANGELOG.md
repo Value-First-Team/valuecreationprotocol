@@ -961,10 +961,10 @@ Revert target: `dpl_CGvCVJuUVJocDNLn52vgLZqPQF8U` (`1392a78`), the production de
 
 Revert target: `dpl_5XeRxppLtyvTWbCoFdNbWsLnCzUq` (`67649a9`), the production deployment serving before this push.
 
-## 2026-12-26 — deploy f05c21a
+## 2026-12-26 — deploy 404421f
 **Breaking:** No.
 **Consumer action:** None.
-**Commit:** `f05c21a`
+**Commit:** `404421f`
 **Owner:** showcase (for V; words by Baldwin, share picture by Motif, checks by Lookout)
 
 **Each framework links to its plain-text file, and the site describes itself to AI agents.**
