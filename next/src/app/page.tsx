@@ -140,7 +140,11 @@ export default function HomePage() {
           {/* From 768px the header's banner carries the version; below it that banner is hidden, so it stands here. */}
           <p className="canon-opening-version md:hidden">Version {PROTOCOL_VERSION}</p>
           <p className="t-lead">
-            The <strong>Value Creation Protocol (VCP)</strong> is the protocol identity of the Value-First methodology — the
+            The{' '}
+            <a href="/the-protocol">
+              <strong>Value Creation Protocol (VCP)</strong>
+            </a>{' '}
+            is the protocol identity of the Value-First methodology — the
             methodology expressed in a form that machine systems can parse, declare, and execute without regressing to
             industrial-age defaults.
           </p>

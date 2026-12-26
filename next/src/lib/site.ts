@@ -173,6 +173,7 @@ export const MANIFESTO_PAGES: Array<{ label: string; href: string; summary: stri
 export const FILE_LIST: ReadonlyArray<{ name: string; href: string }> = [
   { name: 'The whole Protocol, in one file', href: '/value-creation-protocol.md' },
   { name: 'The Language of Value rules', href: '/language-of-value.md' },
+  { name: 'Value Creation Protocol', href: '/the-protocol.md' },
   { name: 'Lexicon', href: '/lexicon.md' },
   { name: 'VCP-Lang', href: '/vcp-lang.md' },
   { name: 'Value Graph', href: '/value-graph.md' },

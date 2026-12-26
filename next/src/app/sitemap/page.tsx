@@ -10,6 +10,7 @@
  */
 import type { Metadata } from 'next';
 import { SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES } from '@/lib/site';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { PACK_COUNTS } from '@/lib/language-of-value';
 import { countWord, countWordCapital } from '@vf/brand/methodology';
 import { HubArchetype } from '@/components/HubArchetype';
@@ -61,6 +62,7 @@ const MANIFESTOS: Route[] = MANIFESTO_PAGES.map((m, i) => ({
 }));
 
 const REFERENCE: Route[] = [
+  { href: '/the-protocol', title: 'What the Value Creation Protocol is', summary: PAGE_DESCRIPTIONS['/the-protocol'], meta: 'Definition and five claims' },
   { href: '/give-this-to-your-ai', title: 'Give this to your AI', summary: 'Load the Value Creation Protocol into your own assistant with one file, then ask it one question to check it worked.', meta: 'Files for your AI' },
   { href: '/language-of-value', title: 'The Language of Value', summary: `The installable firing pack — the reflex, ${PACK_COUNTS.swaps} swaps, and ${PACK_COUNTS.traps} traps as a paste-in artifact for any AI agent. Copy or download and drop into your assistant.`, meta: 'Installable pack' },
   { href: '/glossary', title: 'Glossary', summary: 'The canonical vocabulary in one place — every defined term used across the protocol home.', meta: 'Defined terms' },
@@ -84,7 +86,7 @@ const GROUPS: Group[] = [
   { id: 'methodology', label: '§ 03 · Methodology canon', title: 'Methodology canon', note: `${countWordCapital(METHODOLOGY_PAGES.length)} canon pages — the operating principles, frameworks, patterns and implementation guidance the protocol encodes.`, routes: METHODOLOGY },
   { id: 'encoding', label: '§ 04 · Encoding stack', title: 'Encoding stack', note: 'The substrate that makes VCP machine-parseable. Three layers — the Lexicon, VCP-Lang and the Value Graph — plus a short overview.', routes: ENCODING },
   { id: 'manifestos', label: '§ 05 · Manifestos', title: 'Manifestos', note: 'Three long-form arguments for why the protocol exists.', routes: MANIFESTOS },
-  { id: 'reference', label: '§ 06 · Reference', title: 'Reference', note: 'The protocol as files for your own AI, and the vocabulary as an installable pack and a defined-term glossary.', routes: REFERENCE },
+  { id: 'reference', label: '§ 06 · Reference', title: 'Reference', note: 'What the Protocol is, the protocol as files for your own AI, and the vocabulary as an installable pack and a defined-term glossary.', routes: REFERENCE },
   { id: 'sitemap', label: '§ 07 · This page', title: 'This page', note: 'The wayfinding-of-wayfinding. Machine-readable companion linked below.', routes: SITEMAP_SELF },
 ];
 

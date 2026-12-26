@@ -14,15 +14,17 @@ import { PROTOCOL_VERSION, SITE } from '@/lib/site';
 interface Reference {
   /** The canon master. */
   master: string;
-  /** The page it stands for; its file is this address with `.md`. The Protocol's own reference has none yet. */
-  page?: string;
+  /** The page it stands for; its file is this address with `.md`. */
+  page: string;
   /** Where the full reference is printed, when that is another page. */
   printed?: string;
 }
 
+const PROTOCOL = 'vcp-canonical-reference.md';
+
 /** In the order the one file carries them: the Protocol, its three layers, the frameworks, and the platform it runs on. */
 const REFERENCES: readonly Reference[] = [
-  { master: 'vcp-canonical-reference.md' },
+  { master: PROTOCOL, page: '/the-protocol' },
   { master: 'value-first-lexicon-canonical-reference.md', page: '/lexicon' },
   { master: 'vcp-lang-canonical-reference.md', page: '/vcp-lang' },
   { master: 'value-graph-canonical-reference.md', page: '/value-graph' },
@@ -99,17 +101,18 @@ function referenceText(ref: Reference): { title: string; version: string; text: 
       const own = [...told.matchAll(/(\w+ \d+, \d{4}) \(v([\d.]+)\)/g)].find((m) => m[2] === version)?.[1];
       return own ? `**Effective Date:** ${own}\n` : '';
     })
+    // The Protocol has a version and its reference has another. Its file names both, so neither is taken for the other.
+    .replace(/^\*\*Version:\*\*.*$/m, (line) => (ref.master === PROTOCOL ? `**Version of the Protocol:** ${PROTOCOL_VERSION}\n**Version of this reference:** ${version}` : line))
     .replace(/\n{3,}/g, '\n\n')
     .replace(/(?:\n+---)+\s*$/, '')
     .trim();
-  const from = ref.page ? `\n\nPublished at ${SITE.url}${ref.printed ?? ref.page}` : '';
-  return { title, version, text: publicOnly(`# ${title}${from}\n\n${body}\n`, ref.master) };
+  return { title, version, text: publicOnly(`# ${title}\n\nPublished at ${SITE.url}${ref.printed ?? ref.page}\n\n${body}\n`, ref.master) };
 }
 
 /** Every plain-text file this site serves at its root, by name. */
 export function referenceFiles(): Map<string, string> {
   const all = REFERENCES.map((ref) => ({ ref, ...referenceText(ref) }));
-  const files = new Map(all.filter((r) => r.ref.page).map((r) => [`${r.ref.page!.slice(1)}.md`, r.text]));
+  const files = new Map(all.map((r) => [`${r.ref.page.slice(1)}.md`, r.text]));
   files.set(
     'value-creation-protocol.md',
     [

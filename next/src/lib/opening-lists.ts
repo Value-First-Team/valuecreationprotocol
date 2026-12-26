@@ -38,7 +38,8 @@ type Read = { file: string; count: number; read: (t: Reader) => Omit<OpeningList
 
 const flat = (s: string) => s.replace(/\*\*|\*(?=\S)|(?<=\S)\*/g, '').replace(/\s+/g, ' ').trim();
 
-class Reader {
+/** A reference, read part by part: what it does not hold stops the build. lib/the-protocol.ts reads with it too. */
+export class Reader {
   constructor(readonly file: string, readonly text: string) {}
   fail(what: string): never {
     throw new Error(`[opening-lists] ${this.file} does not hold ${what}. Read the reference, never fill it in.`);

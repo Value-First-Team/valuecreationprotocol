@@ -8,6 +8,7 @@
 // so the layout stays as it renders today.
 import type { Metadata } from 'next';
 import { ProtocolStack } from '@vf/brand';
+import { TextLink } from '@vf/ui';
 import { ProtocolMark } from '@/components/ProtocolMark';
 import { SITE, PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
@@ -63,8 +64,8 @@ const PROTOCOLS: ProtocolCard[] = [
     scope: 'The methodology layer. It gives organizations the ability to translate AI capability and human context into realized value for all stakeholders.',
     owner: 'Value-First Team',
     status: `v${PROTOCOL_VERSION}`,
-    href: '/positioning',
-    linkLabel: 'Read the positioning paper',
+    href: '/the-protocol',
+    linkLabel: 'Read what the Protocol is',
     external: false,
   },
 ];
@@ -126,6 +127,12 @@ export default function ProtocolStackPage() {
             </li>
           ))}
         </ul>
+
+        <p className="hub-more">
+          <TextLink href="/positioning" standalone>
+            Read the positioning paper
+          </TextLink>
+        </p>
 
         <ProtocolStack titleAs="p" className="hub-figure" />
       </HubArchetype>

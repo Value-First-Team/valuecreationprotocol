@@ -1189,6 +1189,7 @@
   }
 
   /* The protocol stack under the three cards on /protocol-stack: @vf/brand's drawing, which carries its own caption. */
+  .hub-more { margin: 1.5rem 0 0; }
   .hub-figure { margin: 3.5rem auto 0; max-width: 880px; }
 
   /* ============= Pathway card variants =============
@@ -1476,6 +1477,14 @@
     max-width: 58ch;
     font-variation-settings: "opsz" 22;
   }
+
+  /* The Protocol's own page (/the-protocol): its definition is two paragraphs, and the plain sentence under them says it is an
+     explanation. */
+  .spec-lead + .spec-lead { margin-top: 1rem; }
+  .spec-explains { max-width: 44rem; margin: 2rem 0 0; }
+  /* A claim's name links to its word page and stands alone on its line, so it takes the 44 px floor, with no change to the line. */
+  .spec-protocol > h2:first-child { margin-top: 0; }
+  .spec-protocol h3 a { display: inline-block; padding-block: 0.7rem; margin-block: -0.7rem; }
 
   /* ============= Spec status strip =============
      More prominent than canon's spec-meta — spec pages live and die
@@ -1813,11 +1822,14 @@
     color: var(--vcp-ink-3);
   }
   .spec-nav-overview {
+    position: relative;
     color: var(--vcp-ink-3);
     text-decoration: none;
     border-bottom: 1px solid transparent;
     transition: color var(--vcp-t-fast), border-color var(--vcp-t-fast);
   }
+  /* A thumb reaches it: 44 px, with nothing drawn. */
+  .spec-nav-overview::after { content: ''; position: absolute; inset: -0.9rem 0; }
   .spec-nav-overview:hover {
     color: var(--vcp-ink);
     border-bottom-color: var(--vcp-ink);
@@ -2350,6 +2362,12 @@
   .vcp-opening-words strong {
     font-weight: var(--vcp-fw-600);
     color: var(--vcp-ink);
+  }
+  /* The Protocol's name leads to its own page: the ink it had, and an underline at rest. */
+  .vcp-opening-words > p a {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
   .vcp-opening-actions {
     margin-top: 1.5rem;

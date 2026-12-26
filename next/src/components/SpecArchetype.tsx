@@ -1,7 +1,9 @@
 /**
  * SpecArchetype — shared shell for the three encoding-stack spec pages
- * (/lexicon, /vcp-lang, /value-graph). React port of SpecArchetype.astro —
- * same class names, styling in vcp-archetypes.css. Server-safe.
+ * (/lexicon, /vcp-lang, /value-graph) and for the Protocol's own page
+ * (/the-protocol), which is no layer: it names its own address and eyebrow, and
+ * the navigator marks none. React port of SpecArchetype.astro — same class
+ * names, styling in vcp-archetypes.css. Server-safe.
  *
  * Hero + spec status strip → body slot → three-layer navigator (current
  * highlighted) → implementer band.
@@ -20,13 +22,13 @@ export interface SpecMetaRow {
   href?: string;
 }
 
-export interface SpecArchetypeProps {
-  layer: SpecLayer;
+export type SpecArchetypeProps = {
   title: string;
-  lead: string;
+  /** One line under the title, or the page's own opening. */
+  lead: ReactNode;
   meta?: SpecMetaRow[];
   children: ReactNode;
-}
+} & ({ layer: SpecLayer; path?: undefined; eyebrow?: undefined } | { layer?: undefined; path: string; eyebrow: string });
 
 const LAYERS: Record<SpecLayer, { name: string; href: string; short: string }> = {
   A: { name: 'Lexicon', short: 'A', href: '/lexicon' },
@@ -34,10 +36,10 @@ const LAYERS: Record<SpecLayer, { name: string; href: string; short: string }> =
   C: { name: 'Value Graph', short: 'C', href: '/value-graph' },
 };
 
-export function SpecArchetype({ layer, title, lead, meta = [], children }: SpecArchetypeProps) {
-  // Every layer links to its plain-text file, last in the strip.
-  const rows: SpecMetaRow[] = [...meta, ...plainTextRow(LAYERS[layer].href)];
-  const eyebrowText = `§ Encoding Stack · Layer ${layer}`;
+export function SpecArchetype({ layer, path, eyebrow, title, lead, meta = [], children }: SpecArchetypeProps) {
+  // Every page here links to its plain-text file, last in the strip.
+  const rows: SpecMetaRow[] = [...meta, ...plainTextRow(layer ? LAYERS[layer].href : path)];
+  const eyebrowText = layer ? `§ Encoding Stack · Layer ${layer}` : eyebrow;
 
   return (
     <article className="spec">
@@ -48,7 +50,7 @@ export function SpecArchetype({ layer, title, lead, meta = [], children }: SpecA
             <span className="spec-eyebrow-rule" aria-hidden="true" />
           </p>
           <h1 className="spec-display">{title}</h1>
-          <p className="spec-lead">{lead}</p>
+          {typeof lead === 'string' ? <p className="spec-lead">{lead}</p> : lead}
 
           {rows.length > 0 && (
             <dl className="spec-status-strip" aria-label="Specification status">
@@ -115,7 +117,9 @@ export function SpecArchetype({ layer, title, lead, meta = [], children }: SpecA
             <a href={SITE.implementer.url} target="_blank" rel="noopener noreferrer" className="spec-impl-link">
               Value-First Team
             </a>
-            . The encoding stack is published openly; anyone may read, cite, and operate the spec independently of firm engagement.
+            {layer
+              ? '. The encoding stack is published openly; anyone may read, cite, and operate the spec independently of firm engagement.'
+              : '. Anyone may read, cite, and operate the protocol independently of firm engagement.'}
           </p>
         </div>
       </section>

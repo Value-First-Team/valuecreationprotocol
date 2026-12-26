@@ -10,6 +10,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/language-of-value': 'The Language of Value as rules you paste into your AI. To read the words themselves, go to the word list on valuefirstteam.com.',
   '/methodology': 'Five Core Beliefs, Twelve Complexity Traps, Value Path, Three-Org Model, Four Unified Views and the Protocol\'s other frameworks, on one page.',
   '/realities': 'The 14 Value Realities: Value-First AI, Value-First Humans, Value-First Communication, Value-First Content, Value-First Partner and nine more.',
+  '/the-protocol': 'The definition of the Value Creation Protocol, where it sits with MCP and HCP, and its five claims.',
   '/three-orgs': 'The Three-Org Model: Customer Org, Operations Org and Finance Org, three unified organizations in place of functional silos.',
   '/twelve-traps': 'The 12 Complexity Traps: The B2B Trap, The SaaS Trap, The AI Replacement Trap, The Leads Trap, The Advertising Trap, The Lead Magnet Trap and six more.',
   '/unified-views': 'The Four Unified Views: Unified Customer View, Unified Revenue View, Unified Strategy View and Unified Operations View.',
