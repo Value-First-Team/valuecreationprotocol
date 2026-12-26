@@ -943,3 +943,20 @@ Revert target: `dpl_8dk6Vd3XJREaanffXAWaWbCwiPf7` (`18b9bbd`), the production de
 **What drops off, and why:** `step2-what-drops-off.md` in the same folder.
 
 Revert target: `dpl_CGvCVJuUVJocDNLn52vgLZqPQF8U` (`1392a78`), the production deployment serving before this push.
+
+## 2026-12-26 — deploy 1462483
+**Breaking:** No.
+**Consumer action:** None.
+**Commit:** `1462483`
+**Owner:** showcase (for V; words by Oracle, `live-look-26-december.md`)
+
+**Every full reference has a contents list, and one film plays at a time.**
+
+- **The contents list** links to each section: open on a wide screen, folded on a phone. It is on all thirteen references, `/value-led-growth/reference` included, from `@vf/site-kit` 1.26.0. The build checks its links with the rest.
+- **Films:** a film that starts with sound pauses any other that is sounding. Two could play at once before.
+- **Lists:** the paragraph after a list stands clear of it. 150 lists had no space after them.
+- **"Verified 26 December 2026"** on `/hubspot-cvp`, `/encoding-stack` and `/cvp-vs-vcp`, after Oracle's read of the live pages. `/cvp-vs-vcp` drops one sentence no reference stands behind, and its two quoted lines are the Protocol's reference's own.
+- **`/teach`** gains "Each pair held in productive tension, not hierarchy." **`/five-layers`** and **`/twelve-traps`** each lose a line they printed twice.
+- **Packages:** site-kit 1.25.8 to 1.26.0. The other five stay.
+
+Revert target: `dpl_5XeRxppLtyvTWbCoFdNbWsLnCzUq` (`67649a9`), the production deployment serving before this push.
