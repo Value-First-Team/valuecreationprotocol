@@ -916,3 +916,25 @@ Revert target: `dpl_5uhMtucsYjvnE5YEprBofAcprmuk` (`adedbfc`), the production de
 The banner's words are in `@vf/site-kit` 0.262.0-door.3 (`73d0b87`), which is door.2 with those words and nothing else. The version is written once here, `PROTOCOL_VERSION` in `next/src/lib/site.ts`; `next/src/lib/shell-config.ts` stops the build if the banner names another. This takes the place of the branch held since 7 December (`showcase/vcp-protocol-1.0`), whose package pin is not on this site's line. Nothing is announced.
 
 Revert target: `dpl_8dk6Vd3XJREaanffXAWaWbCwiPf7` (`18b9bbd`), the production deploy serving this site before this push. It brings "v0.1 · Draft" back.
+
+## 2026-12-26 — deploy e5c8d1c
+**Breaking:** No. `/manifestos` forwards to `/methodology#papers`, and `/ai-native-shift` to `/engagement`.
+**Consumer action:** None.
+**Commit:** `e5c8d1c`
+**Owner:** showcase (for V; words by Oracle and Baldwin, packages by Motif, records by Ledger)
+
+**Every framework page opens with its full list, every full reference is on the site, and nothing is read from Sanity.** The plan is in MainBrain, `L4-orchestration/output/2026-12-25-valuecreationprotocol-web-pages/`: steps 2, 4, 6 and 7.
+
+- **Each of the twelve framework pages** prints its list, version and date above any drawing, and links to its full reference (`/beliefs/reference` and so on; `/value-led-growth/reference` too).
+- **Each reference is also plain text**, at its page's address with `.md`. `/llms.txt` lists them and describes every page. The build stops if a team-only passage, a file name, a record number or a field name would go out.
+- **Films, series, episodes and articles come from HubSpot**, through Studios' search. The build stops if a page's films, series or episodes come back empty.
+- **The menu says "Papers"** and goes to a section on `/methodology`. The cards there hold their full height from the first paint: they grew by 2,330px as the page started, so the link landed short.
+- **The protocol stack is redrawn** on `/protocol-stack` and `/positioning`: MCP at the bottom, then HCP, VCP on top.
+- **Words:** VCP is no longer called a peer of MCP and HCP, the retired program is gone, and `/hubspot-cvp` prints version 1.2 of its reference where it had 1.1.
+- **Packages:** engine 1.25.0, brand 1.7.1, site-kit 1.25.7, value-path-core 1.2.3, recipes 1.14.4, ui 1.0.1.
+
+**Not in this release, waiting for Chris:** the whole Protocol in one file, "Give this to your AI" and the blank CARE record (branch `showcase/one-file`).
+
+**What drops off, and why:** `step2-what-drops-off.md` in the same folder.
+
+Revert target: `dpl_CGvCVJuUVJocDNLn52vgLZqPQF8U` (`1392a78`), the production deployment serving before this push.
