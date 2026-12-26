@@ -33,7 +33,7 @@ import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 
-const LAST_UPDATED = '25 December 2026';
+const LAST_UPDATED = '26 December 2026';
 
 export const metadata: Metadata = {
   title: 'Privacy',

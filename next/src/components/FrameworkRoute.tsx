@@ -114,7 +114,7 @@
  *     "Status" and "Cite" are off the framework pages, and "Reference" stays only on TEACH and the Value Loop.
  */
 import type { Metadata } from 'next';
-import { FrameworkModule, frameworkClaim, hasFrameworkPage, frameworkPageFriendSlugs, type FrameworkKey } from '@vf/brand';
+import { FiveLayerModel, FrameworkModule, frameworkClaim, hasFrameworkPage, frameworkPageFriendSlugs, type FrameworkKey } from '@vf/brand';
 import { friends as readFriends } from '@vf/site-kit/friend';
 import { CardArtTableProvider } from '@vf/recipes/game-cards';
 import {
@@ -393,6 +393,13 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
         {/* The "One next step" box a section apart from the family (@vf/site-kit 0.243.0; Motif's finding cdbf22b77):
             the kit's one rule, as FrameworkPage places it, so a family's closing line stays with its module. */}
         <FrameworkNextStepGap />
+        {/* Below 1024px the module's Five-Layer figure is too small to read, so the live one people can read stands there
+            (styles/vcp-archetypes.css, THE FIVE-LAYER FIGURE ON A NARROW SCREEN). Mounted as the kit's stage mounts it. */}
+        {framework === 'five-layer-model' ? (
+          <div className="five-layer-narrow">
+            <FiveLayerModel audience="external" substrate={false} />
+          </div>
+        ) : null}
         <FrameworkRowPreviews>
           {cardArt ? (
             <CardArtTableProvider table={cardArt}>{frameworkModule}</CardArtTableProvider>

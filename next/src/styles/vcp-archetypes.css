@@ -315,10 +315,10 @@
   .canon-prose ul, .canon-prose ol {
     padding-left: 1.4em;
   }
-  /* The base styles take every list's markers off; a list in running text keeps them. `:where` so a list that sets its
-     own still wins. */
-  :where(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) ul { list-style: disc; }
-  :where(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) ol { list-style: decimal; }
+  /* The base styles take every list's markers off, and they load after this file, so the rule has to be the stronger
+     one. Only a list with no class: a list a component draws carries its own look. */
+  :is(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) ul:not([class]) { list-style: disc; }
+  :is(.canon-prose, .spec-prose, .manifesto-prose, .canon-callout-body) ol:not([class]) { list-style: decimal; }
   .canon-callout-body ul, .canon-callout-body ol { padding-left: 1.4em; }
   .canon-prose li + li { margin-top: 0.45em; }
   .canon-prose strong { color: var(--vcp-ink); font-weight: 600; }
@@ -1892,6 +1892,16 @@
     margin: 0 0 2.25rem;
     max-width: 100%;
   }
+  /* THE FIVE-LAYER FIGURE ON A NARROW SCREEN. The one @vf/brand's module draws is a fixed 1520px picture shrunk to fit, so
+     on a phone nobody can read it. Below 1024px FrameworkRoute's FiveLayerModel stands in its place. Both rules go when
+     the package draws a figure that reads at every width. */
+  @media (max-width: 1023.98px) {
+    .canon figure[aria-label^="The Five-Layer Shift"] { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .five-layer-narrow { display: none; }
+  }
+
   /* A card's small label ("The way out is Value-First Communication") takes a second line on a narrow phone. The label is @vf/brand's,
      which holds it to one line and cuts it off; this goes when the package wraps it. */
   @media (max-width: 379px) {
