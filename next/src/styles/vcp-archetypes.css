@@ -140,6 +140,7 @@
     .canon-opening-peers { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
     .canon-opening-peers .canon-opening-text { display: block; }
   }
+  .canon-opening-closing + .canon-opening-version { margin-top: 1rem; }
   .canon-opening-closing {
     font-family: var(--vcp-font-body);
     font-size: 1rem;
