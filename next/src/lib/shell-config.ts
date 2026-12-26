@@ -70,4 +70,5 @@ if (!bannerLabel.endsWith(`· v${PROTOCOL_VERSION}`)) {
   );
 }
 
-export const SHELL_CONFIG: SiteShellConfig = preset.shellConfig;
+/** The search box keeps to its icon until 1280px: from 1024 the full menu leaves its words no room (Motif, 26 December 2026). */
+export const SHELL_CONFIG: SiteShellConfig = { ...preset.shellConfig, searchWordsFrom: 'xl' };
