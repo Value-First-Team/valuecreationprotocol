@@ -15,14 +15,14 @@
 // .encoding-intro/.encoding-close), as on every hub page here; the drawing is the site's Diagram. Nothing here is
 // a control. Touched on 2026-12-07 for words only (the layers' confirmed words), so the layout stays as it renders today.
 import type { Metadata } from 'next';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SITE } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { Diagram } from '@/components/Diagram';
 import { LEXICON, VCP_LANG, VALUE_GRAPH } from '@/lib/stack-layers';
 
 /** The line under the title, and the page's search description. */
-const LEAD =
-  'VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack: the Lexicon, VCP-Lang and the Value Graph.';
+const LEAD = PAGE_DESCRIPTIONS['/encoding-stack'];
 
 export const metadata: Metadata = {
   title: 'Encoding Stack',

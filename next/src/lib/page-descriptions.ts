@@ -4,6 +4,7 @@
  */
 export const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/beliefs': 'The Five Core Beliefs: Natural Value Flow over Artificial Control, Empowerment over Learned Helplessness, Wholeness over Fragmentation, AI-Human Partnership over Replacement, and Emergence over Predictability.',
+  '/encoding-stack': 'VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack: the Lexicon, VCP-Lang and the Value Graph.',
   '/five-layers': 'The Five-Layer Model describes any organization as five layers, stacked bottom-up — from the raw material of the business to the surfaces where humans meet it.',
   '/interest-pipeline': 'The Interest Pipeline is the signal-to-interest progression that tracks where a real person is on their journey toward you — before there is ever a deal on the table.',
   '/language-of-value': 'The Language of Value is a paste-in pack that installs the reflex — notice the loaded word, reframe to value, say why — into any agent you run.',
