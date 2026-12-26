@@ -34,7 +34,7 @@ import { SiteOverlayRoot } from '@vf/site-kit/flyin';
 // read-only, and it records nothing about what anyone searched for.
 import { EcosystemSearchPanel } from '@vf/site-kit/search';
 import { SHELL_CONFIG } from '@/lib/shell-config';
-import { SITE } from '@/lib/site';
+import { SHARE_PICTURE, SITE } from '@/lib/site';
 import { FOR_AGENTS_PATH } from '@/lib/agent-paths';
 import { HEADER_BRAND_MARK, FOOTER_BRAND_MARK } from '@/components/VcpBrandMark';
 
@@ -69,13 +69,11 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: SITE.name,
     locale: 'en_US',
-    // Motif full-static plate. SoR @vf/brand assets/value-creation-protocol/vcp-og-home.png (public/og copy; regen on brand bump).
-    images: ['/og/vcp-og-home.png'],
+    images: [SHARE_PICTURE],
   },
   twitter: {
     card: 'summary_large_image',
-    // Motif full-static plate (same as openGraph; custom-share, not PAGE keyArt).
-    images: ['/og/vcp-og-home.png'],
+    images: [SHARE_PICTURE],
   },
 };
 

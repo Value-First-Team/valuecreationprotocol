@@ -4,6 +4,7 @@
   "outputDirectory": "out",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/og/vcp-og-home.png", "destination": "/og/vcp-share.png", "permanent": true },
     { "source": "/ai-native-shift", "destination": "/engagement", "permanent": true },
     { "source": "/manifestos", "destination": "/methodology#papers", "permanent": true },
     { "source": "/unified-views/customer", "destination": "https://valuefirstteam.com/language-of-value/unified-customer-view", "permanent": true },

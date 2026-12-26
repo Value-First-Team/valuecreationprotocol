@@ -1,0 +1,4 @@
+SoR: @vf/brand/assets/value-creation-protocol/vcp-og-home.png
+Pin: github:Value-First-Team/vf-brand#7ed42822c4d2723d981af7b4348c4ff287eff8d3
+Use: the site's share picture (SHARE_PICTURE in src/lib/site.ts): home, /privacy, /terms, and any page with none of its own.
+Regen: copy a new one here under a NEW file name, point SHARE_PICTURE at it, and forward the old address to it in vercel.json.

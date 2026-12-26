@@ -30,7 +30,7 @@
 // adds no layout of its own. The global shell above it (SiteShell, header, footer) is
 // @vf/site-kit, applied in app/layout.tsx.
 import type { Metadata } from 'next';
-import { SITE } from '@/lib/site';
+import { SHARE_PICTURE, SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 
 const LAST_UPDATED = '26 December 2026';
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   title: 'Privacy',
   description:
     'What valuecreationprotocol.com collects, what it does not, and the other companies involved. It has no accounts; some boxes send what you type to get an answer, and HubSpot tracking loads on every page.',
-  openGraph: { url: SITE.url + '/privacy', images: ['/og/og-default.jpg'] },
+  openGraph: { url: SITE.url + '/privacy', images: [SHARE_PICTURE] },
   alternates: { canonical: SITE.url + '/privacy' },
 };
 

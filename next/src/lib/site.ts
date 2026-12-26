@@ -22,6 +22,18 @@ export const SITE = {
 } as const;
 
 /**
+ * The site's share picture: the home page's, /privacy's, /terms's, and any page's without one of its own. Motif's, from
+ * @vf/brand (og-sources/vcp-share.SOURCE.txt). A new picture takes a new file name, because some apps keep an old one by its
+ * address.
+ */
+export const SHARE_PICTURE = {
+  url: '/og/vcp-share.png',
+  width: 1200,
+  height: 630,
+  alt: 'The Value Creation Protocol sits atop MCP and HCP: VCP for methodology, HCP for human context, MCP for capability.',
+};
+
+/**
  * The protocol's own version, as the banner, /protocol-stack and /terms state it. Ruled 2026-12-07 (MainBrain log.md
  * 2026-12-07T19:30Z): the version says the protocol's claims and reference are stable, and each encoding layer shows
  * its own version on its own page. The banner's words are the kit's (CONSTELLATION_PRESETS['vcp'] in @vf/site-kit);

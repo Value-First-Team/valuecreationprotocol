@@ -19,7 +19,7 @@
 // the h2/p/ul that stylesheet styles and adds no layout of its own. The global shell
 // above it (SiteShell, header, footer) is @vf/site-kit, applied in app/layout.tsx.
 import type { Metadata } from 'next';
-import { SITE, PROTOCOL_VERSION } from '@/lib/site';
+import { SHARE_PICTURE, SITE, PROTOCOL_VERSION } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 
 const LAST_UPDATED = '26 December 2026';
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: 'Terms',
   description:
     'Terms of use for valuecreationprotocol.com — what you may do with the published protocol, and what this site does and does not warrant.',
-  openGraph: { url: SITE.url + '/terms', images: ['/og/og-default.jpg'] },
+  openGraph: { url: SITE.url + '/terms', images: [SHARE_PICTURE] },
   alternates: { canonical: SITE.url + '/terms' },
 };
 
