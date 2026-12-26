@@ -4,6 +4,7 @@
  */
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { renderHubspotCvpReference } from '@/lib/markdown';
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   description:
     'HubSpot as the current best-fit implementation of a Customer Value Platform, the kind of platform the Value Creation Protocol runs on. Configuration over customization — the operating approach that lets VCP run on a commercial substrate without bespoke architecture.',
   openGraph: { url: SITE.url + '/hubspot-cvp', images: ['/og/og-hubspot-cvp.jpg'] },
-  alternates: { canonical: SITE.url + '/hubspot-cvp' },
+  alternates: addressesOf('/hubspot-cvp'),
 };
 
 export default function HubspotCvpPage() {

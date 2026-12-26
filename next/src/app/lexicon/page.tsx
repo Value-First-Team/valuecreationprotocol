@@ -16,6 +16,7 @@
 import type { Metadata } from 'next';
 import { TextLink } from '@vf/ui';
 import { SITE } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { SpecArchetype } from '@/components/SpecArchetype';
 import { renderCanonReference, STAGED_FILES } from '@/lib/markdown';
 import { dayMonthYear } from '@/lib/stack-layers';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   title: 'Value-First Lexicon',
   description: 'The Language of Value, in a form a business loads into its own records and its AI.',
   openGraph: { url: SITE.url + '/lexicon', images: ['/og/og-lexicon.jpg'] },
-  alternates: { canonical: SITE.url + '/lexicon' },
+  alternates: addressesOf('/lexicon'),
 };
 
 export default function LexiconPage() {

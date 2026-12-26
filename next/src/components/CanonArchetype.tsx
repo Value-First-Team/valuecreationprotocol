@@ -15,6 +15,7 @@
 import type { ReactNode } from 'react';
 import { TextLink } from '@vf/ui';
 import { SITE, getCrossCitation, peerIsLive } from '@/lib/site';
+import { plainTextRow } from '@/lib/plain-text';
 
 export interface SpecMetaItem {
   label: string;
@@ -82,6 +83,8 @@ export async function CanonArchetype({
   // verified by hand once (2026-05-12) and drifted: on the 2026-09-04 walk the
   // /beliefs peer answered 404 on the live page. The probe runs at build time, so a
   // static export never ships a dead "See also".
+  // Every page with a plain-text file links to it here, last.
+  const spec = [...specMeta, ...plainTextRow(path)];
   const peerUrl = peerCandidate && (await peerIsLive(peerCandidate)) ? peerCandidate : null;
 
   return (
@@ -106,9 +109,9 @@ export async function CanonArchetype({
             </>
           )}
           {openingList}
-          {specMeta.length > 0 && (
+          {spec.length > 0 && (
             <dl className="canon-spec">
-              {specMeta.map((row) => (
+              {spec.map((row) => (
                 <div className="canon-spec-row" key={row.label + row.value}>
                   <dt className="canon-spec-label">{row.label}</dt>
                   <dd className="canon-spec-value">

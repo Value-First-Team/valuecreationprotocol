@@ -23,6 +23,7 @@
 // shell, as /lexicon and /vcp-lang render theirs; nothing here is a control.
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { SpecArchetype } from '@/components/SpecArchetype';
 import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { renderCanonReference, renderStagedMarkdown, STAGED_FILES } from '@/lib/markdown';
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   title: 'Value Graph',
   description: PAGE_DESCRIPTIONS['/value-graph'],
   openGraph: { url: SITE.url + '/value-graph', images: ['/og/og-value-graph.jpg'] },
-  alternates: { canonical: SITE.url + '/value-graph' },
+  alternates: addressesOf('/value-graph'),
 };
 
 export default function ValueGraphPage() {

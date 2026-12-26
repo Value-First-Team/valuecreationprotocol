@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   title: 'Privacy',
   description:
     'What valuecreationprotocol.com collects, what it does not, and the other companies involved. It has no accounts; some boxes send what you type to get an answer, and HubSpot tracking loads on every page.',
-  openGraph: { url: SITE.url + '/privacy' },
+  openGraph: { url: SITE.url + '/privacy', images: ['/og/og-default.jpg'] },
   alternates: { canonical: SITE.url + '/privacy' },
 };
 

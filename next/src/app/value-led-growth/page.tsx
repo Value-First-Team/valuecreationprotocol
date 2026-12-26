@@ -8,6 +8,7 @@
 import type { Metadata } from 'next';
 import { stageAnchor, THREE_ORGS, UNIFIED_VIEWS, VALUE_PATH_STAGES } from '@vf/brand';
 import { METHODOLOGY_PAGES, SITE } from '@/lib/site';
+import { addressesOf } from '@/lib/plain-text';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { renderCanonReference, STAGED_FILES } from '@/lib/markdown';
 import { dayMonthYear } from '@/lib/stack-layers';
@@ -16,10 +17,11 @@ import { valueLedGrowth } from '@/lib/value-led-growth';
 const PATH = '/value-led-growth';
 
 export const metadata: Metadata = {
-  title: 'Value-Led Growth',
+  // The essay of the same name is /manifestos/value-led-growth; each title says which it is.
+  title: 'Value-Led Growth, the framework',
   description: METHODOLOGY_PAGES.find((p) => p.href === PATH)!.line,
   openGraph: { url: SITE.url + PATH, images: ['/og/og-value-led-growth.jpg'] },
-  alternates: { canonical: SITE.url + PATH },
+  alternates: addressesOf(PATH),
 };
 
 /** The names a component lists, each with the place on its own page that explains it. */
@@ -44,9 +46,9 @@ export default function ValueLedGrowthPage() {
 
   return (
     <CanonArchetype
-      eyebrow="Value-Led Growth"
-      title="What drives growth, not which team drives growth."
-      lead={vlg.lead}
+      eyebrow="Value-First framework"
+      title="Value-Led Growth"
+      lead={['What drives growth, not which team drives growth.', vlg.lead]}
       path={PATH}
       specMeta={[
         { label: 'Status', value: `v${reference.version} · canonical` },

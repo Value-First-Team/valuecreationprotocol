@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: 'Terms',
   description:
     'Terms of use for valuecreationprotocol.com — what you may do with the published protocol, and what this site does and does not warrant.',
-  openGraph: { url: SITE.url + '/terms' },
+  openGraph: { url: SITE.url + '/terms', images: ['/og/og-default.jpg'] },
   alternates: { canonical: SITE.url + '/terms' },
 };
 

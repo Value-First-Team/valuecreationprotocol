@@ -7,7 +7,10 @@
 import path from 'node:path';
 import { llmsTxt } from '@vf/recipes/sitemap';
 import { CANON_PAGE_FAMILIES } from '@vf/brand';
+import { agentRulesMarkdown } from '@vf/site-kit/agent-description';
 import { frameworkReferenceRecords } from '@vf/site-kit/framework';
+import { FOR_AGENTS_PATH } from '@/lib/agent-paths';
+import { describeForAgents } from '@/lib/for-agents';
 import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { FILE_LIST, METHODOLOGY_PAGES, SITE } from '@/lib/site';
 
@@ -59,7 +62,14 @@ export function GET() {
     baseUrl: 'https://valuecreationprotocol.com',
     siteName: 'Value Creation Protocol',
     titles: TITLES,
-    sections: [{ heading: 'Files for your AI', body: FILE_LIST.map((f) => `- [${f.name}](${SITE.url}${f.href})`).join('\n') }],
+    sections: [
+      {
+        heading: 'For AI agents',
+        body: `Who this site is for, how to start and how to cite it: ${SITE.url}${FOR_AGENTS_PATH}\n\n${agentRulesMarkdown(3, describeForAgents().may)}`,
+        placement: 'before-routes',
+      },
+      { heading: 'Files for your AI', body: FILE_LIST.map((f) => `- [${f.name}](${SITE.url}${f.href})`).join('\n') },
+    ],
   });
   return new Response(describe(body), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

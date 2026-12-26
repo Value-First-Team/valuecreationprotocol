@@ -8,7 +8,7 @@ import { ManifestoArchetype } from '@/components/ManifestoArchetype';
 import { renderStagedMarkdown, stripFirstH1, STAGED_FILES } from '@/lib/markdown';
 
 export const metadata: Metadata = {
-  title: 'Value-Led Growth',
+  title: 'Value-Led Growth manifesto',
   description:
     'Organizational complexity has become the product. A manifesto for the transformation that turns capability, context, and intent into value created — for customers, for teams, for the business.',
   openGraph: {
