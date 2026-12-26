@@ -931,7 +931,7 @@ Revert target: `dpl_8dk6Vd3XJREaanffXAWaWbCwiPf7` (`18b9bbd`), the production de
 - **The menu says "Papers"** and goes to a section on `/methodology`. The cards there hold their full height from the first paint: they grew by 2,330px as the page started, so the link landed short.
 - **The protocol stack is redrawn** on `/protocol-stack` and `/positioning`: MCP at the bottom, then HCP, VCP on top.
 - **Words:** VCP is no longer called a peer of MCP and HCP, the retired program is gone, and `/hubspot-cvp` prints version 1.2 of its reference where it had 1.1.
-- **Packages:** engine 1.25.0, brand 1.7.1, site-kit 1.25.7, value-path-core 1.2.3, recipes 1.14.4, ui 1.0.1.
+- **Packages:** engine 1.25.0, brand 1.7.2, site-kit 1.25.8, value-path-core 1.2.3, recipes 1.14.4, ui 1.0.1.
 
 **Not in this release, waiting for Chris:** the whole Protocol in one file, "Give this to your AI" and the blank CARE record (branch `showcase/one-file`).
 

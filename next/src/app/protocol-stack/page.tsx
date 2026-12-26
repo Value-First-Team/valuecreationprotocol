@@ -127,9 +127,7 @@ export default function ProtocolStackPage() {
           ))}
         </ul>
 
-        <div className="hub-figure">
-          <ProtocolStack titleAs="p" />
-        </div>
+        <ProtocolStack titleAs="p" className="hub-figure" />
       </HubArchetype>
     </>
   );

@@ -22,8 +22,7 @@
  */
 import type { BrandMark } from '@vf/site-kit';
 
-/** Header lockup: compact gem + wordmark, on two lines on a narrow phone. The shell's home link does not shrink, so one line
- *  there pushed the menu button past the edge at 360px. */
+/** Header lockup: compact gem + wordmark, one line where there is room. The shell lets a typed name wrap on a phone (1.25.8). */
 export const HEADER_BRAND_MARK: BrandMark = {
   alt: 'Value Creation Protocol',
   node: (
@@ -37,7 +36,7 @@ export const HEADER_BRAND_MARK: BrandMark = {
         loading="eager"
       />
       <span
-        className="max-w-[7.5rem] min-[424px]:max-w-none font-[var(--vcp-font-display)] text-[1.0625rem] font-medium leading-none tracking-[-0.005em] text-[hsl(var(--vf-text))]"
+        className="font-[var(--vcp-font-display)] text-[1.0625rem] font-medium leading-none tracking-[-0.005em] text-[hsl(var(--vf-text))]"
       >
         Value Creation Protocol
       </span>
