@@ -77,6 +77,12 @@
     max-width: 56ch;
     font-variation-settings: "opsz" 22;
   }
+  .canon-lead a {
+    color: var(--vcp-teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dark .canon-lead a { color: var(--vcp-d-teal); }
 
   /* The list a framework page opens with (components/OpeningList.tsx): the version line, then every item by name with
      its one line. One column on a phone, name beside line from 768px; CARE's four are peers, so they stand two by two. */
