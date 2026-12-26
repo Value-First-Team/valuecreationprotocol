@@ -875,3 +875,15 @@ Revert target: `dpl_DWsfwXzWKoVABJjrkecTvS8e7WiT` (`d533fc7`), the production de
 **What someone types into a question box here stays out of HubSpot.** On `/beliefs`, `/twelve-traps` and `/value-path`, HubSpot's tracking code tried to keep a copy of the answer when it held an email address. It has kept none so far (Broadcast read all its copies). The three boxes now tell it not to (`@vf/brand` 0.246.1, this site's own line). The answers come from the same place as before, and nothing on the pages looks different.
 
 Revert target: `dpl_Fuoh2pPq8ecx9kgjjRa1bz5wpNV7` (`7bddbe2`), the production deployment serving before this push.
+
+## 2026-12-25 — deploy 2b26e8b
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `2b26e8b`
+**Owner:** showcase
+
+**This site is again the main public source for the Value Creation Protocol** (Chris, 25 December). `/beliefs`, `/twelve-traps`, `/realities`, `/value-path`, `/five-layers`, `/three-orgs`, `/unified-views` and `/language-of-value` each name their own address as the main one, and are back in the sitemap. This reverses `8900307` and `c4e9de6` for these eight pages. `/what-is-value-first` still names valuefirstteam.com's page. Their share addresses, structured data and places in `/llms.txt` already named this site. No word on any page changes.
+
+**Checked before release:** all 41 pages and files compared with the live site; only those eight main-page lines and the sitemap differ.
+
+Revert target: `dpl_3wkTmUzmhiyU3XmG9s1BEWE9Z8mS` (`06c242e`), the production deployment serving before this push.
