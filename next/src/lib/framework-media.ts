@@ -19,7 +19,7 @@ import {
   type FrameworkLinksRead,
   type FrameworkMedia,
 } from '@vf/brand';
-import { aboutPages, aboutWork, AboutWorkError } from '@vf/site-kit/search/about-work';
+import { aboutPages, aboutWork } from '@vf/site-kit/search/about-work';
 
 /**
  * ONE READ PER BUILD, NEVER LAST BUILD'S. Next keeps a build's fetches in its
@@ -32,34 +32,37 @@ const BUILD_READ = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_CO
 const linksPromises = new Map<FrameworkKey, Promise<FrameworkLinksRead>>();
 
 /**
- * ONE READ AT A TIME, AND A RATE LIMIT WAITED OUT. The home page and /methodology ask for
- * every framework at once, so five frameworks on HubSpot meant five door reads in flight
- * together, about thirty addresses, and HubSpot's search answered "too many requests":
- * the door passed that on (502, `rate_limited`) and the build stopped (2026-11-25,
- * dpl_Fn1mr2zwebSeSHKFHjSYpVE2vyhz). So this build's reads queue behind each other, and a
- * read the door answers `rate_limited` is asked again after a pause, three more times at
- * most. Nothing else is retried: a refused, blind or partial read still fails the build at
- * once, and a rate limit that outlasts the retries fails it too. The door never stores a
- * 502 (`no-store`) and Next keeps only a 200, so each retry is a fresh read.
+ * ONE READ AT A TIME, AND A BUSY HUBSPOT WAITED OUT. The home page and /methodology ask for every framework at once, and
+ * HubSpot's search answers "too many requests" when reads arrive together; the door passes that on as a 502. So this build's
+ * reads queue behind each other, and a 502 is asked again after 2, 5, 10 and 15 seconds, except where the door says it read
+ * HubSpot and could not see its control link, which waiting does not change. One that outlasts the waits fails the build.
+ *
+ * THE WAITING HAPPENS INSIDE THE REQUEST. The kit keeps one answer for each address in a build, a refusal included, so asking
+ * `aboutWork` again reads the same refusal back (the preview build of 1d510fb stopped on /care that way, 26 December 2026).
+ * The signal keeps Next from answering a repeated request from memory while a page renders.
  */
-const RATE_LIMIT_WAITS_MS = [2000, 5000, 10000] as const;
+const BUSY_WAITS_MS = [2000, 5000, 10000, 15000] as const;
 let readQueue: Promise<unknown> = Promise.resolve();
 
+const patientFetch: typeof fetch = async (input, init) => {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(input, attempt === 0 ? init : { ...init, signal: new AbortController().signal });
+    const wait = BUSY_WAITS_MS[attempt];
+    if (res.status !== 502 || wait === undefined) return res;
+    const refusal = (await res.clone().json().catch(() => null)) as { failure?: { code?: string } } | null;
+    if (refusal?.failure?.code === 'control_failed') return res;
+    console.warn(`framework-media: HubSpot was busy (try ${attempt + 1}); asking again in ${wait} ms`);
+    await new Promise((r) => setTimeout(r, wait));
+  }
+};
+
+/** The frameworks the door holds no page for. */
 const ASKED_PLAINLY: ReadonlySet<FrameworkKey> = new Set<FrameworkKey>(['care', 'value-loop', 'interest-pipeline']);
 
 async function readAbout(framework: FrameworkKey): Promise<FrameworkLinksRead> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      const addresses = frameworkLinkAddresses(framework);
-      const init = { cache: 'force-cache', headers: { 'x-vf-build-read': BUILD_READ } } as const;
-      return ASKED_PLAINLY.has(framework) ? (await aboutWork(addresses, { init })).read : await aboutPages(addresses, { init });
-    } catch (e) {
-      const wait = RATE_LIMIT_WAITS_MS[attempt];
-      if (!(e instanceof AboutWorkError) || e.code !== 'rate_limited' || wait === undefined) throw e;
-      console.warn(`framework-media: the door answered rate_limited for ${framework}; asking again in ${wait} ms`);
-      await new Promise((r) => setTimeout(r, wait));
-    }
-  }
+  const addresses = frameworkLinkAddresses(framework);
+  const options = { fetch: patientFetch, init: { cache: 'force-cache', headers: { 'x-vf-build-read': BUILD_READ } } } as const;
+  return ASKED_PLAINLY.has(framework) ? (await aboutWork(addresses, options)).read : aboutPages(addresses, options);
 }
 
 /** What HubSpot says is published about `framework` and its parts; throws (failing the build) on anything short of a whole read. */
