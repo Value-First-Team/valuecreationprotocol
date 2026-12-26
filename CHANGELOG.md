@@ -978,10 +978,10 @@ Revert target: `dpl_5XeRxppLtyvTWbCoFdNbWsLnCzUq` (`67649a9`), the production de
 
 Revert target: `dpl_BFqQYUHut4RPf1ZBgxYNkA2JkuCJ` (`8a96a46`), the production deployment serving before this push.
 
-## 2026-12-26 — deploy 01f81dd
+## 2026-12-26 — deploy d72889e
 **Breaking:** No.
 **Consumer action:** None.
-**Commit:** `01f81dd`
+**Commit:** `d72889e`
 **Owner:** showcase (for V; words by Baldwin, the CARE record checked by Oracle)
 
 **HELD: not released. It waits for Chris's answer on the Protocol's own reference.** The branch is `showcase/one-file`, on top of the release above.
