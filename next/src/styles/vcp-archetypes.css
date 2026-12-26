@@ -1892,6 +1892,11 @@
     margin: 0 0 2.25rem;
     max-width: 100%;
   }
+  /* THE SITE'S NAME GIVES WAY BEFORE THE HEADER DOES. The full menu starts at 1024px, and up to about 1120 the header ran
+     past the screen and took the light switch with it. @vf/site-kit 1.25.8 lets a typed name take a second line only below
+     640; here it may at every width, as it did before step 2. Goes when the kit does it. */
+  [data-vf-site-header] a[aria-label="Value Creation Protocol"] { flex-shrink: 1; }
+
   /* THE FIVE-LAYER FIGURE ON A NARROW SCREEN. The one @vf/brand's module draws is a fixed 1520px picture shrunk to fit, so
      on a phone nobody can read it. Below 1024px FrameworkRoute's FiveLayerModel stands in its place. Both rules go when
      the package draws a figure that reads at every width. */
