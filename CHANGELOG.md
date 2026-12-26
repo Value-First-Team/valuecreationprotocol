@@ -1070,3 +1070,17 @@ Revert target: `dpl_3rMMW52EPatMUBLiw3x8MjrtLuAi` (`878dfc8`), the four-entry re
 - **The three layer pages:** "Encoding stack overview" is easier to press on a phone. It looks the same.
 
 Revert target: `dpl_7mKo5R5yp785uy5wzqwziGwfnUE7` (`be6f2a0`), the production deployment serving before this push.
+
+## 2026-12-26 — deploy 26ab5c0
+**Breaking:** No.
+**Consumer action:** None. Every address is the same.
+**Commit:** `26ab5c0`
+**Owner:** showcase (for V; found by Lookout)
+
+**Every `.md` file on the site is sent as plain text.** Google's Gemini could not open them as `text/markdown`, and opens a `.md` file sent as `text/plain`. `vercel.json` sets the type for all of them, `/language-of-value.md` included. Each page's head and `/.well-known/api-catalog` now name the same type.
+
+- **The home page's head** names `/value-creation-protocol.md`, the whole Protocol in one file.
+- **`/give-this-to-your-ai`** has structured data: its three steps for loading the file, and the file itself.
+- No word a visitor sees changed.
+
+Revert target: `dpl_ATxmtXyjPvJrdsFgVKtwAqs7Zris` (`90969d9`), the entry above, live since 26 December 2026. To go back past both: `dpl_7mKo5R5yp785uy5wzqwziGwfnUE7` (`be6f2a0`).
