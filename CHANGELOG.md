@@ -1008,3 +1008,20 @@ Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production de
 - **`/care/first-record.md`:** a blank CARE record. The build stops if CARE moves past 1.7, the version it was checked against.
 
 Revert target: the entry above. Set the deployment's id here on release.
+
+## 2026-12-26 — deploy 5da89b2
+**Breaking:** No.
+**Consumer action:** None.
+**Commit:** `5da89b2`
+**Owner:** showcase (for V; words by Baldwin, approved by Chris)
+
+**HELD: not released. It goes out with the entry above.** The branch is `showcase/one-file`.
+
+**The home page says what the Protocol is before anything else.**
+
+- **The opening:** the Protocol's name, now a heading a visitor sees, its definition, what that means in plain words, that it's open, and two buttons: "Give this to your AI" and "See every framework". The film follows, unchanged. **This reverses a ruling:** on 13 November 2026 Chris chose nothing above the film; on 26 December he approved these words above it.
+- **The twelve framework cards are off the home page.** They are all on `/methodology`, one press away. **This reverses a ruling:** on 12 November 2026 Chris chose the cards here; on 26 December he took them off.
+- **The version on a phone:** "Version 1.0" stands under the heading, where the banner that carries it is hidden. It reads the one version the site already sets.
+- From "The Stack" down, every word is as it was. So are the title, the description, the share picture and the structured data.
+
+Revert target: the entry above. Set the deployment's id here on release.
