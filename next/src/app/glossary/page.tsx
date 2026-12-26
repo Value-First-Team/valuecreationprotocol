@@ -11,7 +11,8 @@ import { SITE } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
 import { frameworkDefinedTerms } from '@vf/site-kit/framework';
-import { getTraps, getValuePathStages, getUnifiedGoals } from '@/lib/sanity/canon';
+import { COMPLEXITY_TRAPS } from '@vf/brand';
+import { getValuePathStages, getUnifiedGoals } from '@/lib/sanity/canon';
 import { LEXICON, VCP_LANG, VALUE_GRAPH } from '@/lib/stack-layers';
 
 export const metadata: Metadata = {
@@ -107,8 +108,7 @@ type GlossarySection = {
 };
 
 export default async function GlossaryPage() {
-  const [traps, stages, unifiedGoals] = await Promise.all([
-    getTraps(),
+  const [stages, unifiedGoals] = await Promise.all([
     getValuePathStages(),
     getUnifiedGoals(),
   ]);
@@ -145,11 +145,10 @@ export default async function GlossaryPage() {
     {
       id: 'traps',
       title: 'Twelve Complexity Traps',
-      entries: traps.map((t) => ({
-        term: t.name,
-        def: 'A pattern that derails value creation. See Trap canon page.',
-        link: `/twelve-traps#${t.slug?.current ?? ''}`,
-      })),
+      // Each trap's own definition, from the derived copy of canon /twelve-traps draws; its card there is anchored `trap-<slug>`.
+      entries: [...COMPLEXITY_TRAPS]
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((t) => ({ term: t.name, def: t.meaning, link: `/twelve-traps#trap-${t.slug}` })),
     },
   ];
 

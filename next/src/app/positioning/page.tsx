@@ -6,7 +6,7 @@
 import type { Metadata } from 'next';
 import { SITE, PROTOCOL_PEERS } from '@/lib/site';
 import { ManifestoArchetype } from '@/components/ManifestoArchetype';
-import { renderStagedMarkdown, stripFirstH1, STAGED_FILES } from '@/lib/markdown';
+import { renderPositioningPaper } from '@/lib/markdown';
 import { getCanonDoc } from '@/lib/sanity/canon';
 
 export const metadata: Metadata = {
@@ -18,8 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PositioningPage() {
-  const { html: rawHtml } = renderStagedMarkdown(STAGED_FILES.positioning);
-  const html = stripFirstH1(rawHtml);
+  const html = renderPositioningPaper();
   const meta = await getCanonDoc('vcp-positioning-paper');
 
   let eyebrowDate: string | undefined;

@@ -63,43 +63,6 @@ export async function getCanonDocs(ids: string[]): Promise<CanonDocMeta[]> {
 }
 
 /**
- * Get all 12 Twelve Traps records, ordered alphabetically by name.
- *
- * Sanity carries rich structured fields per trap — `tagline` is the one-line
- * definition, `oneLineDefinition` is a slightly longer canonical sentence,
- * `headline` is the "When X meets Y" framing, `subheadline` is the long-form
- * diagnostic paragraph, `keySymptoms[]` is the recognition list, `theAlternative`
- * is the inverted operating habit, `valueFirstAlternative` is the Reality name.
- */
-export async function getTraps() {
-  const result = await sanityQuery<
-    Array<{
-      _id: string;
-      name: string;
-      slug: { current: string };
-      assessmentPath?: string;
-      category?: string;
-      tagline?: string;
-      oneLineDefinition?: string;
-      headline?: string;
-      subheadline?: string;
-      keySymptoms?: string[];
-      theAlternative?: string;
-      valueFirstAlternative?: string;
-      body?: unknown;
-    }>
-  >(
-    `*[_type == "trap"] | order(name asc){
-      _id, name, slug, assessmentPath, category,
-      tagline, oneLineDefinition, headline, subheadline,
-      keySymptoms, theAlternative, valueFirstAlternative,
-      body
-    }`
-  );
-  return result ?? [];
-}
-
-/**
  * Get all 8 Value Path stages, ordered by stage number.
  */
 export async function getValuePathStages() {

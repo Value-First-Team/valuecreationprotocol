@@ -196,6 +196,27 @@ export function stripFirstH1(html: string): string {
   return html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, '');
 }
 
+/**
+ * The positioning paper as a reader sees it: from its first section on. The reference opens with a title and three notes
+ * to the team (Purpose, Audience, Usage) that stay in the reference; the page prints its own title. The build stops if
+ * the opening is no longer those notes, so a cut never takes a paragraph of the paper with it.
+ */
+export function renderPositioningPaper(): string {
+  const master = STAGED_MASTERS[STAGED_FILES.positioning];
+  const raw = readSnapshot(master);
+  const start = raw?.search(/^## /m) ?? -1;
+  if (!raw || start < 0) throw new Error(`[markdown] ${master}: no paper, or no first section.`);
+  const notes = raw
+    .slice(0, start)
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && l !== '---');
+  const known = [/^# /, /^\*A Positioning Paper\*$/, /^\*\*Purpose:\*\*/, /^\*\*Audience:\*\*/, /^\*\*Usage:\*\*/];
+  const other = notes.find((l) => !known.some((k) => k.test(l)));
+  if (other) throw new Error(`[markdown] ${master}: the opening holds a line this page does not know: "${other.slice(0, 80)}".`);
+  return renderMarkdown(raw.slice(start), master);
+}
+
 /** Map of well-known canon docs → staged filename. */
 export const STAGED_FILES = {
   vcpCanonicalReference: 'vcp-canonical-reference.md',

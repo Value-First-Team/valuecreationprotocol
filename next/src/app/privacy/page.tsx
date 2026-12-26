@@ -18,9 +18,10 @@
  *     exists anywhere in this repo, so the notice must not imply one.
  *   - Google Fonts from Google's origins  → app/layout.tsx <link> preconnect + stylesheet.
  *   - localStorage 'vf-theme'             → app/layout.tsx FOUC-free theme init script.
- *   - Zero forms/inputs/booking embeds    → no <form>, <input>, <textarea>, hbspt, or
- *     meetings.hubspot embed exists in src/. Do not add a "what you submit" section
- *     unless that changes.
+ *   - Three question boxes               → @vf/brand's framework modules on /beliefs, /twelve-traps and
+ *     /value-path, posting to valuefirststudios.com/api/compass/* (@vf/site-kit COMPASS_SERVICES), which asks
+ *     Google's Gemini and keeps no copy (that repo's api/compass/_shared.ts).
+ *   - Search                              → app/layout.tsx SEARCH_ENDPOINT, valuefirststudios.com/api/search.
  */
 // hand-roll-exempt: legal prose, rendered through this site's shared canon shell —
 // CanonArchetype (hero + body + implementer band) wrapping a .canon-prose block from
@@ -32,12 +33,12 @@ import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 
-const LAST_UPDATED = '9 August 2026';
+const LAST_UPDATED = '25 December 2026';
 
 export const metadata: Metadata = {
   title: 'Privacy',
   description:
-    'What valuecreationprotocol.com collects, what it does not, and the third parties involved. This site runs no forms and no accounts; it does load HubSpot tracking on every page.',
+    'What valuecreationprotocol.com collects, what it does not, and the other companies involved. It has no accounts; some boxes send what you type to get an answer, and HubSpot tracking loads on every page.',
   openGraph: { url: SITE.url + '/privacy' },
   alternates: { canonical: SITE.url + '/privacy' },
 };
@@ -47,7 +48,7 @@ export default function PrivacyPage() {
     <CanonArchetype
       eyebrow="LEGAL"
       title="Privacy"
-      lead="This site publishes a protocol. It has no accounts, no forms, and nothing to sign up for — but it does load HubSpot's tracking script on every page, and that is worth saying plainly rather than burying."
+      lead="This site publishes a protocol. It has no accounts and nothing to sign up for. It has a few boxes that answer what you type, and it loads HubSpot's tracking script on every page."
       path="/privacy"
       specMeta={[
         { label: 'Covers', value: 'valuecreationprotocol.com' },
@@ -64,13 +65,20 @@ export default function PrivacyPage() {
           text itself carries no data practices at all.
         </p>
 
-        <h2>What this site does not collect</h2>
+        <h2>What you type here</h2>
         <p>
-          There is nothing here to fill in. This site has no contact form, no newsletter signup, no
-          booking scheduler, no comment field, no search box that reaches a server, no user accounts,
-          no login, no checkout, and no AI chat widget. No page asks you for your name or your email
-          address, so none is collected from you directly. If that ever changes, this notice has to
-          change before the new surface goes live.
+          <strong>Boxes that answer you.</strong> The boxes on the Five Core Beliefs, Complexity
+          Traps and Value Path pages send what you type to our service on valuefirststudios.com, which
+          passes it to Google&apos;s Gemini to write the answer. We don&apos;t store it. Under
+          Google&apos;s paid API terms, Gemini doesn&apos;t use what you type to improve its products,
+          and keeps it up to 55 days to prevent misuse. Leave out anything you don&apos;t want to send.
+        </p>
+        <p>
+          <strong>Search.</strong> What you search for is sent to our search on valuefirststudios.com
+          and isn&apos;t recorded.
+        </p>
+        <p>
+          Nothing here asks for your name or email address. There is no sign-up, booking or checkout.
         </p>
 
         <h2>What is collected automatically</h2>
@@ -91,6 +99,10 @@ export default function PrivacyPage() {
           Fonts (fonts.googleapis.com and fonts.gstatic.com). Your browser contacts Google&apos;s
           servers to fetch them, which means Google receives your IP address and standard request
           headers as part of serving the files.
+        </p>
+        <p>
+          <strong>Films and pictures.</strong> Some are served by HubSpot, Mux and Sanity, which receive
+          your IP address when they send them.
         </p>
         <p>
           <strong>Hosting logs.</strong> This site is hosted on Vercel, which serves the pages and
@@ -117,7 +129,7 @@ export default function PrivacyPage() {
         <p>
           This site sets no cookies of its own. The cookies you will find are HubSpot&apos;s, set by
           the tracking script described above. Because nothing on this site depends on them — there
-          is no login to stay signed in to and no form to remember — you can block or delete them and
+          is no login to stay signed in to — you can block or delete them and
           every page here will work exactly as before. Most browsers can block third-party cookies or
           clear them per site; a tracker-blocking extension will also stop the script outright, with
           no effect on your ability to read the protocol.
@@ -175,9 +187,8 @@ export default function PrivacyPage() {
           <a href="mailto:chris.carolan@valuefirstteam.com">chris.carolan@valuefirstteam.com</a>
         </p>
         <p>
-          This notice is governed by the laws of the State of Texas. It is prepared for attorney
-          review and is not legal advice; it describes this site&apos;s actual behavior as of the
-          date above.
+          This notice is governed by the laws of the State of Texas. It describes how this
+          site works as of the date above.
         </p>
       </div>
     </CanonArchetype>

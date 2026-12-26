@@ -7,7 +7,7 @@ import type { Metadata } from 'next';
 import { SITE } from '@/lib/site';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { getValueLedGrowth } from '@/lib/sanity/canon';
-import { THREE_ORGS } from '@vf/brand';
+import { THREE_ORGS, UNIFIED_VIEWS } from '@vf/brand';
 
 /**
  * A Sanity org record's name → the anchor the /three-orgs module renders for that
@@ -19,6 +19,12 @@ import { THREE_ORGS } from '@vf/brand';
 function orgAnchor(name: string): string {
   const org = THREE_ORGS.find((o) => o.name === name);
   return org ? `#org-${org.id}` : '';
+}
+
+/** The same join for a view: /unified-views anchors its cards `view-<order>`. An unmatched record links to the page. */
+function viewAnchor(name: string): string {
+  const view = UNIFIED_VIEWS.find((v) => v.name === name);
+  return view ? `#view-${view.order}` : '';
 }
 
 export const metadata: Metadata = {
@@ -158,7 +164,7 @@ export default async function ValueLedGrowthPage() {
                   <ul className="canon-record-tags">
                     {vlg.componentWhat.views.map((v) => (
                       <li key={v._id}>
-                        <a href={`/unified-views#${v.slug?.current ?? ''}`} className="canon-record-tag">
+                        <a href={`/unified-views${viewAnchor(v.name)}`} className="canon-record-tag">
                           <span className="canon-record-tag-label">view</span>
                           {v.name}
                         </a>

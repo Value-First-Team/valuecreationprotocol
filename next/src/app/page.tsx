@@ -111,7 +111,7 @@ const IMPLEMENTATIONS = [
   {
     name: 'The AI-Native Shift',
     operator: 'Value-First Team',
-    desc: 'A daily show and transformation program for business leaders making the shift from industrial-age defaults to AI-native operations. Built on VCP; reciprocal framework reference at ainativeshift.com/framework/vcp.',
+    desc: 'A daily show and transformation program for business leaders making the shift from industrial-age defaults to AI-native operations. Built on VCP; reciprocal framework reference at ainativeshift.com/vcp.',
     handoff: '/ai-native-shift',
     external: 'https://ainativeshift.com',
     status: 'Canonical',
