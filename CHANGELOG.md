@@ -984,7 +984,7 @@ Revert target: `dpl_BFqQYUHut4RPf1ZBgxYNkA2JkuCJ` (`8a96a46`), the production de
 **Commit:** `6fb573e`
 **Owner:** showcase (for V; packages by Motif)
 
-**Not released yet.** It goes out in one release with what Chris approves: the home page's opening and cards, the Protocol's reference, the single file and "Give this to your AI". The branch is `showcase/next-release`.
+Released together with the three entries below, on Chris's "Yes to all 5" of 26 December 2026.
 
 - **Packages:** brand 1.7.2 to 1.8.0, recipes 1.14.4 to 1.14.5, site-kit 1.27.0 to 1.27.1. The other three stay.
 - **Cards:** every trap's card says "The" on its face, on `/twelve-traps`, `/realities` and `/language-of-value`.
@@ -1000,14 +1000,14 @@ Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production de
 **Commit:** `58ed2d6`
 **Owner:** showcase (for V; words by Baldwin, the CARE record checked by Oracle)
 
-**HELD: not released. It waits for Chris's answer on the Protocol's own reference.** The branch is `showcase/one-file`, on top of the release above.
+Released with the entry above. It waited for Chris's answer on the Protocol's own reference, and he approved it on 26 December 2026.
 
 - **`/value-creation-protocol.md`:** the whole Protocol in one file. It opens with one line for the assistant that reads it.
 - **`/give-this-to-your-ai`:** how to load the file, and one question to check it worked. `/engagement` and `/sitemap` link to it, and `/llms.txt` lists the files.
-- **`/encoding-stack`** says "the Lexicon, VCP-Lang and the Value Graph", without the May labels, in Oracle's words. So do its search description, its entry on `/glossary` and its rows on `/sitemap`. They go live with the Protocol's reference.
+- **`/encoding-stack`** says "the Lexicon, VCP-Lang and the Value Graph", without the May labels, in Oracle's words. So do its search description, its entry on `/glossary` and its rows on `/sitemap`. They match the Protocol's reference at 1.3, in the last entry of this release.
 - **`/care/first-record.md`:** a blank CARE record. The build stops if CARE moves past 1.7, the version it was checked against.
 
-Revert target: the entry above. Set the deployment's id here on release.
+Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production deployment serving before this release.
 
 ## 2026-12-26 — deploy 5da89b2
 **Breaking:** No.
@@ -1015,7 +1015,7 @@ Revert target: the entry above. Set the deployment's id here on release.
 **Commit:** `5da89b2`
 **Owner:** showcase (for V; words by Baldwin, approved by Chris)
 
-**HELD: not released. It goes out with the entry above.** The branch is `showcase/one-file`.
+Released with the entries above, on the same answer from Chris.
 
 **The home page says what the Protocol is before anything else.**
 
@@ -1024,4 +1024,21 @@ Revert target: the entry above. Set the deployment's id here on release.
 - **The version on a phone:** "Version 1.0" stands under the heading, where the banner that carries it is hidden. It reads the one version the site already sets.
 - From "The Stack" down, every word is as it was. So are the title, the description, the share picture and the structured data.
 
-Revert target: the entry above. Set the deployment's id here on release.
+Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production deployment serving before this release.
+
+## 2026-12-26 — deploy 9447ecf
+**Breaking:** No.
+**Consumer action:** None.
+**Commit:** `9447ecf`
+**Owner:** showcase (for V; canon by Oracle, packages by Motif, approved by Chris)
+
+**The Protocol's reference and HubSpot's reference are both at 1.3.** This is the last of the four entries in this release.
+
+- **The Protocol's reference,** in `/value-creation-protocol.md`: the line "VCP is not finished" is gone, and the three layers are described as their own references describe them.
+- **HubSpot's reference,** on `/hubspot-cvp` and in `/hubspot-cvp.md`: "Signal" is off the list of HubSpot's own objects, and two quotes name Chris.
+- **`/three-orgs/reference`** quotes the Protocol's reference as it now reads.
+- **Packages:** value-path-core 1.2.3 to 1.2.4, brand 1.8.0 to 1.8.1. The other four stay.
+
+**This release reverses two of Chris's earlier choices, both on his answer of 26 December 2026:** nothing above the film on the home page (13 November 2026), and the framework cards on the home page (12 November 2026).
+
+Revert target: `dpl_2j3ux99z3H3NV3shwnWbdBznMwwy` (`2d8aca1`), the production deployment serving before this release.
