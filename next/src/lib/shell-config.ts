@@ -29,8 +29,8 @@
  * calibrated against a deliberately wrong preset first (7 of 7 differ) so the
  * zero means something.
  *
- * When the chrome changes, change the PRESET in the kit and repin — that is now
- * the one edit, and it is why this file no longer holds a copy that can drift.
+ * When the chrome changes, change the PRESET in the kit and repin. The settings this
+ * site lays over it are the ones at the foot of this file, and nothing else.
  *
  * This module stays as the site's stable import point (SiteShell in
  * src/app/layout.tsx imports SHELL_CONFIG from here).
@@ -70,5 +70,22 @@ if (!bannerLabel.endsWith(`· v${PROTOCOL_VERSION}`)) {
   );
 }
 
+/**
+ * THE FOOTER'S LINKS (26 December 2026). The preset's columns, with this site's two settings over them:
+ * /the-protocol follows the home link in "The protocol", under the page's own title; and Office Hours is off, because
+ * the program ended on 14 December 2026. Each does nothing once the preset says the same, so a later repin is safe.
+ */
+const PROTOCOL_PAGE = { label: 'What the Value Creation Protocol is', href: '/the-protocol' };
+
+const footerColumns = preset.shellConfig.footerColumns.map((column) => {
+  const items = column.items.filter((item) => item.label !== 'Office Hours');
+  if (column.id !== 'protocol' || items.some((item) => item.href === PROTOCOL_PAGE.href)) return { ...column, items };
+  return { ...column, items: [...items.slice(0, 1), PROTOCOL_PAGE, ...items.slice(1)] };
+});
+
+if (!footerColumns.some((column) => column.items.some((item) => item.href === PROTOCOL_PAGE.href))) {
+  throw new Error("CONSTELLATION_PRESETS['vcp'] has no 'protocol' footer column, so the footer would lose its link to /the-protocol.");
+}
+
 /** The search box keeps to its icon until 1280px: from 1024 the full menu leaves its words no room (Motif, 26 December 2026). */
-export const SHELL_CONFIG: SiteShellConfig = { ...preset.shellConfig, searchWordsFrom: 'xl' };
+export const SHELL_CONFIG: SiteShellConfig = { ...preset.shellConfig, footerColumns, searchWordsFrom: 'xl' };

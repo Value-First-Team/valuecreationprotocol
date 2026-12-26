@@ -57,8 +57,8 @@ export default function GiveThisToYourAiPage() {
           </strong>
         </p>
         <p>
-          If you only take one thing, take this. New to the Protocol? Read{' '}
-          <a href="/the-protocol">what the Value Creation Protocol is</a> first.
+          If you only take one thing, take this. New to the Protocol? Start with{' '}
+          <a href="/the-protocol">what it is</a>.
         </p>
         <p>
           <strong>And if you want it to talk this way as you work:</strong> add{' '}

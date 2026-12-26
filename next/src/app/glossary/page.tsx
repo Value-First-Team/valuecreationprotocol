@@ -25,7 +25,7 @@ const PROTOCOL_TERMS: Array<{ term: string; def: string; link?: string }> = [
   {
     term: 'Value Creation Protocol (VCP)',
     def: 'The protocol identity of the Value-First methodology — the methodology expressed in a form that machine systems can parse, declare, and execute without regressing to industrial-age defaults. Sits atop MCP and HCP in the AI-native protocol stack.',
-    link: '/positioning',
+    link: '/the-protocol',
   },
   {
     term: 'Model Context Protocol (MCP)',
