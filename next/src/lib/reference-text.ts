@@ -79,8 +79,13 @@ function referenceText(ref: Reference): string {
     // Two references written in place carry a second line of title ("Single Source of Truth", "Canonical Reference").
     .replace(/^\s*## (?:Single Source of Truth|Canonical Reference)[ \t]*\n/, '')
     .replace(/^\*\*(?:Owner|Governance):\*\*.*\n/gm, '')
-    // A header line that tells the document's history (two of them do) is ours; a plain date stays.
-    .replace(/^\*\*Effective Date:\*\*(?!\s*\w+ \d+, \d{4}\s*$).*\n/m, '')
+    // A plain date stays. A header line that tells the document's history (two of them do) is ours, and leaves only the date it
+    // gives this version.
+    .replace(/^\*\*Effective Date:\*\*(.*)\n/m, (line, told: string) => {
+      if (/^\s*\w+ \d+, \d{4}\s*$/.test(told)) return line;
+      const own = [...told.matchAll(/(\w+ \d+, \d{4}) \(v([\d.]+)\)/g)].find((m) => m[2] === version)?.[1];
+      return own ? `**Effective Date:** ${own}\n` : '';
+    })
     .replace(/\n{3,}/g, '\n\n')
     .replace(/(?:\n+---)+\s*$/, '')
     .trim();
