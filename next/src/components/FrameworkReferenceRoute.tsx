@@ -11,6 +11,7 @@
  *
  * All twelve frameworks print here (25 December 2026); TEACH moved over from a reader of its own.
  */
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { frameworkClaim, type FrameworkKey } from '@vf/brand';
 import { FRAMEWORK_PATHS, FrameworkReferenceBody, frameworkReference, frameworkReferenceSpec } from '@vf/site-kit/framework';
@@ -18,6 +19,7 @@ import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { SHARE_PICTURE, SITE } from '@/lib/site';
 import { addressesOf } from '@/lib/plain-text';
 import { CanonArchetype } from '@/components/CanonArchetype';
+import { withValueConversationsLink } from '@/lib/markdown';
 
 function referenceOf(framework: FrameworkKey) {
   const ref = frameworkReference(framework);
@@ -44,6 +46,25 @@ export function frameworkReferenceMetadata(framework: FrameworkKey, opts: { ogIm
   };
 }
 
+/**
+ * The Value Path's reference with its one link of this site's: "The Value Conversations" opens their page (Oracle, 26 December
+ * 2026). The kit's reader is handed the framework and mounts the body itself, so the link goes into the body it returned; every
+ * other part of it is as the kit drew it. No body to put it in stops the build.
+ */
+function valuePathBody(): ReactNode {
+  const drawn = FrameworkReferenceBody({ framework: 'value-path' }) as ReactElement<{ children: ReactNode[] }>;
+  let placed = 0;
+  const children = drawn.props.children.map((child, key) => {
+    if (!isValidElement<{ 'data-vf-reference-body'?: string; dangerouslySetInnerHTML?: { __html: string } }>(child)) return child;
+    const html = child.props.dangerouslySetInnerHTML?.__html;
+    if (child.props['data-vf-reference-body'] === undefined || html === undefined) return cloneElement(child, { key });
+    placed++;
+    return cloneElement(child, { key, dangerouslySetInnerHTML: { __html: withValueConversationsLink(html) } });
+  });
+  if (placed !== 1) throw new Error("/value-path/reference: the kit's reader no longer mounts one body to place the link in.");
+  return children;
+}
+
 export function FrameworkReferenceRoute({ framework }: { framework: FrameworkKey }) {
   const ref = referenceOf(framework);
   return (
@@ -53,7 +74,7 @@ export function FrameworkReferenceRoute({ framework }: { framework: FrameworkKey
       path={ref.path}
       specMeta={frameworkReferenceSpec(framework, SITE.url)}
     >
-      <FrameworkReferenceBody framework={framework} />
+      {framework === 'value-path' ? valuePathBody() : <FrameworkReferenceBody framework={framework} />}
     </CanonArchetype>
   );
 }

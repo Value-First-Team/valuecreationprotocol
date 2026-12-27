@@ -114,6 +114,7 @@ const REFERENCE_PAGES: Record<string, string> = {
   '12-complexity-traps-canonical-reference.md': '/twelve-traps/reference',
   'value-realities-canonical-reference.md': '/realities/reference',
   'value-path-canonical-reference-v1.1.md': '/value-path/reference',
+  'value-conversations-canonical-reference.md': '/value-conversations',
   'three-org-model-canonical-reference.md': '/three-orgs/reference',
   'four-unified-views-canonical-reference.md': '/unified-views/reference',
   'five-layer-model-canonical-reference.md': '/five-layers/reference',
@@ -135,6 +136,19 @@ export function withReferenceNames(raw: string): string {
       const title = readSnapshot(file)?.match(/^# (.+?)\s*$/m)?.[1];
       return title ? `the ${title.replace(/^The /, '')} reference` : whole;
     });
+}
+
+/**
+ * The Value Path's section on the Value Conversations, its first words linked to their page (Oracle, 26 December 2026): the
+ * same words, on /value-path/reference as HTML and in /value-path.md as markdown. The build stops when the section no longer
+ * opens with them.
+ */
+export function withValueConversationsLink(text: string): string {
+  const opening = /(>|\n)The Value Conversations(?= are the conversations a business has with a person\b)/g;
+  if ([...text.matchAll(opening)].length !== 1) throw new Error("[markdown] the Value Path's section on the Value Conversations no longer opens as it did; read it, then place its link.");
+  return text.replace(opening, (_m, before: string) =>
+    before === '>' ? '><a href="/value-conversations">The Value Conversations</a>' : `${before}[The Value Conversations](/value-conversations)`,
+  );
 }
 
 /** The one rendering path for every document on this site's own route: team-only blocks out, file names and wikilinks
@@ -285,6 +299,7 @@ export const STAGED_FILES = {
   vcpCanonicalReference: 'vcp-canonical-reference.md',
   lexicon: 'value-first-lexicon-canonical-reference.md',
   vcpLang: 'vcp-lang-canonical-reference.md',
+  valueConversations: 'value-conversations-canonical-reference.md',
   valueGraph: 'value-graph-canonical-reference.md',
   valueGraphMayKept: 'value-graph-may-2026-kept.md',
   valueLedGrowthReference: 'value-led-growth-canonical-reference.md',

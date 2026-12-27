@@ -1,5 +1,7 @@
 # Beyond "Leads": A Manifesto for Humanized, Collaborative Growth
 
+> *Note, 26 December 2026. Written in October 2025. [The Value Path](/value-path)'s stages are named differently now: stage 3 is Hand Raiser, "I need help", and stage 4 is Buyer, "I am buying".*
+
 ---
 
 ## THE TRAP: When Asynchronous Conversion Assumes Isolation That No Longer Exists
@@ -382,26 +384,6 @@ We use the platform's technical capabilities to enable humanized, collaborative 
 - Conversations focus on enabling natural advancement, not forcing artificial movement
 - Metrics discussions center on relationship health, not mechanical efficiency
 - Recognition that presence and responsiveness matter more than volume and velocity
-
-### Implementation Resources: Tools and Frameworks
-
-**Value Path Stage Definitions**
-Comprehensive guide to recognizing authentic human progression across all eight stages, including organizational level variations and natural signal patterns.
-
-**Signal Recognition Framework**
-Practical methodology for identifying genuine interest indicators vs. mechanical activity metrics, with real-world examples across industries and contexts.
-
-**Language Translation Guide**
-Complete reference for transforming lead terminology into humanized alternatives across all business functions, with context-specific applications.
-
-**System Configuration Guidelines**
-Technical specifications for configuring HubSpot and other platforms to support Value Path progression while maintaining technical object relationships.
-
-**Team Training Program**
-Structured curriculum for building signal recognition capability, collaborative engagement skills, and synchronous relationship development across organizations.
-
-**Measurement Dashboard Templates**
-Pre-built reporting frameworks tracking relationship health, progression quality, and trust development rather than conversion efficiency and lead volume.
 
 ---
 

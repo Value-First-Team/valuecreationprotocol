@@ -5,7 +5,7 @@
  * Reads as calm, technical, direct. Not a sales surface.
  */
 import { canonPageSource, type CanonPageSource, type MethodologyFrameworkKey } from '@vf/brand/methodology';
-import { canonLine } from '@/lib/canon-line';
+import { canonLine, canonPhrase } from '@/lib/canon-line';
 
 export const SITE = {
   name: 'Value Creation Protocol',
@@ -94,6 +94,19 @@ export const METHODOLOGY_PAGES: readonly MethodologyPage[] = [
   family('core-beliefs', '/beliefs', 'Operating principles'),
   family('complexity-traps', '/twelve-traps', 'Operating principles'),
   family('value-path', '/value-path', 'Frameworks'),
+  // One reference printed whole on one page (Chris, 26 December 2026). Not a family: no cards of its own, and no count.
+  {
+    key: 'value-conversations',
+    name: 'Value Conversations',
+    href: '/value-conversations',
+    group: 'Frameworks',
+    term: 'value-conversations',
+    line: canonPhrase(
+      'value-conversations-canonical-reference.md',
+      22,
+      'The Value Conversations are the conversations a business has with a person across the whole Value Path.',
+    ),
+  },
   family('three-org-model', '/three-orgs', 'Frameworks'),
   family('unified-views', '/unified-views', 'Frameworks'),
   family('five-layer-model', '/five-layers', 'Frameworks'),
@@ -295,6 +308,7 @@ export const CROSS_CITATIONS: Record<string, CrossCitationEntry> = {
   },
 
   // vcp.com-only canon — no peer expected.
+  '/value-conversations': { peerSlug: null, note: 'vcp.com-only canon' },
   '/lexicon': { peerSlug: null, note: 'vcp.com-only canon (encoding stack)' },
   '/vcp-lang': { peerSlug: null, note: 'vcp.com-only canon (encoding stack)' },
   '/value-graph': { peerSlug: null, note: 'vcp.com-only canon (encoding stack)' },

@@ -68,7 +68,7 @@ export function GET() {
         body: `Who this site is for, how to start and how to cite it: ${SITE.url}${FOR_AGENTS_PATH}\n\n${agentRulesMarkdown(3, describeForAgents().may)}`,
         placement: 'before-routes',
       },
-      { heading: 'Files for your AI', body: FILE_LIST.map((f) => `- [${f.name}](${SITE.url}${f.href})`).join('\n') },
+      { heading: 'Files for your AI', body: FILE_LIST.map((f) => `- [${f.name}](${SITE.url}${f.href})`).join('\n'), placement: 'before-routes' },
     ],
   });
   return new Response(describe(body), {

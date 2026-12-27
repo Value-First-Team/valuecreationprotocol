@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
 
   trailingSlash: false,
 
+  // A page that reads its films waits out a busy HubSpot for up to four minutes (lib/framework-media.ts), and a page that waits
+  // for another's read waits 55 seconds more. Next's own limit is 60 seconds a page.
+  staticPageGenerationTimeout: 420,
+
   images: {
     unoptimized: true,
   },
