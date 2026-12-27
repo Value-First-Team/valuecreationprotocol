@@ -127,6 +127,7 @@
   }
   .canon-opening-mark {
     flex: none;
+    min-width: 1ch;
     font-family: var(--vcp-font-mono);
     font-size: 0.875rem;
     line-height: 1.714;

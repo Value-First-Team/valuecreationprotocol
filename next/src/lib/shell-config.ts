@@ -47,7 +47,7 @@
 
 import { CONSTELLATION_PRESETS } from '@vf/site-kit/registry';
 import type { SiteShellConfig } from '@vf/site-kit/types';
-import { PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
+import { PROTOCOL_PEERS, PROTOCOL_VERSION, SITE } from '@/lib/site';
 
 const preset = CONSTELLATION_PRESETS['vcp'];
 
@@ -93,5 +93,8 @@ const headerHat = preset.shellConfig.headerHat && {
   links: preset.shellConfig.headerHat.links?.map((link) => (link.label === PROTOCOL_PEERS.hcp.name ? { ...link, href: PROTOCOL_PEERS.hcp.url } : link)),
 };
 
+/** The footer's GitHub link opens the repository where it is now. The preset's address forwards there. */
+const socialLinks = preset.shellConfig.socialLinks?.map((link) => (link.label === 'GitHub' ? { ...link, href: SITE.github } : link));
+
 /** The search box keeps to its icon until 1280px: from 1024 the full menu leaves its words no room (Motif, 26 December 2026). */
-export const SHELL_CONFIG: SiteShellConfig = { ...preset.shellConfig, headerHat, footerColumns, searchWordsFrom: 'xl' };
+export const SHELL_CONFIG: SiteShellConfig = { ...preset.shellConfig, headerHat, footerColumns, socialLinks, searchWordsFrom: 'xl' };

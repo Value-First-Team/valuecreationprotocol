@@ -15,9 +15,10 @@ export function OpeningList({ framework, name }: { framework: FrameworkKey; name
   const items = (g: OpeningGroup, start: number) =>
     g.items.map((item, i) => (
       <li className="canon-opening-item" key={item.name}>
-        {numbered(g) && (
+        {/* Set apart: the number's place stays empty, so its name and line stand under the others'. */}
+        {list.ordered && (
           <span className="canon-opening-mark" aria-hidden="true">
-            {start + i}
+            {numbered(g) && start + i}
           </span>
         )}
         {item.mark && <span className="canon-opening-mark">{item.mark}</span>}
