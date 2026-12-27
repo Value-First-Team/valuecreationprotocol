@@ -22,6 +22,8 @@ export interface OpeningItem {
 export interface OpeningGroup {
   title?: string;
   intro?: string;
+  /** Set apart from an ordered list's path, so its items carry no number. */
+  apart?: true;
   items: OpeningItem[];
 }
 export interface OpeningList {
@@ -192,17 +194,21 @@ const LISTS: Partial<Record<FrameworkKey, Read>> = {
     file: 'interest-pipeline-canonical-reference.md',
     count: 6,
     ordered: true,
-    read: (t) => ({
-      groups: [
-        {
-          items: t.under(/Official Definitions/).all(/^### \d\. (.+)\n+(.+)$/gm).map((m) => ({
-            name: m[1],
-            line: flat(m[2].split(/(?<=\.)\s/)[0]),
-            note: (m[2].match(/(Value phase: \w+)\./) ?? m[2].match(/(No value phase \([^)]+\))\./) ?? t.fail(`the value phase of ${m[1]}`))[1],
-          })),
-        },
-      ],
-    }),
+    // Five numbered stages on the path, then No Fit set apart with no number (version 1.7, Chris, 26 December 2026).
+    read: (t) => {
+      const stages = t.under(/Official Definitions/);
+      const stage = ([, name, text]: RegExpMatchArray): OpeningItem => ({
+        name,
+        line: flat(text.split(/(?<=\.)\s/)[0]),
+        note: (text.match(/(Value phase: \w+)\./) ?? text.match(/(No value phase \([^)]+\))\./) ?? t.fail(`the value phase of ${name}`))[1],
+      });
+      return {
+        groups: [
+          { items: stages.all(/^### \d\. (.+)\n+(.+)$/gm).map(stage) },
+          { title: t.words('Set apart'), apart: true, items: [stage(stages.one(/^### (No Fit)\n+(.+)$/m, 'No Fit with no number'))] },
+        ],
+      };
+    },
   },
 };
 

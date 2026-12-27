@@ -13,7 +13,7 @@ import type { VocabTerm } from '@vf/recipes/vocabulary';
 import { firstDead } from '@vf/recipes/vocabulary';
 import { HubArchetype } from '@/components/HubArchetype';
 import { JsonLd } from '@/components/JsonLd';
-import { WORDS, groupWords, wordPath } from '@/lib/glossary';
+import { WORDS, groupWords, wordMeaning, wordPath } from '@/lib/glossary';
 import { SITE } from '@/lib/site';
 import { LEXICON, VCP_LANG, VALUE_GRAPH } from '@/lib/stack-layers';
 
@@ -86,9 +86,9 @@ const PROTOCOL_TERMS: ReadonlyArray<{ term: string; word?: string; def: string; 
     def: 'Value is created across stakeholders, not extracted from them.',
   },
   {
-    term: 'Configuration Over Customization',
-    word: 'configuration-over-customization',
-    def: 'VCP favors configuring native platform capability over customizing bespoke architecture.',
+    term: 'Context Before Build',
+    word: 'context-before-build',
+    def: "Context first, then build what's needed.",
   },
   {
     term: 'Just-In-Time Over Just-In-Case',
@@ -154,7 +154,7 @@ const jsonLdDefinedTerms = {
   url: `${SITE.url}/glossary`,
   hasDefinedTerm: [
     ...PROTOCOL_TERMS.map((t) => ({ name: t.term, description: t.def, url: t.word && wordPath(word(t.word)) })),
-    ...[...inFrameworks, ...rest, ...stop].map((w) => ({ name: w.term, description: w.flavor, url: wordPath(w) })),
+    ...[...inFrameworks, ...rest, ...stop].map((w) => ({ name: w.term, description: wordMeaning(w), url: wordPath(w) })),
   ].map(({ url, ...term }) => ({
     '@type': 'DefinedTerm',
     ...term,

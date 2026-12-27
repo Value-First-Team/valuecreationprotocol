@@ -6,7 +6,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/beliefs': 'The Five Core Beliefs: Natural Value Flow over Artificial Control, Empowerment over Learned Helplessness, Wholeness over Fragmentation, AI-Human Partnership over Replacement, and Emergence over Predictability.',
   '/encoding-stack': 'VCP requires substrate to be machine-parseable. The substrate is a three-layer encoding stack: the Lexicon, VCP-Lang and the Value Graph.',
   '/five-layers': 'The Five-Layer Model, bottom-up: Data, Identity, Context; Customer Value Model; Intelligence; Trust; Interface.',
-  '/interest-pipeline': 'The Interest Pipeline: Interest Exists, Intent Emerging, Intent Validated, Readiness Indicated, Engaged Signal and No Fit.',
+  '/interest-pipeline': 'The Interest Pipeline: Interest Exists, Intent Emerging, Intent Validated, Readiness Indicated and Engaged Signal, with No Fit set apart.',
   '/language-of-value': 'The Language of Value as rules you paste into your AI. To read the words themselves, go to the glossary.',
   '/methodology': 'Five Core Beliefs, Twelve Complexity Traps, Value Path, Three-Org Model, Four Unified Views and the Protocol\'s other frameworks, on one page.',
   '/realities': 'The 14 Value Realities: Value-First AI, Value-First Humans, Value-First Communication, Value-First Content, Value-First Partner and nine more.',

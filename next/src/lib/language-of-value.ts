@@ -92,7 +92,7 @@ export const RELATED: RelatedLink[] = [
   { href: '/lexicon', label: 'Value-First Lexicon', blurb: `Layer A of the encoding stack. ${cardLine('value-first-lexicon')}` },
   { href: '/glossary', label: 'Glossary', blurb: 'The full canonical vocabulary in one place — protocol, encoding, and the whole methodology canon.' },
   { href: '/vcp-lang', label: 'VCP-Lang', blurb: `Layer B of the encoding stack. ${cardLine('vcp-lang')}` },
-  { href: '/teach', label: 'TEACH', blurb: 'The five values for how Value-First work is taught, led, and held — the discipline upstream of the swaps.' },
+  { href: '/teach', label: 'TEACH', blurb: 'The TEACH Values are five pairs, both halves held at once. They are operating posture: how anyone, human or AI, shows up while doing Value-First work.' },
 ];
 
 export const CTA = {

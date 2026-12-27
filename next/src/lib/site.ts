@@ -18,7 +18,7 @@ export const SITE = {
     url: 'https://valuefirstteam.com',
     note: 'Canonical implementing firm and originator of the protocol.',
   },
-  github: 'https://github.com/chris-carolan/valuecreationprotocol',
+  github: 'https://github.com/Value-First-Team/valuecreationprotocol',
 } as const;
 
 /**
@@ -272,7 +272,7 @@ export const CROSS_CITATIONS: Record<string, CrossCitationEntry> = {
     peerLabel: 'The Five-Layer Model at valuefirstteam.com',
   },
   '/cvp-vs-vcp': {
-    peerSlug: '/cvp',
+    peerSlug: '/engage/the-build/cvp',
     peerLabel: 'Customer Value Platform at valuefirstteam.com',
   },
   '/hubspot-cvp': {

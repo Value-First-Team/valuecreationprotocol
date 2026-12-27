@@ -11,10 +11,11 @@ export function OpeningList({ framework, name }: { framework: FrameworkKey; name
   const list = openingList(framework);
   // Numbers run on through the groups (the Value Path's fifth stage is the first of its second group).
   const starts = list.groups.map((_, i) => 1 + list.groups.slice(0, i).reduce((n, g) => n + g.items.length, 0));
+  const numbered = (g: OpeningGroup) => list.ordered && !g.apart;
   const items = (g: OpeningGroup, start: number) =>
     g.items.map((item, i) => (
       <li className="canon-opening-item" key={item.name}>
-        {list.ordered && (
+        {numbered(g) && (
           <span className="canon-opening-mark" aria-hidden="true">
             {start + i}
           </span>
@@ -43,7 +44,7 @@ export function OpeningList({ framework, name }: { framework: FrameworkKey; name
         <div className="canon-opening-group" key={g.title ?? 'all'}>
           {g.title && <p className="canon-opening-title">{g.title}</p>}
           {g.intro && <p className="canon-opening-intro">{g.intro}</p>}
-          {list.ordered ? (
+          {numbered(g) ? (
             <ol className="canon-opening-list" start={starts[i]}>
               {items(g, starts[i])}
             </ol>

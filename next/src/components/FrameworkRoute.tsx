@@ -116,6 +116,7 @@
 import type { Metadata } from 'next';
 import { FrameworkModule, frameworkClaim, hasFrameworkPage, frameworkPageFriendSlugs, type FrameworkKey } from '@vf/brand';
 import { friends as readFriends } from '@vf/site-kit/friend';
+import { withViewAddresses } from '@vf/site-kit/view-address';
 import { CardArtTableProvider } from '@vf/recipes/game-cards';
 import {
   FRAMEWORK_PATHS,
@@ -251,7 +252,8 @@ const LINES_ONLY: readonly FrameworkKey[] = ['value-path', 'three-org-model'];
 export async function FrameworkRoute({ framework }: { framework: FrameworkKey }) {
   const claim = frameworkClaim(framework);
   const path = FRAMEWORK_PATHS[framework];
-  const media = await frameworkMedia(framework);
+  // Two Unified Views' decks and guides are filed under their first names; the page links the address each has now.
+  const media = withViewAddresses(await frameworkMedia(framework));
 
   // ==========================================================================
   // DOES THIS FRAMEWORK OPEN ON THE STAGE?

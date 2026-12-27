@@ -218,22 +218,22 @@
         ]
       }
     ],
-    "configuration-over-customization": [
-      {
-        "kind": "paragraph",
-        "runs": [
-          {
-            "text": "The third of VCP's five load-bearing claims. VCP favors configuring native platform capability over customizing bespoke architecture. Custom architecture creates brittle integrations and, more fundamentally, dependency on capability you don't have — whether that's outside consultants, external resources, or AI you can't direct yourself. Configuration leverages platform investment and improves with the platform. This claim is platform-agnostic — it applies to any system serving as the operational substrate."
-          }
-        ]
-      }
-    ],
     "context-as-substrate": [
       {
         "kind": "paragraph",
         "runs": [
           {
             "text": "The second of VCP's five load-bearing claims. Context is not an input to operations — it is the substrate on which operations run. VCP treats unified context (relationship history, preference signals, prior commitments, current state) as the operating layer that all decisions reference. Fragmented context produces fragmented operations regardless of methodology overlay."
+          }
+        ]
+      }
+    ],
+    "context-before-build": [
+      {
+        "kind": "paragraph",
+        "runs": [
+          {
+            "text": "The third of VCP's five load-bearing claims. Context first, then build what's needed. VCP puts what an organization knows about its people and its work in place before anything is built: which records hold it and how they relate. What the work needs is then built on it, on top of the platform or inside it. Native or custom is a choice made for each build. A platform's own objects improve with the platform, so they are the choice where the meaning fits. What to avoid in any build is dependency on capability you don't have, whether that's outside consultants, external resources, or AI you can't direct yourself. This claim is platform-agnostic: it applies to any system serving as the operational substrate."
           }
         ]
       }
@@ -650,7 +650,7 @@
         "kind": "paragraph",
         "runs": [
           {
-            "text": "A way to track where a real person is on their journey toward you — before there is ever a deal on the table. Six stages, from Interest Exists through Intent Emerging, Intent Validated, and Readiness Indicated, to Engaged Signal (they have raised their hand, so now a deal makes sense), with No Fit reserved for a genuine no-fit. It tracks individuals, not opportunities — twelve people at one company are twelve Interests but a single deal. A person's Value Path stage and their Interests are two records with two jobs, and there is no fixed table between them."
+            "text": "A way to track where a real person is on their journey toward you — before there is ever a deal on the table. Five stages on the path, from Interest Exists through Intent Emerging, Intent Validated, and Readiness Indicated, to Engaged Signal (they have raised their hand, so now a deal makes sense), with No Fit set apart, reserved for a genuine no-fit. It tracks individuals, not opportunities — twelve people at one company are twelve Interests but a single deal. A person's Value Path stage and their Interests are two records with two jobs, and there is no fixed table between them."
           }
         ]
       },
@@ -4231,7 +4231,7 @@
         "kind": "paragraph",
         "runs": [
           {
-            "text": "Interest Pipeline stage 1 (of six: Interest Exists → Intent Emerging → Intent Validated → Readiness Indicated → Engaged Signal, with No Fit for a genuine no-fit). The earliest stage — a signal is present but the relationship is not yet active. Top of path, no hand raised. Value phase: attracting."
+            "text": "Interest Pipeline stage 1 (of five on the path: Interest Exists → Intent Emerging → Intent Validated → Readiness Indicated → Engaged Signal; No Fit is set apart, for a genuine no-fit). The earliest stage — a signal is present but the relationship is not yet active. Top of path, no hand raised. Value phase: attracting."
           }
         ]
       }
@@ -4296,7 +4296,7 @@
         "kind": "paragraph",
         "runs": [
           {
-            "text": "Interest Pipeline stage 6. Reserved for a genuine no-fit. The Interest leaves the active set — a genuine no-fit, not a failure to convert. No value phase (left the active set)."
+            "text": "An Interest Pipeline stage set apart, off the path. Reserved for a genuine no-fit. The Interest leaves the active set — a genuine no-fit, not a failure to convert. No value phase (left the active set)."
           }
         ]
       },

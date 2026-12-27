@@ -1,6 +1,7 @@
 /**
  * /glossary/<word>: one word of the Language of Value. The page is @vf/recipes' TermDetail, the same one valuefirstteam.com
  * drew these words with until they moved here (Chris, 26 December 2026), and the words, title and description are canon's.
+ * The description is what the word means (`wordMeaning`), not its card's line, which speaks to the reader.
  *
  * A word that is also a part of a framework carries that part under it: its film, its lines, its deck in place, and what exists
  * for it. Those come from the ecosystem search, which needs no key, so this site still holds none.
@@ -8,7 +9,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { TextLink } from '@vf/ui';
-import { CardDownloadButton, TermDetail, leafBeyondBody, parentOf, relatedTerms, termDescription, termTitle } from '@vf/recipes/vocabulary';
+import { CardDownloadButton, TermDetail, leafBeyondBody, parentOf, relatedTerms, termTitle } from '@vf/recipes/vocabulary';
 import { vocabBrowseCard } from '@vf/recipes/vocabulary-card';
 import '@vf/recipes/deck.css';
 import { publishedDeck } from '@vf/site-kit/search/deck';
@@ -17,7 +18,7 @@ import { termLeafItem, termLeafMedia } from '@vf/site-kit/vocabulary';
 import { JsonLd } from '@/components/JsonLd';
 import { WordFrameworkLeaf } from '@/components/WordFrameworkLeaf';
 import { frameworkMedia } from '@/lib/framework-media';
-import { WORDS, pageOf, wordAddresses, wordAt, wordPath, wordText } from '@/lib/glossary';
+import { WORDS, pageOf, wordAddresses, wordAt, wordDescription, wordMeaning, wordPath, wordText } from '@/lib/glossary';
 import { SHARE_PICTURE, SITE } from '@/lib/site';
 import { GLOSSARY, wordHref } from '@/lib/word-address';
 
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = SITE.url + wordPath(word);
   return {
     title: termTitle(word),
-    description: termDescription(word),
+    description: wordDescription(word),
     openGraph: { type: 'website', siteName: SITE.name, locale: 'en_US', url, images: [SHARE_PICTURE] },
     alternates: { canonical: url },
   };
@@ -88,7 +89,7 @@ export default async function WordPage({ params }: Props) {
           '@context': 'https://schema.org',
           '@type': 'DefinedTerm',
           name: word.term,
-          description: word.flavor,
+          description: wordMeaning(found),
           url,
           inDefinedTermSet: SITE.url + GLOSSARY,
         }}

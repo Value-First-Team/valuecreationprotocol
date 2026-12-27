@@ -115,8 +115,8 @@ export default function CvpVsVcpPage() {
             VCP plus a configured CVP is the operating arrangement. The CVP is the substrate where
             VCP runs. Other substrates are possible — the protocol is platform-agnostic by design —
             but HubSpot is the current best-fit implementation because it has
-            the native objects, the configuration depth, and the public accessibility to make the
-            configuration-over-customization principle operable.
+            the native objects, the configuration depth, and the public accessibility to put context
+            first and build what the work needs on it.
           </p>
 
           <h2>Why the naming hurts</h2>

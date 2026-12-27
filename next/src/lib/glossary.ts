@@ -36,8 +36,55 @@ export function wordText(word: VocabTerm): readonly TermBodyBlock[] {
   return text;
 }
 
+/** An opening sentence that only says where a word sits ("Layer 1 of The Five-Layer Model."). What it means comes after it. */
+const PLACE =
+  /^(?:An? (?:Core Framework|Foundational) Complexity Trap\.|Layer \d of |Value Loop stage\.|(?:An )?Interest Pipeline stage |Value Path stage \d|Value Cornerstone \(|TEACH value pair |The \w+ of VCP's five |One of the three pillars of the Woven Rope framework\.)/;
+/** What a stage's text says between its place and its meaning. */
+const STAGE_FACTS = /^(?:Partner: [^.]+\.|Guiding question: "[^"]+"|Mantra: "[^"]+")\s*/;
+const SENTENCE = /^.+?[.!?]["”)]*(?=\s|$)/;
+
+/** The words of a word's opening, less a label that stands before them ("The Belief:"). */
+function openingWords(word: VocabTerm): string {
+  return wordText(word)
+    .slice(0, 2)
+    .map((block) => {
+      const runs = block.kind === 'list' ? block.items[0] : block.kind === 'paragraph' ? block.runs : [];
+      const text = runs.map((r) => r.text).join('');
+      const label = runs[0]?.strong ? runs[0].text : '';
+      const rest = text.slice(label.length);
+      return /:\s*$/.test(label) || rest.startsWith(' — ') ? rest.replace(/^ — /, '') : text;
+    })
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * What a word means, for a search result or an assistant: the first sentence of its page's text. Where that sentence only says
+ * where the word sits, the next one comes with it. The card's line speaks to the reader instead, so it isn't used here.
+ */
+export function wordMeaning(word: VocabTerm): string {
+  let rest = openingWords(word);
+  const take = () => {
+    const sentence = rest.match(SENTENCE)?.[0];
+    if (!sentence) throw new Error(`[glossary] ${word.slug}: no first sentence in its page text ("${rest.slice(0, 60)}").`);
+    rest = rest.slice(sentence.length).trim();
+    return sentence[0].toUpperCase() + sentence.slice(1);
+  };
+  const first = take();
+  if (!PLACE.test(first)) return first;
+  while (STAGE_FACTS.test(rest)) rest = rest.replace(STAGE_FACTS, '');
+  return `${first} ${take()}`;
+}
+
+/** A word page's search description: the word, then what it means. A sentence that already says the word stands alone. */
+export function wordDescription(word: VocabTerm): string {
+  const meaning = wordMeaning(word);
+  return meaning.slice(0, word.term.length + 12).includes(word.term) ? meaning : `${word.term} — ${meaning}`;
+}
+
 for (const word of WORDS) {
-  wordText(word);
+  wordMeaning(word);
   if (wordHref(word.slug) !== wordPath(word)) {
     throw new Error(`[glossary] ${word.slug} has a page here, and @vf/brand says its home is ${wordHref(word.slug)}. Pin the release that moves the words.`);
   }

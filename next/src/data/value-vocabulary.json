@@ -4,7 +4,7 @@
     "canon": "snapshot 2026-12-27",
     "words": "the public words whose page is moving",
     "publicSetFilter": "status===approved AND audience in {both, human-facing}",
-    "generatedFrom": "270 term files"
+    "generatedFrom": "271 term files"
   },
   "count": 167,
   "cards": [
@@ -78,29 +78,6 @@
       "flavor": "Care gives rise to intention. Four anchors to return to as the work unfolds, overlapping and in no set order — never stages, gates or required fields."
     },
     {
-      "slug": "configuration-over-customization",
-      "term": "Configuration Over Customization",
-      "cluster": "vcp-claim",
-      "clusterLabel": "VCP Claim",
-      "audience": "both",
-      "valuePathStage": null,
-      "seq": null,
-      "maturity": "foundation",
-      "sayInsteadOf": "",
-      "isLoadedWordSwap": false,
-      "isTrap": false,
-      "fires": [
-        "reexamine",
-        "create"
-      ],
-      "partOf": "value-creation-protocol",
-      "eyebrow": "Value Creation Protocol (VCP)",
-      "family": "context",
-      "hue": "#67e8f9",
-      "hueRatified": true,
-      "flavor": "Configure what the platform already gives you, before you build something custom."
-    },
-    {
       "slug": "context-as-substrate",
       "term": "Context as Substrate",
       "cluster": "vcp-claim",
@@ -122,6 +99,29 @@
       "hue": "#67e8f9",
       "hueRatified": true,
       "flavor": "Context isn't an input to operations — it's the ground operations stand on."
+    },
+    {
+      "slug": "context-before-build",
+      "term": "Context Before Build",
+      "cluster": "vcp-claim",
+      "clusterLabel": "VCP Claim",
+      "audience": "both",
+      "valuePathStage": null,
+      "seq": null,
+      "maturity": "foundation",
+      "sayInsteadOf": "",
+      "isLoadedWordSwap": false,
+      "isTrap": false,
+      "fires": [
+        "reexamine",
+        "create"
+      ],
+      "partOf": "value-creation-protocol",
+      "eyebrow": "Value Creation Protocol (VCP)",
+      "family": "context",
+      "hue": "#67e8f9",
+      "hueRatified": true,
+      "flavor": "Get what you know about your people and your work into records, then build."
     },
     {
       "slug": "cvp",
