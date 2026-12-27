@@ -131,7 +131,7 @@ import {
   frameworkJsonLd,
   frameworkSiblingCard,
 } from '@vf/site-kit/framework';
-import { SITE } from '@/lib/site';
+import { SHARE_PICTURE, SITE } from '@/lib/site';
 import { addressesOf } from '@/lib/plain-text';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { JsonLd } from '@/components/JsonLd';
@@ -180,18 +180,18 @@ const OG: Record<FrameworkKey, string> = {
   'unified-views': '/og/og-unified-views.jpg',
   'value-realities': '/og/og-realities.jpg',
   // og-five-layers.png prints Layer 4 as "Orchestrate"; canon names it Trust.
-  // The site's default card stands in until a redrawn card ships.
-  'five-layer-model': '/og/og-default.jpg',
+  // The site's share picture stands in until a redrawn card ships.
+  'five-layer-model': SHARE_PICTURE.url,
   'three-org-model': '/og/og-three-orgs.jpg',
   'teach-values': '/og/og-teach.jpg',
   // Families nine and ten (@vf/brand 0.180.0): the Value Loop's card ships; the Interest Pipeline takes the site's
-  // default card until one does.
+  // share picture until one does.
   'value-loop': '/og/og-value-loop.jpg',
-  'interest-pipeline': '/og/og-default.jpg',
-  // Family eleven (@vf/brand 0.181.0): the site's default card until one ships.
-  'value-accounting': '/og/og-default.jpg',
-  // Family twelve (@vf/brand 0.182.0): the site's default card until one ships.
-  care: '/og/og-default.jpg',
+  'interest-pipeline': SHARE_PICTURE.url,
+  // Family eleven (@vf/brand 0.181.0): the site's share picture until one ships.
+  'value-accounting': SHARE_PICTURE.url,
+  // Family twelve (@vf/brand 0.182.0): the site's share picture until one ships.
+  care: SHARE_PICTURE.url,
 };
 
 /**

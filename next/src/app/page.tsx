@@ -51,7 +51,7 @@ const PEER_PROTOCOLS = [
     id: 'MCP',
     name: 'Model Context Protocol',
     desc: 'The capability layer. How AI accesses tools, data, and models.',
-    owner: 'Anthropic',
+    owner: 'Agentic AI Foundation',
     href: 'https://modelcontextprotocol.io',
     band: 'mcp' as const,
   },

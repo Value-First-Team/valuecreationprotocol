@@ -40,7 +40,7 @@ const PROTOCOLS: ProtocolCard[] = [
     id: 'MCP',
     name: 'Model Context Protocol',
     scope: 'The capability layer. How AI systems reach tools, data, and external context — capability surfaces that make models operate against arbitrary software substrates.',
-    owner: 'Anthropic',
+    owner: 'Agentic AI Foundation',
     status: 'Released · 2024',
     href: PROTOCOL_PEERS.mcp.url,
     linkLabel: 'modelcontextprotocol.io',

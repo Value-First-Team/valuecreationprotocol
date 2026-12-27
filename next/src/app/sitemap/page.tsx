@@ -9,7 +9,7 @@
  * .sitemap-* styling lives in vcp-archetypes.css.
  */
 import type { Metadata } from 'next';
-import { SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES } from '@/lib/site';
+import { SHARE_PICTURE, SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES } from '@/lib/site';
 import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { PACK_COUNTS } from '@/lib/language-of-value';
 import { countWord, countWordCapital } from '@vf/brand/methodology';
@@ -93,7 +93,7 @@ const GROUPS: Group[] = [
 export const metadata: Metadata = {
   title: 'Sitemap',
   description: 'The main pages of valuecreationprotocol.com, grouped by archetype.',
-  openGraph: { url: SITE.url + '/sitemap', images: ['/og/og-default.jpg'] },
+  openGraph: { url: SITE.url + '/sitemap', images: [SHARE_PICTURE] },
   alternates: { canonical: SITE.url + '/sitemap' },
 };
 

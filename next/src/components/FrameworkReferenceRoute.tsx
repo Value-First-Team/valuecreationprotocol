@@ -15,7 +15,7 @@ import type { Metadata } from 'next';
 import { frameworkClaim, type FrameworkKey } from '@vf/brand';
 import { FRAMEWORK_PATHS, FrameworkReferenceBody, frameworkReference, frameworkReferenceSpec } from '@vf/site-kit/framework';
 import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
-import { SITE } from '@/lib/site';
+import { SHARE_PICTURE, SITE } from '@/lib/site';
 import { addressesOf } from '@/lib/plain-text';
 import { CanonArchetype } from '@/components/CanonArchetype';
 
@@ -39,7 +39,7 @@ export function frameworkReferenceMetadata(framework: FrameworkKey, opts: { ogIm
   return {
     title: `${ref.title}: full reference`,
     description: PAGE_DESCRIPTIONS[ref.path],
-    openGraph: { url: SITE.url + ref.path, images: [opts.ogImage ?? '/og/og-default.jpg'] },
+    openGraph: { url: SITE.url + ref.path, images: [opts.ogImage ?? SHARE_PICTURE] },
     alternates: addressesOf(ref.path),
   };
 }

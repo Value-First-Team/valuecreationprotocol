@@ -266,13 +266,13 @@ export const CROSS_CITATIONS: Record<string, CrossCitationEntry> = {
     peerLabel: 'Customer Value Platform at valuefirstteam.com',
   },
   '/hubspot-cvp': {
-    peerSlug: '/how-we-help/hubspot-cvp',
+    peerSlug: '/engage/the-build/cvp',
     peerLabel: 'HubSpot CVP at valuefirstteam.com',
   },
-  '/value-loop': {
-    peerSlug: '/what-we-solve/the-value-loop',
-    peerLabel: 'The Value Loop at valuefirstteam.com',
-  },
+  // valuefirstteam.com has no page on the Value Loop but its word page, which is moving to this site. The old address
+  // forwards to /who-its-for, which answers 200, so the build-time probe passed it: a peer is a page about the same
+  // thing, not only one that answers.
+  '/value-loop': { peerSlug: null, note: 'no page of its own at valuefirstteam.com' },
   '/teach': {
     peerSlug: '/about',
     peerLabel: 'TEACH section on About at valuefirstteam.com',

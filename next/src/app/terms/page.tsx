@@ -121,8 +121,8 @@ export default function TermsPage() {
           <a href="mailto:chris.carolan@valuefirstteam.com">chris.carolan@valuefirstteam.com</a>
         </p>
         <p>
-          These terms are governed by the laws of the State of Texas. They are prepared for attorney
-          review and are not legal advice.
+          These terms are governed by the laws of the State of Texas. They are not legal
+          advice.
         </p>
       </div>
     </CanonArchetype>

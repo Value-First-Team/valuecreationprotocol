@@ -4,14 +4,14 @@ import type { Metadata } from 'next';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { JsonLd } from '@/components/JsonLd';
 import { TEXT_FILE_TYPE } from '@/lib/agent-paths';
-import { SITE } from '@/lib/site';
+import { SHARE_PICTURE, SITE } from '@/lib/site';
 
 const PATH = '/give-this-to-your-ai';
 
 export const metadata: Metadata = {
   title: 'Give this to your AI',
   description: 'Load the Value Creation Protocol into your own assistant with one file, then ask it one question to check it worked.',
-  openGraph: { url: SITE.url + PATH, images: ['/og/og-default.jpg'] },
+  openGraph: { url: SITE.url + PATH, images: [SHARE_PICTURE] },
   alternates: { canonical: SITE.url + PATH },
 };
 
