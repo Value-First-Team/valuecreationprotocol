@@ -49,7 +49,7 @@ export default function LexiconPage() {
       <div className="spec-prose" dangerouslySetInnerHTML={{ __html: reference.html }} />
       <nav className="spec-prose" aria-label="Ways in">
         <p>
-          <TextLink href="https://valuefirstteam.com/language-of-value" external standalone>
+          <TextLink href="/glossary" standalone>
             Read the words, one page each
           </TextLink>
         </p>

@@ -18,6 +18,7 @@ import { marked } from 'marked';
 import { CANONICAL_FILES } from '@vf/value-path-core/canon-data';
 import { VOCAB_FILES } from '@vf/value-path-core/vocab-data';
 import { loadTermsFromFiles, inPublicDeck } from '@vf/value-path-core/vocab';
+import { wordHref } from '@/lib/word-address';
 
 // GitHub-Flavored Markdown, soft line breaks preserved as paragraphs (not <br>).
 marked.setOptions({ gfm: true, breaks: false });
@@ -84,11 +85,10 @@ function withoutTeamOnly(raw: string, source: string): string {
 }
 
 /**
- * Canon's wikilinks, `[[slug|label]]` or `[[slug]]`, as a reader sees them: a link to the term's page at its
- * canonical home when the term is in the public deck of the pinned snapshot, and its label as plain text when it is
- * not. The address is the one @vf/brand gives the references it renders on /care and /value-accounting.
+ * Canon's wikilinks, `[[slug|label]]` or `[[slug]]`, as a reader sees them: a link to the term's own page when the term is
+ * in the public deck of the pinned snapshot, and its label as plain text when it is not. Which site that page is on is
+ * @vf/brand's answer, word by word (lib/word-address.ts).
  */
-const TERM_HOME = 'https://valuefirstteam.com/language-of-value/';
 let publicTerms: Map<string, string> | null = null;
 export function publicTerm(slug: string): string | undefined {
   if (!publicTerms) {
@@ -100,7 +100,7 @@ function withTermLinks(raw: string): string {
   return raw.replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_m, slug: string, label?: string) => {
     const name = publicTerm(slug);
     const text = label ?? name ?? slug;
-    return name ? `[${text}](${TERM_HOME}${slug})` : text;
+    return name ? `[${text}](${wordHref(slug)})` : text;
   });
 }
 

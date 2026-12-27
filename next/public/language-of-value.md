@@ -76,7 +76,7 @@ That is the difference between an agent that has a glossary and an agent that ha
 
 The rules above are the reflex. They run on a much larger language — the Five Core Beliefs, the Value Path, the Twelve Complexity Traps, the Value Cornerstones, and the everyday words of value — and your agent works better when it can look a term up instead of inferring it.
 
-The complete glossary is one file: **[valuefirstteam.com/skill/language-of-value/glossary.md](https://valuefirstteam.com/skill/language-of-value/glossary.md)**. Give it to your agent as knowledge — a Project's knowledge base, a Space's sources, a Gem's files, or alongside this file in a skills folder — and tell it to read the entry there whenever one of these comes up.
+Each word is defined at **[valuecreationprotocol.com/glossary](https://valuecreationprotocol.com/glossary)**. The complete glossary is also one file: **[valuefirstteam.com/skill/language-of-value/glossary.md](https://valuefirstteam.com/skill/language-of-value/glossary.md)**. Give it to your agent as knowledge — a Project's knowledge base, a Space's sources, a Gem's files, or alongside this file in a skills folder — and tell it to read the entry there whenever one of these comes up.
 
 The reflex without the glossary still works. With it, the reframes get specific.
 

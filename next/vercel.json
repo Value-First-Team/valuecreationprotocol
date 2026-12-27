@@ -8,11 +8,21 @@
     { "source": "/ai-native-shift", "destination": "/engagement", "permanent": true },
     { "source": "/positioning", "destination": "/the-protocol", "permanent": true },
     { "source": "/manifestos", "destination": "/methodology#papers", "permanent": true },
-    { "source": "/unified-views/customer", "destination": "https://valuefirstteam.com/language-of-value/unified-customer-view", "permanent": true },
-    { "source": "/unified-views/revenue-view", "destination": "https://valuefirstteam.com/language-of-value/unified-revenue-view", "permanent": true },
-    { "source": "/unified-views/business-context", "destination": "https://valuefirstteam.com/language-of-value/unified-strategy-view", "permanent": true },
-    { "source": "/unified-views/team-enablement", "destination": "https://valuefirstteam.com/language-of-value/unified-operations-view", "permanent": true },
-    { "source": "/unified-views/wizard", "destination": "https://valuefirstteam.com/unified-views/wizard", "permanent": true }
+    { "source": "/unified-views/customer", "destination": "/glossary/unified-customer-view", "permanent": true },
+    { "source": "/unified-views/revenue-view", "destination": "/glossary/unified-revenue-view", "permanent": true },
+    { "source": "/unified-views/business-context", "destination": "/glossary/unified-strategy-view", "permanent": true },
+    { "source": "/unified-views/team-enablement", "destination": "/glossary/unified-operations-view", "permanent": true },
+    { "source": "/unified-views/wizard", "destination": "https://valuefirstteam.com/unified-views/wizard", "permanent": true },
+    { "source": "/glossary/unified-business-context", "destination": "/glossary/unified-strategy-view", "permanent": true },
+    { "source": "/glossary/unified-team-enablement", "destination": "/glossary/unified-operations-view", "permanent": true },
+    { "source": "/glossary/disqualified", "destination": "/glossary/no-fit", "permanent": true },
+    { "source": "/glossary/orchestration", "destination": "/glossary/trust", "permanent": true },
+    { "source": "/glossary/four-cornerstones", "destination": "/glossary/value-cornerstones", "permanent": true },
+    { "source": "/glossary/four-conversations", "destination": "/glossary/value-conversations", "permanent": true },
+    { "source": "/glossary/value-conversation", "destination": "/glossary/value-conversations", "permanent": true },
+    { "source": "/glossary/probative-conversation", "destination": "/glossary/value-conversations", "permanent": true },
+    { "source": "/glossary/qualifying-conversation", "destination": "/glossary/value-conversations", "permanent": true },
+    { "source": "/glossary/closing-conversation", "destination": "/glossary/value-conversations", "permanent": true }
   ],
   "headers": [
     {
