@@ -1174,3 +1174,25 @@ Revert target: `dpl_8rsFTnz5wqsCVvF5icFc8KjPwj2H` (`9772133`), the production de
 - **`/glossary`:** "Value Activated" says the client has said yes and their yes is on record, in the words Chris confirmed on 26 December. The old line said value had started flowing.
 
 Revert target: `dpl_4nNRDVLjWb3CJkJLE1s2TiUiq1NL` (`2208df1`), the production deployment serving before this push.
+
+## 2026-12-27 — deploy 8373264
+**Breaking:** No. `/glossary/configuration-over-customization` forwards for good to `/glossary/context-before-build`.
+**Consumer action:** None. Every old address still works.
+**Commit:** `8373264`
+**Owner:** showcase (for V; the claim and No Fit by Chris, wording by Oracle, packages by Lathe and Motif, search faults by Lookout)
+
+**The Protocol's third claim is Context Before Build,** where it was Configuration Over Customization (Chris, 26 December 2026). The Protocol stays at 1.0; its reference is 1.4. The words are in MainBrain, `2026-12-26-protocol-walk/CLAIM-THREE.md`.
+
+- **`/the-protocol`, `/the-protocol.md` and `/value-creation-protocol.md`** print the new claim. `/glossary` lists it, and its word page is `/glossary/context-before-build`, with the painting it had.
+- **`/cvp-vs-vcp` and `/hubspot-cvp`:** the two lines that used the old name.
+
+**No Fit is set apart from the Interest Pipeline's path** (Chris, 26 December 2026; reference 1.7). `/interest-pipeline` shows five numbered stages, then No Fit under "Set apart" with no number, in its opening list and its cards. `/methodology` says "5 stages on the path".
+
+- **A word page's description says what the word means:** the first sentence of its definition, for search engines and assistants, on the page and in `/glossary`'s data. It gave them the card's line, which speaks to the reader. Where the first sentence only says where the word sits ("Layer 1 of The Five-Layer Model."), the next comes with it.
+- **An address with a slash on the end** goes to the one without it, so `/positioning/` and every other forward work with a slash too.
+- **Links that went through a forward open their page:** GitHub in the footer and on `/engagement`, two Unified Views' decks and guides on `/unified-views`, valuefirstteam.com's Customer Value Platform page on `/cvp-vs-vcp`, and `/unified-views/wizard`.
+- **`/language-of-value`:** TEACH's line is its reference's own two sentences.
+- **`/teach/reference` and `/three-orgs/reference`** say the positioning paper they cite was retired.
+- **Packages:** `@vf/value-path-core` 1.4.0 (`c78901b`), `@vf/brand` 1.12.0, `@vf/recipes` 1.18.0.
+
+Revert target: `dpl_9ZJJLYZCWw2zvVRjwXPF3RZvr4Te` (`0397c3b`), the production deployment serving when this was built. A release that finds another one live names that one here.
