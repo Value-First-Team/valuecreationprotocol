@@ -1139,3 +1139,21 @@ Revert target: `dpl_87QGQRxYN8SAu6bYQ3Mf9FFnzZ8d` (`e02cedc`), the production de
 - **Packages:** `@vf/value-path-core` 1.3.1 (`f70d4d2`), `@vf/brand` 1.10.1 (`0e528f5`).
 
 Revert target: `dpl_EKQoPhKgvQHkhWkxjnbomykFzknf` (`984a226`), the production deployment serving before this push.
+
+## 2026-12-27 — deploy 88c8e8e
+**Breaking:** No. The four old Unified View addresses now go to `/glossary/<view>`.
+**Consumer action:** None. Every address that worked still works.
+**Commit:** `88c8e8e`
+**Owner:** showcase (for V)
+
+**The glossary has a page for each word.** 167 words of the Language of Value have a page at `/glossary/<word>`, and `/glossary` lists them all. Released with the forwards from valuefirstteam.com, whole or not at all.
+
+- **A word's page** has its card and the card's download, its text, and, for a part of a framework, its film, deck and what exists for it. Its own address is the main copy.
+- **`/glossary`** has four groups: the Protocol's own terms, the frameworks and their parts, the rest of the vocabulary, and the words to stop saying. Each word has a place, `#term-<word>`.
+- **This site's links to words** open here. The words that stay on valuefirstteam.com still open there.
+- **`/language-of-value`:** the page sends a reader to the glossary, and the rules file says where each word is defined.
+- **The site map** lists the 167 pages.
+- **`vercel.json`:** the Unified Views' old addresses go straight to their new pages, and ten old names for words forward to today's.
+- **Packages:** `@vf/recipes` 1.17.0, `@vf/site-kit` 1.28.0, and `@vf/brand` 1.11.0 (`4c7aadf`), which turns the words' setting.
+
+Revert target: `dpl_8rsFTnz5wqsCVvF5icFc8KjPwj2H` (`9772133`), the production deployment serving when this was built.
