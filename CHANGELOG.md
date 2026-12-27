@@ -1118,3 +1118,21 @@ Revert target: `dpl_9kGU8bMRYgnKupVZcbnLyC9Bbahm` (`f18450f`), the production de
 - **Share picture:** the pages with no picture of their own send the site's current one, `/og/vcp-share.png`. They sent the older `og-default.jpg`: `/five-layers`, `/interest-pipeline`, `/value-accounting`, `/care`, the full references without a card, `/give-this-to-your-ai` and `/sitemap`. `og-five-layers.png` stays unused: it prints Layer 4's old name.
 
 Revert target: `dpl_87QGQRxYN8SAu6bYQ3Mf9FFnzZ8d` (`e02cedc`), the production deployment serving before this push.
+
+## 2026-12-26 — deploy a1ad2bb
+**Breaking:** No. The four old Unified View addresses now go to `/glossary/<view>`.
+**Consumer action:** None for a reader. Before release: `@vf/brand` with the glossary switch on as a released version, in place of the preview commit pinned here.
+**Commit:** `a1ad2bb`
+**Owner:** showcase (for V)
+
+**The glossary has a page for each word.** 167 words of the Language of Value have a page at `/glossary/<word>`, and `/glossary` lists them all. Released with the forwards from valuefirstteam.com, whole or not at all.
+
+- **A word's page** has its card and the card's download, its text, and, for a part of a framework, its film, deck and what exists for it. Its own address is the main copy.
+- **`/glossary`** has four groups: the Protocol's own terms, the frameworks and their parts, the rest of the vocabulary, and the words to stop saying. Each word has a place, `#term-<word>`.
+- **This site's links to words** open here. The words that stay on valuefirstteam.com still open there.
+- **`/language-of-value`:** the "value ladder" row is gone, here and in `/language-of-value.md`.
+- **The site map** lists the 167 pages.
+- **`vercel.json`:** the Unified Views' old addresses go straight to their new pages, and ten old names for words forward to today's.
+- **Packages:** `@vf/recipes` 1.17.0, `@vf/site-kit` 1.28.0, `@vf/value-path-core` 1.3.0, and `@vf/brand` 1.9.0 with the switch on.
+
+Revert target: `dpl_EKQoPhKgvQHkhWkxjnbomykFzknf` (`984a226`), the production deployment serving when this was built. Check it again on release day.
