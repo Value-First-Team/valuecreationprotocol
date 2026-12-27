@@ -1196,3 +1196,19 @@ Revert target: `dpl_4nNRDVLjWb3CJkJLE1s2TiUiq1NL` (`2208df1`), the production de
 - **Packages:** `@vf/value-path-core` 1.4.0 (`c78901b`), `@vf/brand` 1.12.0 (`2fc37f7`), `@vf/recipes` 1.18.0 (`e84616d`).
 
 Revert target: `dpl_9ZJJLYZCWw2zvVRjwXPF3RZvr4Te` (`0397c3b`), the production deployment serving before this push.
+
+## 2026-12-27 — deploy 68d8baa
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `68d8baa`
+**Owner:** showcase (for V; the two lines by Chris, packages by Lathe and Motif)
+
+**The ERP Trap's way out and the Five Core Beliefs' architecture line say "Context first, then build what's needed."** They said to put configuration ahead of customization (Chris, 27 December 2026).
+
+- **The ERP Trap:** `/twelve-traps`, its full reference and text file, `/language-of-value`, `/glossary/erp-trap` and `/glossary/value-first-platform`. The reference is 1.12.
+- **The Five Core Beliefs:** `/beliefs/reference` and `/beliefs.md`. The reference is 2.2, and its note on the earlier set of five says the third claim had its old name until 26 December.
+- **`/value-creation-protocol.md`** carries both. `/hubspot-cvp` and its part of this file keep their words until Chris reads that section.
+- **Search descriptions:** `/glossary/value-graph` no longer shares one with `/value-graph`. Three that ran over 300 characters are shorter: `/glossary/four-unified-views`, `/glossary/three-org-model` and `/glossary/five-core-beliefs`. Every word is on the page.
+- **Packages:** `@vf/value-path-core` 1.4.1 (`668931f`), `@vf/brand` 1.12.1 (`1cfd321`).
+
+Revert target: `dpl_E4ib4i55mp78XHc6NSYxPcHhFMBM` (`6a00eb8`), the production deployment serving before this push.
