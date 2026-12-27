@@ -16,8 +16,8 @@
  * count is quoted here for the same reason — the artifact states its own, and a
  * number duplicated across three repos is a drift surface with no owner.
  *
- * THE LABEL IS DELIBERATELY LONG. This site has its OWN /glossary in the nav (the
- * protocol's terms), so a bare "Open the glossary" points at two different files
+ * THE LABEL IS DELIBERATELY LONG. This site has its OWN /glossary (the same words, one page
+ * each, for a person to read), so a bare "Open the glossary" points at two different files
  * depending on who reads it. The label names which glossary; the URL beside it
  * confirms the domain.
  *

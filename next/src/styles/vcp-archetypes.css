@@ -3175,6 +3175,54 @@
     color: var(--vcp-link-hover);
   }
 
+  /* A word is the link to its page. Its padding makes the thumb's 44px without moving the line. */
+  .glossary-word {
+    display: inline-block;
+    margin: -0.7rem 0;
+    padding: 0.7rem 0;
+    color: var(--vcp-teal-deep);
+    text-decoration: underline;
+    text-decoration-color: rgba(13, 148, 136, 0.32);
+    text-underline-offset: 3px;
+  }
+  .glossary-word:hover {
+    color: var(--vcp-link-hover);
+    text-decoration-color: currentColor;
+  }
+  .glossary-instead {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: var(--vcp-fs-sm);
+    color: var(--vcp-ink-3);
+  }
+  .glossary-page-link {
+    margin: 2.5rem 0 0;
+  }
+  .glossary-frameworks {
+    margin: 1.25rem 0 0;
+  }
+  .glossary-framework {
+    margin: 3rem 0 0;
+  }
+  .glossary-framework-title {
+    margin: 0;
+    font-family: var(--vcp-font-display);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--vcp-ink);
+  }
+  /* A jump lands under the site's bar, and the word it was for is the one lit. */
+  .glossary-section,
+  .glossary-framework,
+  .glossary-entry {
+    scroll-margin-top: 6rem;
+  }
+  .glossary-entry:target {
+    background: var(--vcp-teal-soft);
+    box-shadow: 0 0 0 0.75rem var(--vcp-teal-soft);
+  }
+
   .glossary-foot {
     margin: 4rem 0 0;
     font-family: var(--vcp-font-body);

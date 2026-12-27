@@ -64,8 +64,6 @@ export const metadata: Metadata = {
   alternates: addressesOf('/language-of-value'),
 };
 
-const WORD_LIST_URL = 'https://valuefirstteam.com/language-of-value';
-
 const howToLd = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
@@ -108,7 +106,7 @@ export default async function LanguageOfValuePage() {
         lead={HERO.lead}
         openingList={
           <p className="canon-lead">
-            Looking for the words themselves? Browse <a href={WORD_LIST_URL}>the word list on valuefirstteam.com</a>.
+            Looking for the words themselves? Browse <a href="/glossary">the glossary</a>.
           </p>
         }
         path="/language-of-value"
