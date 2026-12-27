@@ -23,7 +23,7 @@
     "assert:changelog": "node ../repo-changelog-lint-run.mjs --repo .. --since 72ead37f9a80f9d5838590d0d220783020f2949c --behavior-paths next/src,next/public,next/next.config.ts,next/vercel.json,next/tailwind.config.ts,next/postcss.config.cjs,next/package-lock.json"
   },
   "dependencies": {
-    "@vf/brand": "github:Value-First-Team/vf-brand#6c389dbddd4480af364d3c1acff26fbb182c4f00",
+    "@vf/brand": "github:Value-First-Team/vf-brand#4c7aadf4b4b832a6612c78144b95c12f08db77b8",
     "@vf/design-engine": "github:Value-First-Team/vf-design-engine#6ad859b4572cd6a3826970961b2a89e5b180e25d",
     "@vf/recipes": "github:Value-First-Team/vf-recipes#47ca200a9a4d69c1b537f034c6457aceb4b76087",
     "@vf/site-kit": "github:Value-First-Team/vf-site-kit#9c60feb3a9ee850f76ac01bd7e47d1634f313613",
@@ -46,7 +46,7 @@
   "overrides": {
     "@vf/design-engine": "github:Value-First-Team/vf-design-engine#6ad859b4572cd6a3826970961b2a89e5b180e25d",
     "@vf/ui": "github:Value-First-Team/vf-ui#ff750c2b8d8d57f496dfae7f224bb688505544f2",
-    "@vf/brand": "github:Value-First-Team/vf-brand#6c389dbddd4480af364d3c1acff26fbb182c4f00",
+    "@vf/brand": "github:Value-First-Team/vf-brand#4c7aadf4b4b832a6612c78144b95c12f08db77b8",
     "@vf/recipes": "github:Value-First-Team/vf-recipes#47ca200a9a4d69c1b537f034c6457aceb4b76087",
     "@vf/site-kit": "github:Value-First-Team/vf-site-kit#9c60feb3a9ee850f76ac01bd7e47d1634f313613",
     "@vf/value-path-core": "github:Value-First-Team/vf-value-path-core#f70d4d2224245c71ca9e979f7804655157460927"
