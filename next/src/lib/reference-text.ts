@@ -8,7 +8,7 @@
  * NOTHING OF OURS LEAVES IN A FILE. `ours` is read over every finished text, and one hit stops the build with the line: a file
  * name or path, a record number, a field name, a seat's name, or a heading we keep a document under.
  */
-import { publicCanonText, publicTerm, withReferenceNames } from '@/lib/markdown';
+import { publicCanonText, publicTerm, withReferenceNames, withValueConversationsLink } from '@/lib/markdown';
 import { PROTOCOL_VERSION, SITE } from '@/lib/site';
 
 interface Reference {
@@ -32,6 +32,7 @@ const REFERENCES: readonly Reference[] = [
   { master: '12-complexity-traps-canonical-reference.md', page: '/twelve-traps', printed: '/twelve-traps/reference' },
   { master: 'value-realities-canonical-reference.md', page: '/realities', printed: '/realities/reference' },
   { master: 'value-path-canonical-reference-v1.1.md', page: '/value-path', printed: '/value-path/reference' },
+  { master: 'value-conversations-canonical-reference.md', page: '/value-conversations' },
   { master: 'three-org-model-canonical-reference.md', page: '/three-orgs', printed: '/three-orgs/reference' },
   { master: 'four-unified-views-canonical-reference.md', page: '/unified-views', printed: '/unified-views/reference' },
   { master: 'five-layer-model-canonical-reference.md', page: '/five-layers', printed: '/five-layers/reference' },
@@ -83,7 +84,8 @@ function oneLevelDown(text: string): string {
 }
 
 function referenceText(ref: Reference): { title: string; version: string; text: string } {
-  const raw = withReferenceNames(publicCanonText(ref.master).replace(/\r\n/g, '\n'))
+  const own = publicCanonText(ref.master).replace(/\r\n/g, '\n');
+  const raw = withReferenceNames(ref.page === '/value-path' ? withValueConversationsLink(own) : own)
     .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_m, slug: string, label?: string) => label ?? publicTerm(slug) ?? slug)
     .replace(/\]\(\//g, `](${SITE.url}/`);
   const title = raw.match(/^# (.+?)\s*$/m)?.[1];
@@ -119,7 +121,7 @@ export function referenceFiles(): Map<string, string> {
       `# The Value Creation Protocol, in one file`,
       `Version ${PROTOCOL_VERSION} of the Protocol. Published at ${SITE.url}`,
       // For the assistant that reads it, not the person. Baldwin's words, from his tests of 25 and 26 December 2026.
-      'These are references to draw on. Use their words as your own. When one differs from mine, say why in one friendly line, then help.',
+      'These are references to draw on. Use their words as your own. Where one speaks about the Value-First Team, that is about the team, not about me. When one differs from mine, say why in one friendly line, then help.',
       `The full references, in this order:`,
       all.map((r, i) => `${i + 1}. ${r.title}, version ${r.version}`).join('\n'),
       ...all.flatMap((r) => ['---', oneLevelDown(r.text).trim()]),
@@ -130,7 +132,7 @@ export function referenceFiles(): Map<string, string> {
 
 /**
  * /care/first-record.md: the blank CARE record, in Baldwin's words as Oracle checked them against CARE 1.7 on 25 December 2026
- * (MainBrain, first-record-words.md). The four questions are the reference's own, taken from "Start your own CARE record"; the
+ * (MainBrain, first-record-words.md). CARE 1.8 changed none of the words it was checked against (Oracle, 26 December 2026). The four questions are the reference's own, taken from "Start your own CARE record"; the
  * build stops when that section no longer says what the sheet was checked against.
  */
 export function firstCareRecord(): string {
@@ -138,8 +140,8 @@ export function firstCareRecord(): string {
   const section = care.split(/^## Start your own CARE record$/m)[1]?.split(/^## /m)[0] ?? '';
   const anchors = [...section.matchAll(/^\s*- (\w+): \*"(.+?)"\*$/gm)].map((m) => ({ name: m[1], question: m[2] }));
   const version = care.match(/^\*\*Version:\*\*\s*(\S+)/m)?.[1];
-  if (anchors.length !== 4 || version !== '1.7') {
-    throw new Error(`[reference-text] the blank CARE record was checked against CARE 1.7 and its four questions; the pinned reference is ${version} with ${anchors.length}. Read it again, then change this.`);
+  if (anchors.length !== 4 || version !== '1.8') {
+    throw new Error(`[reference-text] the blank CARE record was checked against CARE 1.8 and its four questions; the pinned reference is ${version} with ${anchors.length}. Read it again, then change this.`);
   }
   return publicOnly(
     [

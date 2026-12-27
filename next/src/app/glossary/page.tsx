@@ -19,7 +19,7 @@ import { LEXICON, VCP_LANG, VALUE_GRAPH } from '@/lib/stack-layers';
 
 export const metadata: Metadata = {
   title: 'Glossary',
-  description: 'Every word of the Language of Value, each with a page of its own: the Protocol\'s own terms, the frameworks and their parts, and the words to stop saying.',
+  description: 'The Language of Value, word by word: the Protocol\'s own terms, the frameworks and their parts, and the words to stop saying.',
   openGraph: { url: SITE.url + '/glossary', images: ['/og/og-glossary.jpg'] },
   alternates: { canonical: SITE.url + '/glossary' },
 };
@@ -210,7 +210,7 @@ export default function GlossaryPage() {
   return (
     <>
       <JsonLd data={jsonLdDefinedTerms} />
-      <HubArchetype eyebrow="Reference" title="Glossary" lead="Every word of the Language of Value, with its one line. Open a word for its own page.">
+      <HubArchetype eyebrow="Reference" title="Glossary" lead="The words of the Language of Value, one line each. A linked word opens its own page.">
         <nav className="glossary-toc" aria-label="On this page">
           <ul className="glossary-toc-list">
             {GROUPS.map((g) => (

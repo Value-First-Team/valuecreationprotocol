@@ -15,7 +15,7 @@
  * build3-lov/proposal.md, on @vf/brand 0.178.0 and @vf/recipes 0.199.0). Each swap is a two-sided
  * SwapGameCard in canon's swap grammar (CARD-FACE-BINDING.md, Chris 2026-07-13: "front = the dead word →
  * back = the Value term + the one-line why"); each trap is the trap card Chris approved (2026-09-28), and
- * Tokenmaxxing its own painted term card. From 900px the cards stand in a grid; below it each is a column
+ * a trap that is only a word has its own painted term card. From 900px the cards stand in a grid; below it each is a column
  * card. Both are in the server HTML and CSS shows one. Every picture is drawn from the card-art table this
  * build resolved (CardArtTableProvider), at its exact registry version; no address is written here. The
  * pack text the install block shows is untouched: it still carries every trap's line and its "Watch for:".
@@ -83,6 +83,11 @@ export default async function LanguageOfValuePage() {
   // canonical artifact at build time so the visible text, the copied text, and
   // the downloaded file are byte-identical and can never drift.
   const pasteText = readFileSync(join(process.cwd(), 'public', 'language-of-value.md'), 'utf8');
+  // The rules' "Two limits" paragraph (Chris, 2026-12-26), shown under the reflex in the rules' own words: read, never typed.
+  const limits = pasteText.split(/\r?\n/).filter((line) => line.startsWith('Two limits. '));
+  if (limits.length !== 1) {
+    throw new Error(`language-of-value.md carries ${limits.length} "Two limits" paragraphs, not one. Refresh it from canon's rules file.`);
+  }
 
   // The cards. The table is the one this build resolved; the joins send the two framework words to their
   // place on this site's framework pages, with Natural Value Flow's episode, from the media join the
@@ -159,6 +164,7 @@ export default async function LanguageOfValuePage() {
               ))}
             </ol>
             <p>{REFLEX_DISCIPLINE}</p>
+            <p>{limits[0]}</p>
 
             <h2>The swaps — say this, not that</h2>
             <p>

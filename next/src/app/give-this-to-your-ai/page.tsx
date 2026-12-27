@@ -1,5 +1,6 @@
 /** /give-this-to-your-ai — the files a reader loads into their own assistant, and one question to check it worked. Baldwin's words. */
 // hand-roll-exempt: prose, a list and a table in the .canon-prose vocabulary vcp-archetypes.css dresses, as /terms is; no control.
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { JsonLd } from '@/components/JsonLd';
@@ -18,8 +19,29 @@ export const metadata: Metadata = {
 /** How to load it, as the page prints it and as its data says it. */
 const STEPS = [
   'Download the file.',
-  "Add it to a project as a file, or attach it to a conversation. The rules are short enough to paste into your assistant's standing instructions instead.",
+  "Add it to a project as a file, or attach it to a conversation. The rules are short enough to paste into your assistant's standing instructions instead. They cover the words and the traps, not the rest of the Protocol.",
   'Start a new conversation in that project, or ask in the one where you attached it.',
+];
+
+/** Which files a job needs, when the one file is too long to load. Each name opens its plain-text file. */
+const VALUE_PATH = { name: 'Value Path', href: '/value-path.md' };
+const TRAPS = { name: 'Twelve Complexity Traps', href: '/twelve-traps.md' };
+const VALUE_ACCOUNTING = { name: 'Value Accounting', href: '/value-accounting.md' };
+const JOBS: { job: string; files: { name: string; href: string; before?: string }[] }[] = [
+  {
+    job: 'Setting up stages in your customer system',
+    files: [VALUE_PATH, { name: 'Interest Pipeline', href: '/interest-pipeline.md' }, { name: 'Four Unified Views', href: '/unified-views.md' }],
+  },
+  {
+    job: 'Looking after someone after they commit',
+    files: [VALUE_PATH, { before: 'the ', name: 'Value Conversations', href: '/value-conversations.md' }, { name: 'Value Loop', href: '/value-loop.md' }, TRAPS],
+  },
+  { job: 'Setting or checking a goal', files: [TRAPS, VALUE_ACCOUNTING] },
+  { job: 'Saying whether something worked', files: [VALUE_ACCOUNTING, { name: 'CARE', href: '/care.md' }] },
+  {
+    job: "Setting up your team's assistants",
+    files: [{ before: 'the ', name: 'Language of Value rules', href: '/language-of-value.md' }, { name: 'Five Core Beliefs', href: '/beliefs.md' }, VALUE_ACCOUNTING],
+  },
 ];
 
 const howToLd = {
@@ -77,9 +99,33 @@ export default function GiveThisToYourAiPage() {
           ))}
         </ol>
         <p>
-          The one file is long, about 45,000 words. If your assistant won&apos;t take it, load the rules and then the one
-          framework you&apos;re working on.
+          The one file is long, about 45,000 words. If your assistant won&apos;t take it, load the rules and then the
+          frameworks your job needs:
         </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Your job</th>
+              <th scope="col">Start with</th>
+            </tr>
+          </thead>
+          <tbody>
+            {JOBS.map(({ job, files }) => (
+              <tr key={job}>
+                <td>{job}</td>
+                <td>
+                  {files.map((f, i) => (
+                    <Fragment key={f.href}>
+                      {i > 0 && ', '}
+                      {f.before}
+                      <a href={f.href}>{f.name}</a>
+                    </Fragment>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         <h2>Check that it worked</h2>
         <p>Ask it:</p>
@@ -111,7 +157,7 @@ export default function GiveThisToYourAiPage() {
               <td>
                 <a href="/lexicon.md">Lexicon</a>, <a href="/vcp-lang.md">VCP-Lang</a> and <a href="/value-graph.md">Value Graph</a>
               </td>
-              <td>You&apos;re setting up records or software that has to follow the Protocol exactly</td>
+              <td>You&apos;re setting up records or software to follow the Protocol. It publishes no field list, so you name your own fields</td>
             </tr>
             <tr>
               <td>

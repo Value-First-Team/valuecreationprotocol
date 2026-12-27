@@ -34,24 +34,28 @@ const linksPromises = new Map<FrameworkKey, Promise<FrameworkLinksRead>>();
 /**
  * ONE READ AT A TIME, AND A BUSY HUBSPOT WAITED OUT. /methodology asks for every framework at once, and
  * HubSpot's search answers "too many requests" when reads arrive together; the door passes that on as a 502. So this build's
- * reads queue behind each other, and a 502 is asked again after 2, 5, 10 and 15 seconds, except where the door says it read
+ * reads queue behind each other, and a 502 is asked again up to seven times with growing pauses, near three minutes in all
+ * (32 seconds was too short: three builds of 26 December 2026 stopped with HubSpot still busy). Not where the door says it read
  * HubSpot and could not see its control link, which waiting does not change. One that outlasts the waits fails the build.
+ * next.config.ts gives a page the time to wait that long. Each pause runs up to a quarter longer, so two workers that were
+ * refused together do not ask together again.
  *
  * THE WAITING HAPPENS INSIDE THE REQUEST. The kit keeps one answer for each address in a build, a refusal included, so asking
  * `aboutWork` again reads the same refusal back (the preview build of 1d510fb stopped on /care that way, 26 December 2026).
  * The signal keeps Next from answering a repeated request from memory while a page renders.
  */
-const BUSY_WAITS_MS = [2000, 5000, 10000, 15000] as const;
+const BUSY_WAITS_MS = [2000, 5000, 10000, 20000, 30000, 45000, 60000] as const;
 let readQueue: Promise<unknown> = Promise.resolve();
 
 const patientFetch: typeof fetch = async (input, init) => {
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(input, attempt === 0 ? init : { ...init, signal: new AbortController().signal });
-    const wait = BUSY_WAITS_MS[attempt];
-    if (res.status !== 502 || wait === undefined) return res;
+    const pause = BUSY_WAITS_MS[attempt];
+    if (res.status !== 502 || pause === undefined) return res;
     const refusal = (await res.clone().json().catch(() => null)) as { failure?: { code?: string } } | null;
     if (refusal?.failure?.code === 'control_failed') return res;
-    console.warn(`framework-media: HubSpot was busy (try ${attempt + 1}); asking again in ${wait} ms`);
+    const wait = Math.round(pause * (1 + 0.25 * Math.random()));
+    console.warn(`framework-media: HubSpot was busy (try ${attempt + 1} of ${BUSY_WAITS_MS.length + 1}); asking again in ${wait} ms`);
     await new Promise((r) => setTimeout(r, wait));
   }
 };

@@ -16,6 +16,8 @@ When you draft, reply, or plan — and a loaded word below shows up, from you or
 
 Two disciplines so this teaches instead of nags: speak in the Value-First words *by default* in your own writing, and surface the reframe **once**, when the word is actually load-bearing to the decision — not on every incidental mention.
 
+Two limits. When you quote a person, report what someone else does, or name a vendor's feature, reproduce their words exactly. A client who said leads is quoted saying leads. And a word that is an exact term in your own field, such as a chart's problem list or a target heart rate, keeps that meaning there.
+
 ## The swaps — say this, not that
 
 | Instead of… | Say | Because |
@@ -28,7 +30,7 @@ Two disciplines so this teaches instead of nags: speak in the Value-First words 
 | sales funnel *(campaign → conversion → revenue)* | **Value Loop** | value compounds in a loop; it isn't spent on the way down a funnel |
 | lead magnet / gated content | **Value-First Content** | content that helps whether or not they ever "convert" |
 | go-to-market / GTM | **Value Delivery** | you deliver value, you don't march on a market |
-| create value / add value | **Value Move** | a specific act that moves value toward someone |
+| "we created value" / "we added value" *(your own claim)* | **Value Move** | names what actually changed for someone else, not what you did |
 | value-added | **Value Enablement** | value you make possible for them, not a bolt-on extra |
 | capture value | **Value Realized** | value is realized when a person confirms it, not captured from them |
 | capturing value *(as a mindset)* | **Natural Value Flow** | value flows when you stop trying to trap it |
@@ -53,8 +55,7 @@ These are named patterns, not just words. When the work starts reaching for one,
 - **The Qualification Trap** — artificial gates and scoring to filter people before you've served them. (Watch for: "BANT," "SQL," "disqualify.")
 - **The Lead Magnet Trap** — gating real help as bait for contact information.
 - **The Advertising Trap** — fighting for attention through interruption instead of earning it with value.
-- **The Measurement Trap** — optimizing activity metrics that feel productive but prove nothing changed for a human. (Watch for: vanity metrics, a dashboard treated as proof.)
-- **Tokenmaxxing (the Trend Trap)** — the AI-era face of the Measurement Trap: counting the volume of AI consumed (tokens, prompts, seats) as if usage were the proof of value. (Watch for: token spend as a flex, closed-ticket-maxxing, saved-hours-maxxing — all volume dressed as value.)
+- **The Measurement Trap** — optimizing activity metrics that feel productive but prove nothing changed for a human. (Watch for: vanity metrics, a dashboard treated as proof.) Its AI-era face is tokenmaxxing: counting the AI consumed (tokens, prompts, seats) as if usage were the proof of value. (Watch for: token spend as a flex, closed-ticket-maxxing, saved-hours-maxxing.)
 - **The Managed Services Trap** — building on client dependency instead of client capability. (Watch for: "we'll just run it for you" as the whole model.)
 - **The ERP Trap** — forcing the business to conform to rigid software instead of the reverse. (Watch for: "one system to rule them all," "rip and replace.")
 - **The SaaS Trap** — every new tool solves one thing and adds three coordination problems. (Watch for: "there's a tool for that" as the reflex.)
