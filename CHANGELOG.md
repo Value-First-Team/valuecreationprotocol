@@ -1100,15 +1100,18 @@ Revert target: `dpl_ATxmtXyjPvJrdsFgVKtwAqs7Zris` (`90969d9`), the entry above, 
 
 Revert target: `dpl_9kGU8bMRYgnKupVZcbnLyC9Bbahm` (`f18450f`), the production deployment serving before this push.
 
-## 2026-12-27 — deploy 9baf17b
+## 2026-12-27 — deploy 75aaeb7
 **Breaking:** No.
 **Consumer action:** None. Every address is the same.
-**Commit:** `9baf17b`
-**Owner:** showcase (for V; faults found by Baldwin, Mirror and Lookout)
+**Commit:** `75aaeb7`
+**Owner:** showcase (for V; faults found by Baldwin, Mirror and Lookout; the HCP facts and the Value Graph line by Oracle)
 
 **Small faults found in the reading of 26 December 2026, fixed.**
 
 - **`/` and `/protocol-stack`:** the owner of MCP reads "Agentic AI Foundation". Anthropic gave MCP to it, under the Linux Foundation, on 9 December 2025 (linuxfoundation.org/press, anthropic.com/news).
+- **The Human Context Protocol:** on `/` and `/protocol-stack` its owner reads "Loyal Agents initiative", and its status "Working draft" ("HCP-Lang · Mar 2026" had no source). Every HCP link opens the specification, github.com/loyalagents/hcp-spec: the banner on every page, both cards and `/positioning`. They opened humancontextprotocol.com, now a company's product. `/privacy` names the new address.
+- **`/value-graph`:** the companion line names the Protocol's reference without its old number, v1.0.
+- **`/teach`:** three sentences from the reference say what TEACH is, above its card.
 - **`/value-loop`:** the "See also" line is off. It opened a page about something else.
 - **`/hubspot-cvp`:** "See also: HubSpot CVP" opens valuefirstteam.com's page on the Customer Value Platform on HubSpot. It opened a page about how the work goes.
 - **`/terms`:** the last line reads "They are not legal advice."
