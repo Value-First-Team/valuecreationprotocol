@@ -78,7 +78,7 @@ const PROTOCOL_TERMS: ReadonlyArray<{ term: string; word?: string; def: string; 
   },
   {
     term: 'Value Activated',
-    def: 'The commercial state in which value has started flowing — what an industrial-age protocol would call "closed-won." Replaces the closing vocabulary because the relationship is beginning, not ending.',
+    def: 'The client has said yes, and their yes is on record. The work can begin. Value received is shown later, by the client\'s own word. It replaces "closed-won" because the relationship is beginning, not ending.',
   },
   {
     term: 'Mutual Value Creation',
