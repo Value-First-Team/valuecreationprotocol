@@ -71,14 +71,14 @@ if (!bannerLabel.endsWith(`· v${PROTOCOL_VERSION}`)) {
 }
 
 /**
- * THE FOOTER'S LINKS (26 December 2026). The preset's columns, with this site's two settings over them:
+ * THE FOOTER'S LINKS (26 December 2026). The preset's columns, with this site's three settings over them:
  * /the-protocol follows the home link in "The protocol", under the page's own title; and Office Hours is off, because
- * the program ended on 14 December 2026. Each does nothing once the preset says the same, so a later repin is safe.
+ * the program ended on 14 December 2026; the positioning paper is off with its page. Each does nothing once the preset says the same, so a later repin is safe.
  */
 const PROTOCOL_PAGE = { label: 'What the Value Creation Protocol is', href: '/the-protocol' };
 
 const footerColumns = preset.shellConfig.footerColumns.map((column) => {
-  const items = column.items.filter((item) => item.label !== 'Office Hours');
+  const items = column.items.filter((item) => item.label !== 'Office Hours' && item.href !== '/positioning');
   if (column.id !== 'protocol' || items.some((item) => item.href === PROTOCOL_PAGE.href)) return { ...column, items };
   return { ...column, items: [...items.slice(0, 1), PROTOCOL_PAGE, ...items.slice(1)] };
 });

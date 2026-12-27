@@ -2,7 +2,7 @@
  * THE PROTOCOL'S OWN REFERENCE, AS /the-protocol PRINTS IT. Server only (build time).
  *
  * Which parts, and in what order, is Oracle's (MainBrain, the-protocol/what-belongs-on-it.md, 25 December 2026). Every passage is
- * read out of the reference in the pinned canon snapshot, with its team-only parts out; none is typed. What this file changes is
+ * read out of the reference in the pinned canon snapshot, with its team-only parts out; none is typed but the first paragraph of "Why VCP Exists". What this file changes is
  * never a word: a part that sits under "What is VCP?" there is a section of its own here, and names the reader can follow are links.
  *
  * LOUD ON PURPOSE. A part that is missing, or a list that is longer or shorter than the one that was read, stops the build.
@@ -64,9 +64,16 @@ function encodingStack(): string {
   return text.replace(see, links.reduce((line, [words, page]) => linked(line, words, words.replace(/^the (.+)$/, `the [$1](${page})`)), see));
 }
 
+/**
+ * The first paragraph of "Why VCP Exists" on this page: two sentences of the retired positioning paper, as they stood in it,
+ * put here when /positioning came down. The reference does not hold them, so they are typed; its own text follows them.
+ */
+const WHY_FIRST =
+  'The point is what capability makes possible for the humans on both sides of it — the customers being served, the teams doing the serving, the organizations holding the whole thing together. Capability without a way to direct it toward value is just velocity in a random direction.';
+
 const SECTIONS: ReadonlyArray<readonly [title: string, text: string]> = [
   ['VCP in the Protocol Stack', part(/^### VCP in the Protocol Stack$/)],
-  ['Why VCP Exists', part(/^### Why VCP Exists$/)],
+  ['Why VCP Exists', `${WHY_FIRST}\n\n${part(/^### Why VCP Exists$/)}`],
   ['What VCP Claims', claims()],
   ['What VCP Does Not Claim', notClaims()],
   ['VCP and the Encoding Stack', encodingStack()],

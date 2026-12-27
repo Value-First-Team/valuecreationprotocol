@@ -1,6 +1,6 @@
 /**
  * ManifestoArchetype — shared shell for the manifesto-class pages on vcp.com
- * (/manifestos/beyond-leads, /manifestos/value-led-growth, /positioning).
+ * (/manifestos/beyond-leads, /manifestos/value-led-growth).
  * React port of ManifestoArchetype.astro — same class names, styling in
  * vcp-archetypes.css. Server-safe.
  *

@@ -177,11 +177,6 @@ export const MANIFESTO_PAGES: Array<{ label: string; href: string; summary: stri
     href: '/manifestos/value-led-growth',
     summary: 'A manifesto for organizational transformation in the AI era.',
   },
-  {
-    label: 'A Positioning Paper',
-    href: '/positioning',
-    summary: 'Where VCP sits in the protocol stack.',
-  },
 ];
 
 /** The files made for a reader's own assistant, as /llms.txt lists them; every framework also has one at its address with `.md`. */
@@ -233,7 +228,7 @@ export const ENCODING_PAGES: Array<{ label: string; href: string; summary: strin
  *
  * Peer slugs verified live on valuefirstteam.com as of 2026-05-12. Pages with
  * `peerSlug: null` are intentionally peerless — either vcp.com-only canon
- * (lexicon, vcp-lang, value-graph, encoding-stack, positioning, manifestos),
+ * (lexicon, vcp-lang, value-graph, encoding-stack, manifestos),
  * hub pages (methodology, manifestos, protocol-stack), or pages whose peer
  * has not yet shipped on valuefirstteam.com (flagged below).
  */
@@ -313,7 +308,6 @@ export const CROSS_CITATIONS: Record<string, CrossCitationEntry> = {
   '/vcp-lang': { peerSlug: null, note: 'vcp.com-only canon (encoding stack)' },
   '/value-graph': { peerSlug: null, note: 'vcp.com-only canon (encoding stack)' },
   '/encoding-stack': { peerSlug: null, note: 'vcp.com-only canon' },
-  '/positioning': { peerSlug: null, note: 'vcp.com-only canon (protocol positioning)' },
   '/manifestos/beyond-leads': { peerSlug: null, note: 'vcp.com-only canon (manifesto)' },
   '/manifestos/value-led-growth': { peerSlug: null, note: 'vcp.com-only canon (manifesto)' },
 

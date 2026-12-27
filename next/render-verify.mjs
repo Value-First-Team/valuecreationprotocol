@@ -58,7 +58,7 @@ async function main() {
     { name: 'home', path: '/' },
     { name: 'canon-beliefs', path: '/beliefs' },
     { name: 'spec-lexicon', path: '/lexicon' },
-    { name: 'manifesto-positioning', path: '/positioning' },
+    { name: 'manifesto-beyond-leads', path: '/manifestos/beyond-leads' },
     { name: 'hub-methodology', path: '/methodology' },
     { name: 'language-of-value', path: '/language-of-value' },
   ];

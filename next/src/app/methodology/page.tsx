@@ -160,7 +160,7 @@ export default async function MethodologyPage() {
           <h2 className="hub-group-title" id="hub-group-papers">
             Papers
           </h2>
-          <p className="hub-group-note">Three long-form arguments for why the protocol exists.</p>
+          <p className="hub-group-note">{countWordCapital(MANIFESTO_PAGES.length)} long-form arguments for why the protocol exists.</p>
           <ul className="hub-grid">
             {MANIFESTO_PAGES.map((paper) => (
               <li key={paper.href}>

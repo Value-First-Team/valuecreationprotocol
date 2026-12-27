@@ -85,7 +85,7 @@ const GROUPS: Group[] = [
   { id: 'hubs', label: '§ 02 · Hubs', title: 'Hubs', note: 'Three wayfinding surfaces that index the canon. Pick the one that matches what you are trying to do.', routes: HUBS },
   { id: 'methodology', label: '§ 03 · Methodology canon', title: 'Methodology canon', note: `${countWordCapital(METHODOLOGY_PAGES.length)} canon pages — the operating principles, frameworks, patterns and implementation guidance the protocol encodes.`, routes: METHODOLOGY },
   { id: 'encoding', label: '§ 04 · Encoding stack', title: 'Encoding stack', note: 'The substrate that makes VCP machine-parseable. Three layers — the Lexicon, VCP-Lang and the Value Graph — plus a short overview.', routes: ENCODING },
-  { id: 'manifestos', label: '§ 05 · Manifestos', title: 'Manifestos', note: 'Three long-form arguments for why the protocol exists.', routes: MANIFESTOS },
+  { id: 'manifestos', label: '§ 05 · Manifestos', title: 'Manifestos', note: `${countWordCapital(MANIFESTO_PAGES.length)} long-form arguments for why the protocol exists.`, routes: MANIFESTOS },
   { id: 'reference', label: '§ 06 · Reference', title: 'Reference', note: 'What the Protocol is, the protocol as files for your own AI, and the vocabulary as an installable pack and a defined-term glossary.', routes: REFERENCE },
   { id: 'sitemap', label: '§ 07 · This page', title: 'This page', note: 'The wayfinding-of-wayfinding. Machine-readable companion linked below.', routes: SITEMAP_SELF },
 ];

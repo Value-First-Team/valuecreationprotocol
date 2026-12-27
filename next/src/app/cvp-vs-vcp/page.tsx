@@ -86,8 +86,8 @@ export default function CvpVsVcpPage() {
             <p className="canon-record-body">When you hear &ldquo;VCP,&rdquo; think methodology.</p>
             <ul className="canon-record-tags">
               <li>
-                <a href="/positioning" className="canon-record-tag">
-                  <span className="canon-record-tag-label">read</span>VCP positioning paper
+                <a href="/the-protocol" className="canon-record-tag">
+                  <span className="canon-record-tag-label">read</span>What the Value Creation Protocol is
                 </a>
               </li>
             </ul>
@@ -138,7 +138,7 @@ export default function CvpVsVcpPage() {
               <a href="/hubspot-cvp">HubSpot as CVP</a> — the current best-fit implementation
             </li>
             <li>
-              <a href="/positioning">VCP positioning paper</a> — where VCP sits in the protocol stack
+              <a href="/the-protocol">What the Value Creation Protocol is</a> — where VCP sits in the protocol stack
             </li>
             <li>
               <a href="/encoding-stack">Encoding stack</a> — what makes VCP machine-parseable

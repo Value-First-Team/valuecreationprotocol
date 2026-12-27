@@ -36,12 +36,12 @@ const PATHWAYS: Pathway[] = [
   {
     num: '§ 01 · Read',
     title: 'Read',
-    body: 'Start here if you are new: the home page for what it is, the methodology for how it works, and the positioning paper for why.',
+    body: 'Start here if you are new: the home page for what it is, the methodology for how it works, and the Protocol\'s own page for why.',
     links: [
       { label: 'Protocol home', href: '/' },
       { label: 'Give this to your AI', href: '/give-this-to-your-ai' },
       { label: 'Methodology', href: '/methodology' },
-      { label: 'Positioning paper', href: '/positioning' },
+      { label: 'What the Value Creation Protocol is', href: '/the-protocol' },
       { label: 'Glossary', href: '/glossary' },
     ],
   },

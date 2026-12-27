@@ -8,7 +8,6 @@
 // so the layout stays as it renders today.
 import type { Metadata } from 'next';
 import { ProtocolStack } from '@vf/brand';
-import { TextLink } from '@vf/ui';
 import { ProtocolMark } from '@/components/ProtocolMark';
 import { SITE, PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 import { HubArchetype } from '@/components/HubArchetype';
@@ -39,7 +38,7 @@ const PROTOCOLS: ProtocolCard[] = [
     band: 'mcp',
     id: 'MCP',
     name: 'Model Context Protocol',
-    scope: 'The capability layer. How AI systems reach tools, data, and external context — capability surfaces that make models operate against arbitrary software substrates.',
+    scope: 'The capability layer. MCP standardizes how AI models connect to the systems where work actually happens.',
     owner: 'Agentic AI Foundation',
     status: 'Released · 2024',
     href: PROTOCOL_PEERS.mcp.url,
@@ -50,7 +49,7 @@ const PROTOCOLS: ProtocolCard[] = [
     band: 'hcp',
     id: 'HCP',
     name: 'Human Context Protocol',
-    scope: 'The human-context layer. How AI systems represent and respect human intent, authority, preferences, and history — so capability never gets aimed at the wrong audience.',
+    scope: "The human-context layer. HCP is a draft standard for how a person's context and preferences travel with them across AI systems. A preference layer the individual owns.",
     owner: 'Loyal Agents initiative',
     status: 'Working draft',
     href: PROTOCOL_PEERS.hcp.url,
@@ -127,12 +126,6 @@ export default function ProtocolStackPage() {
             </li>
           ))}
         </ul>
-
-        <p className="hub-more">
-          <TextLink href="/positioning" standalone>
-            Read the positioning paper
-          </TextLink>
-        </p>
 
         <ProtocolStack titleAs="p" className="hub-figure" />
       </HubArchetype>
