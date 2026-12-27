@@ -1118,3 +1118,24 @@ Revert target: `dpl_9kGU8bMRYgnKupVZcbnLyC9Bbahm` (`f18450f`), the production de
 - **Share picture:** the pages with no picture of their own send the site's current one, `/og/vcp-share.png`. They sent the older `og-default.jpg`: `/five-layers`, `/interest-pipeline`, `/value-accounting`, `/care`, the full references without a card, `/give-this-to-your-ai` and `/sitemap`. `og-five-layers.png` stays unused: it prints Layer 4's old name.
 
 Revert target: `dpl_87QGQRxYN8SAu6bYQ3Mf9FFnzZ8d` (`e02cedc`), the production deployment serving before this push.
+
+## 2026-12-27 — deploy 10e00cc
+**Breaking:** No.
+**Consumer action:** None. Every address is the same; one is new.
+**Commit:** `10e00cc`
+**Owner:** showcase (for V; words by Oracle and Baldwin, approved by Chris on 26 December 2026; packages by Lathe and Motif)
+
+**The fixes from the outside AI test: five assistants used the Protocol for a made-up organization each, and these are the lines that led them wrong.** The words are in MainBrain, `tonight-26-december/approved-words.md`.
+
+- **`/value-conversations`, a new page:** the reference for the Value Conversations, printed whole. It is also at `/value-conversations.md` and in `/value-creation-protocol.md` after the Value Path, on `/methodology`, `/sitemap`, `/sitemap.xml`, `/llms.txt` and `/for-agents.md`. The Value Path's reference links to it.
+- **Seven references at new versions:** the Value Path 1.9, Value Accounting 2.8, CARE 1.8, the Interest Pipeline 1.6, the Four Unified Views 2.3, the Lexicon 1.4 and VCP-Lang 1.1, on their pages and in their text files. Two notes to ourselves are out of TEACH's.
+- **`/hubspot-cvp` at 1.4:** Breeze Assistant by its name, prices dated December 2025, a note to ourselves out.
+- **`/positioning`:** the paragraph on a retired program is out.
+- **`/give-this-to-your-ai`:** a table of which files to start with for each job, and what the rules do not cover. Builders are told the Protocol publishes no field list.
+- **`/language-of-value`:** 24 swaps and 12 traps, and two limits, on the page and in the rules file: quote people exactly, and an exact word in your own field keeps its meaning. The Value Ladder swap and its link to valuefirstteam.com are gone.
+- **`/manifestos/beyond-leads`:** a dated note on today's stage names. The section promising tools that are not there is out.
+- **`/llms.txt`:** the files for an assistant are listed near the top.
+- **The build waits for a busy HubSpot:** up to seven more tries over about three minutes, where it gave up after 32 seconds. It still stops, by name, if HubSpot stays busy.
+- **Packages:** `@vf/value-path-core` 1.3.1 (`f70d4d2`), `@vf/brand` 1.10.1 (`0e528f5`).
+
+Revert target: `dpl_EKQoPhKgvQHkhWkxjnbomykFzknf` (`984a226`), the production deployment serving before this push.
