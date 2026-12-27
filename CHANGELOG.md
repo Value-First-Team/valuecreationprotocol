@@ -1099,3 +1099,19 @@ Revert target: `dpl_ATxmtXyjPvJrdsFgVKtwAqs7Zris` (`90969d9`), the entry above, 
 - The two footer changes are this site's settings over the shared list (`next/src/lib/shell-config.ts`). No package moved.
 
 Revert target: `dpl_9kGU8bMRYgnKupVZcbnLyC9Bbahm` (`f18450f`), the production deployment serving before this push.
+
+## 2026-12-27 — deploy 9baf17b
+**Breaking:** No.
+**Consumer action:** None. Every address is the same.
+**Commit:** `9baf17b`
+**Owner:** showcase (for V; faults found by Baldwin, Mirror and Lookout)
+
+**Small faults found in the reading of 26 December 2026, fixed.**
+
+- **`/` and `/protocol-stack`:** the owner of MCP reads "Agentic AI Foundation". Anthropic gave MCP to it, under the Linux Foundation, on 9 December 2025 (linuxfoundation.org/press, anthropic.com/news).
+- **`/value-loop`:** the "See also" line is off. It opened a page about something else.
+- **`/hubspot-cvp`:** "See also: HubSpot CVP" opens valuefirstteam.com's page on the Customer Value Platform on HubSpot. It opened a page about how the work goes.
+- **`/terms`:** the last line reads "They are not legal advice."
+- **Share picture:** the pages with no picture of their own send the site's current one, `/og/vcp-share.png`. They sent the older `og-default.jpg`: `/five-layers`, `/interest-pipeline`, `/value-accounting`, `/care`, the full references without a card, `/give-this-to-your-ai` and `/sitemap`. `og-five-layers.png` stays unused: it prints Layer 4's old name.
+
+Revert target: `dpl_87QGQRxYN8SAu6bYQ3Mf9FFnzZ8d` (`e02cedc`), the production deployment serving before this push.
