@@ -1175,10 +1175,10 @@ Revert target: `dpl_8rsFTnz5wqsCVvF5icFc8KjPwj2H` (`9772133`), the production de
 
 Revert target: `dpl_4nNRDVLjWb3CJkJLE1s2TiUiq1NL` (`2208df1`), the production deployment serving before this push.
 
-## 2026-12-27 — deploy 8373264
+## 2026-12-27 — deploy 7256d8c
 **Breaking:** No. `/glossary/configuration-over-customization` forwards for good to `/glossary/context-before-build`.
 **Consumer action:** None. Every old address still works.
-**Commit:** `8373264`
+**Commit:** `7256d8c`
 **Owner:** showcase (for V; the claim and No Fit by Chris, wording by Oracle, packages by Lathe and Motif, search faults by Lookout)
 
 **The Protocol's third claim is Context Before Build,** where it was Configuration Over Customization (Chris, 26 December 2026). The Protocol stays at 1.0; its reference is 1.4. The words are in MainBrain, `2026-12-26-protocol-walk/CLAIM-THREE.md`.
@@ -1193,6 +1193,6 @@ Revert target: `dpl_4nNRDVLjWb3CJkJLE1s2TiUiq1NL` (`2208df1`), the production de
 - **Links that went through a forward open their page:** GitHub in the footer and on `/engagement`, two Unified Views' decks and guides on `/unified-views`, valuefirstteam.com's Customer Value Platform page on `/cvp-vs-vcp`, and `/unified-views/wizard`.
 - **`/language-of-value`:** TEACH's line is its reference's own two sentences.
 - **`/teach/reference` and `/three-orgs/reference`** say the positioning paper they cite was retired.
-- **Packages:** `@vf/value-path-core` 1.4.0 (`c78901b`), `@vf/brand` 1.12.0, `@vf/recipes` 1.18.0.
+- **Packages:** `@vf/value-path-core` 1.4.0 (`c78901b`), `@vf/brand` 1.12.0 (`2fc37f7`), `@vf/recipes` 1.18.0 (`e84616d`).
 
-Revert target: `dpl_9ZJJLYZCWw2zvVRjwXPF3RZvr4Te` (`0397c3b`), the production deployment serving when this was built. A release that finds another one live names that one here.
+Revert target: `dpl_9ZJJLYZCWw2zvVRjwXPF3RZvr4Te` (`0397c3b`), the production deployment serving before this push.
