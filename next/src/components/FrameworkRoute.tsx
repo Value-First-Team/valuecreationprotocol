@@ -132,6 +132,7 @@ import {
   frameworkSiblingCard,
 } from '@vf/site-kit/framework';
 import { SHARE_PICTURE, SITE } from '@/lib/site';
+import { teachOpening } from '@/lib/opening-lists';
 import { addressesOf } from '@/lib/plain-text';
 import { CanonArchetype } from '@/components/CanonArchetype';
 import { JsonLd } from '@/components/JsonLd';
@@ -366,6 +367,7 @@ export async function FrameworkRoute({ framework }: { framework: FrameworkKey })
               // on this page's own tokens, above the spec strip.
               opening: (
                 <>
+                  {framework === 'teach-values' && <p className="canon-lead mb-8 mt-0 md:mb-10">{teachOpening()}</p>}
                   <FrameworkStageFor framework={framework} media={media} />
                   <FrameworkLede framework={framework} className="mt-8 md:mt-10" />
                 </>

@@ -160,7 +160,7 @@ export default function PrivacyPage() {
 
         <h2>Links away from this site</h2>
         <p>
-          This site links to the homes of the MCP and HCP protocols (modelcontextprotocol.io, humancontextprotocol.com),
+          This site links to the homes of the MCP and HCP protocols (modelcontextprotocol.io, github.com/loyalagents/hcp-spec),
           to the implementing firm at valuefirstteam.com, to other sites in the Value-First
           constellation, and to GitHub. Each has its own privacy practices and its own notice. This
           one covers valuecreationprotocol.com.

@@ -47,7 +47,7 @@
 
 import { CONSTELLATION_PRESETS } from '@vf/site-kit/registry';
 import type { SiteShellConfig } from '@vf/site-kit/types';
-import { PROTOCOL_VERSION } from '@/lib/site';
+import { PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 
 const preset = CONSTELLATION_PRESETS['vcp'];
 
@@ -87,5 +87,11 @@ if (!footerColumns.some((column) => column.items.some((item) => item.href === PR
   throw new Error("CONSTELLATION_PRESETS['vcp'] has no 'protocol' footer column, so the footer would lose its link to /the-protocol.");
 }
 
+/** The banner's Human Context Protocol link opens the specification, as every other HCP link here does; the rest of the banner is the preset's. */
+const headerHat = preset.shellConfig.headerHat && {
+  ...preset.shellConfig.headerHat,
+  links: preset.shellConfig.headerHat.links?.map((link) => (link.label === PROTOCOL_PEERS.hcp.name ? { ...link, href: PROTOCOL_PEERS.hcp.url } : link)),
+};
+
 /** The search box keeps to its icon until 1280px: from 1024 the full menu leaves its words no room (Motif, 26 December 2026). */
-export const SHELL_CONFIG: SiteShellConfig = { ...preset.shellConfig, footerColumns, searchWordsFrom: 'xl' };
+export const SHELL_CONFIG: SiteShellConfig = { ...preset.shellConfig, headerHat, footerColumns, searchWordsFrom: 'xl' };

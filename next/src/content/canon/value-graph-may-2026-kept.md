@@ -14,4 +14,4 @@ The Value Graph sits at the top of the stack because it is where the methodology
 - The platform-agnostic discipline — the specification does not dictate implementation.
 - The openness of the specification — published publicly, freely usable.
 
-**Companion documents:** VCP Canonical Reference v1.0 (which establishes the encoding stack), [Value-First Lexicon](/lexicon) (Layer A), [VCP-Lang](/vcp-lang) (Layer B).
+**Companion documents:** VCP Canonical Reference (which establishes the encoding stack), [Value-First Lexicon](/lexicon) (Layer A), [VCP-Lang](/vcp-lang) (Layer B).

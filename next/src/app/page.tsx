@@ -27,7 +27,7 @@ import { Button } from '@vf/ui';
 import { countWordCapital } from '@vf/brand/methodology';
 import { PageVideoSpot, WHAT_IS_VALUE_FIRST_WORDS, whatIsValueFirst80Percent } from '@vf/site-kit/video';
 import { ProtocolMark } from '@/components/ProtocolMark';
-import { SHARE_PICTURE, SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES, ENCODING_PAGES, PROTOCOL_VERSION } from '@/lib/site';
+import { SHARE_PICTURE, SITE, METHODOLOGY_PAGES, MANIFESTO_PAGES, ENCODING_PAGES, PROTOCOL_PEERS, PROTOCOL_VERSION } from '@/lib/site';
 import { addressesOf } from '@/lib/plain-text';
 import { JsonLd } from '@/components/JsonLd';
 
@@ -59,8 +59,8 @@ const PEER_PROTOCOLS = [
     id: 'HCP',
     name: 'Human Context Protocol',
     desc: 'The human-context layer. Human intent, authority, and history.',
-    owner: 'community',
-    href: 'https://humancontextprotocol.com',
+    owner: 'Loyal Agents initiative',
+    href: PROTOCOL_PEERS.hcp.url,
     band: 'hcp' as const,
   },
   {

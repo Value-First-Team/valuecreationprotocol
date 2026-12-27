@@ -1,7 +1,7 @@
 /**
  * Site-wide constants for valuecreationprotocol.com
  *
- * The protocol home. A peer to modelcontextprotocol.io and humancontextprotocol.com.
+ * The protocol home. A peer to modelcontextprotocol.io and the Human Context Protocol.
  * Reads as calm, technical, direct. Not a sales surface.
  */
 import { canonPageSource, type CanonPageSource, type MethodologyFrameworkKey } from '@vf/brand/methodology';
@@ -52,10 +52,12 @@ export const PROTOCOL_PEERS = {
     url: 'https://modelcontextprotocol.io',
     role: 'capability',
   },
+  // The specification itself. humancontextprotocol.com is a company's product and names neither the specification nor its
+  // editors (Oracle, 26 December 2026).
   hcp: {
     name: 'Human Context Protocol',
     short: 'HCP',
-    url: 'https://humancontextprotocol.com',
+    url: 'https://github.com/loyalagents/hcp-spec',
     role: 'human context',
   },
 } as const;

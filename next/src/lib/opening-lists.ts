@@ -217,6 +217,12 @@ export function referenceDate(file: string): { version: string; effective: strin
 
 const TEACH = 'teach-values-canonical-reference.md';
 
+/** What TEACH is, in canon's own opening sentences. Its page opens on a card, so these stand above it. */
+export const teachOpening = (): string =>
+  new Reader(TEACH, publicCanonText(TEACH)).words(
+    'The TEACH Values are five pairs, both halves held at once. They are operating posture: how anyone, human or AI, shows up while doing Value-First work. They are not the methodology (what we do) and not the philosophy (what we believe).',
+  );
+
 /** The opening list of a framework; `groups` is empty for TEACH, whose stage already draws it, and its closing line stays. */
 export function openingList(framework: FrameworkKey): OpeningList {
   if (framework === 'teach-values') {

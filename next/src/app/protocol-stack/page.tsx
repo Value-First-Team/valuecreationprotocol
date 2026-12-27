@@ -51,10 +51,10 @@ const PROTOCOLS: ProtocolCard[] = [
     id: 'HCP',
     name: 'Human Context Protocol',
     scope: 'The human-context layer. How AI systems represent and respect human intent, authority, preferences, and history — so capability never gets aimed at the wrong audience.',
-    owner: 'Community',
-    status: 'HCP-Lang · Mar 2026',
+    owner: 'Loyal Agents initiative',
+    status: 'Working draft',
     href: PROTOCOL_PEERS.hcp.url,
-    linkLabel: 'humancontextprotocol.com',
+    linkLabel: PROTOCOL_PEERS.hcp.url.replace('https://', ''),
     external: true,
   },
   {
