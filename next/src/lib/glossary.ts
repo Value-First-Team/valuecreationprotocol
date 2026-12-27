@@ -12,6 +12,7 @@ import type { TermBodyBlock, VocabTerm } from '@vf/recipes/vocabulary';
 import { viewAddressOf, viewKeyOf } from '@vf/site-kit/view-address';
 import BODIES from '@/data/value-vocabulary-bodies.json';
 import VOCABULARY from '@/data/value-vocabulary.json';
+import { PAGE_DESCRIPTIONS } from '@/lib/page-descriptions';
 import { ENCODING_PAGES, METHODOLOGY_PAGES } from '@/lib/site';
 import { GLOSSARY, wordHref } from '@/lib/word-address';
 
@@ -77,10 +78,23 @@ export function wordMeaning(word: VocabTerm): string {
   return `${first} ${take()}`;
 }
 
-/** A word page's search description: the word, then what it means. A sentence that already says the word stands alone. */
+/** The longest a search description runs. */
+const LONGEST = 300;
+
+/**
+ * A word page's search description: the word, then what it means. A sentence that already says the word stands alone.
+ *
+ * Every word here is on the page. A first sentence too long for a search result stops at the colon its list follows; the page's
+ * structured data keeps it whole. Where the site's page of the same name already has that description, the next sentence comes
+ * with it, so no two pages share one.
+ */
 export function wordDescription(word: VocabTerm): string {
   const meaning = wordMeaning(word);
-  return meaning.slice(0, word.term.length + 12).includes(word.term) ? meaning : `${word.term} — ${meaning}`;
+  const said = meaning.slice(0, word.term.length + 12).includes(word.term) ? meaning : `${word.term} — ${meaning}`;
+  if (said.length > LONGEST) return said.includes(': ') ? `${said.slice(0, said.indexOf(': '))}.` : said;
+  if (!Object.values(PAGE_DESCRIPTIONS).includes(said)) return said;
+  const next = openingWords(word).slice(meaning.length).trim().match(SENTENCE)?.[0];
+  return next ? `${said} ${next}` : said;
 }
 
 for (const word of WORDS) {
