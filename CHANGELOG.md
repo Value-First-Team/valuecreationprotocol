@@ -1158,10 +1158,10 @@ Revert target: `dpl_EKQoPhKgvQHkhWkxjnbomykFzknf` (`984a226`), the production de
 
 Revert target: `dpl_8rsFTnz5wqsCVvF5icFc8KjPwj2H` (`9772133`), the production deployment serving when this was built.
 
-## 2026-12-27 — deploy a6c7900
+## 2026-12-27 — deploy f4f722f
 **Breaking:** No. `/positioning` forwards for good to `/the-protocol`.
 **Consumer action:** None. No page file of our other sites links to `/positioning`.
-**Commit:** `a6c7900`
+**Commit:** `f4f722f`
 **Owner:** showcase (for V; wording by Oracle and Baldwin)
 
 **The positioning paper's page is off.** Its reasons live on `/the-protocol` now. The wording is in MainBrain, `tonight-26-december/positioning-comparison.md`, "For Chris".
@@ -1171,5 +1171,6 @@ Revert target: `dpl_8rsFTnz5wqsCVvF5icFc8KjPwj2H` (`9772133`), the production de
 - **`/engagement` and `/cvp-vs-vcp`:** they send a reader to `/the-protocol`.
 - **`/methodology`, `/sitemap`, `/sitemap.xml`, `/llms.txt`, the home page's count and the footer:** the paper is out of each.
 - The paper's own file stays in the canon package.
+- **`/glossary`:** "Value Activated" says the client has said yes and their yes is on record, in the words Chris confirmed on 26 December. The old line said value had started flowing.
 
-Revert target: `dpl_8rsFTnz5wqsCVvF5icFc8KjPwj2H` (`9772133`), the production deployment this branch was cut from.
+Revert target: `dpl_4nNRDVLjWb3CJkJLE1s2TiUiq1NL` (`2208df1`), the production deployment serving before this push.
