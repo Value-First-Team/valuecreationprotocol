@@ -1212,3 +1212,13 @@ Revert target: `dpl_9ZJJLYZCWw2zvVRjwXPF3RZvr4Te` (`0397c3b`), the production de
 - **Packages:** `@vf/value-path-core` 1.4.1 (`668931f`), `@vf/brand` 1.12.1 (`1cfd321`).
 
 Revert target: `dpl_E4ib4i55mp78XHc6NSYxPcHhFMBM` (`6a00eb8`), the production deployment serving before this push.
+
+## 2026-12-30 — deploy d03e945
+**Breaking:** No
+**Consumer action:** None.
+**Commit:** `d03e945`
+**Owner:** pixel (for Casey Hawkins)
+
+**`/value-accounting` shows Sheri Otto's new drawing.** A rebuild with no code change: the page reads the drawing from the Friend reader once per build.
+
+Revert target: the production deployment of `fe1d3f3`, serving before this push. The earlier drawings' addresses still answer.
